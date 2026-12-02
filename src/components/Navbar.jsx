@@ -95,7 +95,7 @@ const Navbar = () => {
             />
           </motion.a>
 
-          {/* Desktop Full-Height Navigation Tabs */}
+          {/* Desktop Full-Height Navigation Tabs (Clean, No Blue Hover Fill) */}
           <div className="hidden lg:flex items-center h-full">
             {navItems.map((item) => {
               const isActive =
@@ -116,16 +116,10 @@ const Navbar = () => {
                 >
                   <a
                     href={item.href}
-                    className="relative overflow-hidden h-full flex items-center gap-1.5 px-5 text-[14.5px] font-medium text-slate-200 hover:text-white transition-colors"
+                    className={`relative h-full flex items-center gap-1.5 px-5 text-[14.5px] font-medium transition-colors duration-200 ${
+                      isActive ? "text-white" : "text-slate-300 hover:text-white"
+                    }`}
                   >
-                    {/* Side-Sliding Blue Tab Fill */}
-                    <motion.span
-                      initial={false}
-                      animate={{ x: isActive ? "0%" : "-102%" }}
-                      transition={{ duration: 0.24, ease: smoothEase }}
-                      className="absolute inset-0 bg-blue-600 z-0"
-                    />
-
                     {/* Shared Gliding White Underline Across Tabs */}
                     {isActive && (
                       <motion.span
@@ -135,7 +129,7 @@ const Navbar = () => {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-white z-10"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-white z-10"
                       />
                     )}
 
@@ -172,13 +166,9 @@ const Navbar = () => {
                                 delay: idx * 0.025,
                                 ease: smoothEase,
                               }}
-                              className="group/sub relative block px-4 py-3 text-[13.5px] font-normal text-slate-300 hover:text-white transition-colors duration-150 overflow-hidden"
+                              className="block px-4 py-3 text-[13.5px] font-normal text-slate-300 hover:bg-white/10 hover:text-white hover:pl-5 transition-all duration-150"
                             >
-                              {/* Left-to-Right Blue Slide inside Dropdown */}
-                              <span className="absolute inset-0 bg-blue-600 -translate-x-full group-hover/sub:translate-x-0 transition-transform duration-200 ease-out z-0" />
-                              <span className="relative z-10">
-                                {subItem.label}
-                              </span>
+                              {subItem.label}
                             </motion.a>
                           ))}
                         </div>
@@ -190,12 +180,12 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* Right Side: Animated Phone & Wipe-Fill Contact Button */}
+          {/* Right Side: Animated Phone & Clean Contact Button */}
           <div className="hidden lg:flex items-center gap-6 shrink-0">
             <motion.a
               href="tel:+17737898636"
               whileHover="hover"
-              className="flex items-center gap-2 text-[14px] font-semibold text-white hover:text-blue-400 transition-colors"
+              className="flex items-center gap-2 text-[14px] font-semibold text-white hover:text-slate-200 transition-colors"
             >
               <motion.span
                 variants={{
@@ -213,13 +203,11 @@ const Navbar = () => {
 
             <motion.a
               href="#contact"
+              whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
-              className="group relative overflow-hidden px-5 py-2.5 rounded-md bg-white text-[#050811] font-semibold text-[14px]"
+              className="px-5 py-2.5 rounded-md bg-white hover:bg-slate-200 text-[#050811] font-semibold text-[14px] transition-colors duration-200"
             >
-              <span className="absolute inset-0 bg-blue-600 -translate-x-full group-hover:translate-x-0 transition-transform duration-250 ease-out z-0" />
-              <span className="relative z-10 group-hover:text-white transition-colors duration-200">
-                Contact
-              </span>
+              Contact
             </motion.a>
           </div>
 
@@ -227,7 +215,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-md bg-white/10 text-white border border-white/12 hover:bg-blue-600 transition-colors"
+            className="lg:hidden p-2 rounded-md bg-white/10 text-white border border-white/12 hover:bg-white/20 transition-colors"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -256,7 +244,7 @@ const Navbar = () => {
                               mobileSubmenu === item.name ? null : item.name
                             )
                           }
-                          className="w-full flex items-center justify-between px-3 py-2.5 text-white font-medium hover:bg-blue-600/25 rounded-md transition-colors"
+                          className="w-full flex items-center justify-between px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
                         >
                           <span>{item.name}</span>
                           <ChevronDown
@@ -279,7 +267,7 @@ const Navbar = () => {
                                   key={sub.label}
                                   href={sub.href}
                                   onClick={() => setMobileOpen(false)}
-                                  className="block px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-blue-600/20 rounded-md"
+                                  className="block px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-md"
                                 >
                                   {sub.label}
                                 </a>
@@ -292,7 +280,7 @@ const Navbar = () => {
                       <a
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="block px-3 py-2.5 text-white font-medium hover:bg-blue-600/25 rounded-md transition-colors"
+                        className="block px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
                       >
                         {item.name}
                       </a>

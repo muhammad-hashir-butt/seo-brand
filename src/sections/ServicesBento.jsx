@@ -18,6 +18,17 @@ import {
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
+const chartPath =
+  "M0 92 L36 86 L72 88 L108 74 L144 77 L180 62 L216 66 L252 46 L288 42 L324 31 L360 22";
+const chartAreaPath = `${chartPath} L360 110 L0 110 Z`;
+
+const quarterPoints = [
+  { label: "Q1", value: 142800, growth: "+12%", cx: 72, cy: 88 },
+  { label: "Q2", value: 238500, growth: "+21%", cx: 180, cy: 62 },
+  { label: "Q3", value: 354900, growth: "+29%", cx: 252, cy: 46 },
+  { label: "Q4", value: 486200, growth: "+38%", cx: 360, cy: 22 },
+];
+
 const aiTabs = [
   {
     id: "google",
@@ -73,28 +84,31 @@ const bottomPillars = [
   },
 ];
 
-// Count-up revenue display when scrolled into view
-const RevenueCounter = () => {
+// Smoothly animates towards any selected target amount
+const RevenueCounter = ({ target }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.3 });
   const [amount, setAmount] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
-    const target = 486200;
-    let current = 0;
-    const step = Math.ceil(target / 36);
+    let frame = 0;
+    const startVal = amount;
+    const diff = target - startVal;
+    const totalFrames = 24;
+
     const timer = setInterval(() => {
-      current += step;
-      if (current >= target) {
+      frame += 1;
+      if (frame >= totalFrames) {
         setAmount(target);
         clearInterval(timer);
       } else {
-        setAmount(current);
+        setAmount(Math.round(startVal + (diff * frame) / totalFrames));
       }
-    }, 22);
+    }, 20);
+
     return () => clearInterval(timer);
-  }, [inView]);
+  }, [inView, target]);
 
   return (
     <span ref={ref} className="tabular-nums">
@@ -106,8 +120,11 @@ const RevenueCounter = () => {
 const ServicesBento = () => {
   const [siteMode, setSiteMode] = useState("after");
   const [activeAiTab, setActiveAiTab] = useState(0);
+  const [activeQuarter, setActiveQuarter] = useState(3);
   const chartRef = useRef(null);
-  const chartInView = useInView(chartRef, { once: true, amount: 0.35 });
+  const chartInView = useInView(chartRef, { once: true, amount: 0.3 });
+
+  const currentPoint = quarterPoints[activeQuarter];
 
   return (
     <section
@@ -148,7 +165,6 @@ const ServicesBento = () => {
               transition={{ duration: 0.65, ease: smoothEase }}
               className="lg:col-span-7 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
             >
-              {/* Interactive Comparison Window */}
               <div className="bg-[#0F1523] border-b border-white/10 p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -290,7 +306,6 @@ const ServicesBento = () => {
                 </div>
               </div>
 
-              {/* Card Footer Copy */}
               <div className="p-6">
                 <h3 className="text-lg font-semibold text-white">
                   High-performance pages that convert visitors into calls
@@ -302,7 +317,7 @@ const ServicesBento = () => {
               </div>
             </motion.div>
 
-            {/* CARD 2: Animated Self-Drawing Revenue Chart */}
+            {/* CARD 2: Live Moving & Interactive Revenue Graph */}
             <motion.div
               ref={chartRef}
               initial={{ opacity: 0, x: 40 }}
@@ -311,22 +326,46 @@ const ServicesBento = () => {
               transition={{ duration: 0.65, ease: smoothEase }}
               className="lg:col-span-5 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
             >
-              <div className="bg-[#0F1523] border-b border-white/10 p-6 flex flex-col justify-between min-h-[240px]">
-                <div>
-                  <p className="text-xs font-medium text-slate-400 mb-1">
-                    Attributed Client Pipeline
-                  </p>
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                      <RevenueCounter />
-                    </span>
-                    <span className="text-xs font-semibold text-emerald-400">
-                      ▲ 38% YoY
-                    </span>
+              <div className="bg-[#0F1523] border-b border-white/10 p-6 flex flex-col justify-between min-h-[245px]">
+                {/* Top Metrics + Interactive Quarter Selector */}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-medium text-slate-400 mb-1">
+                      Attributed Client Pipeline
+                    </p>
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                        <RevenueCounter target={currentPoint.value} />
+                      </span>
+                      <span className="text-xs font-semibold text-emerald-400">
+                        ▲ {currentPoint.growth} YoY
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Clickable Q1-Q4 Pills */}
+                  <div className="inline-flex rounded-lg bg-[#060911] p-1 border border-white/10">
+                    {quarterPoints.map((q, idx) => {
+                      const active = idx === activeQuarter;
+                      return (
+                        <button
+                          key={q.label}
+                          type="button"
+                          onClick={() => setActiveQuarter(idx)}
+                          className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
+                            active
+                              ? "bg-blue-600 text-white"
+                              : "text-slate-400 hover:text-white"
+                          }`}
+                        >
+                          {q.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Self-Drawing Animated SVG Chart */}
+                {/* Live Animated SVG Line Chart with Traveling Light Beam */}
                 <div className="mt-5 w-full h-28">
                   <svg
                     viewBox="0 0 360 110"
@@ -335,29 +374,101 @@ const ServicesBento = () => {
                   >
                     <defs>
                       <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.32" />
+                        <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.34" />
                         <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
                       </linearGradient>
                     </defs>
+
+                    {/* Subtle Horizontal Grid Lines */}
+                    <line
+                      x1="0"
+                      y1="30"
+                      x2="360"
+                      y2="30"
+                      stroke="#FFFFFF"
+                      strokeOpacity="0.06"
+                      strokeDasharray="4 4"
+                    />
+                    <line
+                      x1="0"
+                      y1="65"
+                      x2="360"
+                      y2="65"
+                      stroke="#FFFFFF"
+                      strokeOpacity="0.06"
+                      strokeDasharray="4 4"
+                    />
+
+                    {/* Gradient Fill Beneath Curve */}
                     <motion.path
                       initial={{ opacity: 0 }}
                       animate={chartInView ? { opacity: 1 } : { opacity: 0 }}
-                      transition={{ duration: 0.9, delay: 0.35 }}
-                      d="M0 92 L36 86 L72 88 L108 74 L144 77 L180 62 L216 66 L252 46 L288 42 L324 31 L360 22 L360 110 L0 110 Z"
+                      transition={{ duration: 0.8 }}
+                      d={chartAreaPath}
                       fill="url(#revFill)"
                     />
+
+                    {/* Base Royal Blue Line */}
                     <motion.path
                       initial={{ pathLength: 0 }}
                       animate={
                         chartInView ? { pathLength: 1 } : { pathLength: 0 }
                       }
-                      transition={{ duration: 1.25, ease: smoothEase }}
-                      d="M0 92 L36 86 L72 88 L108 74 L144 77 L180 62 L216 66 L252 46 L288 42 L324 31 L360 22"
+                      transition={{ duration: 1.1, ease: smoothEase }}
+                      d={chartPath}
                       fill="none"
-                      stroke="#3B82F6"
+                      stroke="#2563EB"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                    />
+
+                    {/* Continuous Traveling Signal Beam along Curve */}
+                    <motion.path
+                      d={chartPath}
+                      fill="none"
+                      stroke="#93C5FD"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray="70 390"
+                      initial={{ strokeDashoffset: 70 }}
+                      animate={{ strokeDashoffset: -390 }}
+                      transition={{
+                        duration: 2.6,
+                        ease: "easeInOut",
+                        repeat: Infinity,
+                        repeatDelay: 0.35,
+                      }}
+                    />
+
+                    {/* Interactive Active Point Halo + Crisp White Dot */}
+                    <motion.circle
+                      animate={{
+                        cx: currentPoint.cx,
+                        cy: currentPoint.cy,
+                        r: [5, 11, 5],
+                        opacity: [0.7, 0.15, 0.7],
+                      }}
+                      transition={{
+                        cx: { duration: 0.35, ease: smoothEase },
+                        cy: { duration: 0.35, ease: smoothEase },
+                        r: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                        opacity: {
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                      }}
+                      fill="#3B82F6"
+                    />
+                    <motion.circle
+                      animate={{ cx: currentPoint.cx, cy: currentPoint.cy }}
+                      transition={{ duration: 0.35, ease: smoothEase }}
+                      r="4.5"
+                      fill="#FFFFFF"
+                      stroke="#2563EB"
+                      strokeWidth="2"
                     />
                   </svg>
                 </div>

@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, TrendingUp, Target, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  TrendingUp,
+  Target,
+  ArrowRight,
+  SearchCheck,
+} from "lucide-react";
 
 const processSteps = [
   {
@@ -100,24 +106,8 @@ const AuditDonut = ({ score, segments }) => {
   );
 };
 
-// Built-in vector portrait fallback if offline or external image is blocked
-const SpecialistAvatarFallback = () => (
-  <svg viewBox="0 0 120 120" className="w-full h-full bg-[#DCE4F0]">
-    <rect width="120" height="120" fill="#E2E8F0" />
-    <path d="M22 120 C22 88, 98 88, 98 120 Z" fill="#1E293B" />
-    <path d="M46 88 L60 110 L74 88 Z" fill="#FFFFFF" />
-    <path d="M56 92 L60 112 L64 92 Z" fill="#2563EB" />
-    <circle cx="60" cy="50" r="21" fill="#F1C2A5" />
-    <path
-      d="M39 48 C39 30, 81 30, 81 48 C78 38, 68 35, 58 37 C48 39, 42 42, 39 48 Z"
-      fill="#1E293B"
-    />
-  </svg>
-);
-
 const ProcessSection = () => {
   const [activeStep, setActiveStep] = useState("01");
-  const [imgError, setImgError] = useState(false);
 
   return (
     <section
@@ -238,7 +228,7 @@ const ProcessSection = () => {
                     key="step-01"
                     className="relative z-10 space-y-6"
                   >
-                    {/* Top Card sliding from Right */}
+                    {/* Top Card: Pre-Call SEO Audit Snapshot (No Photo) */}
                     <motion.div
                       initial={{ opacity: 0, x: 28 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -248,42 +238,47 @@ const ProcessSection = () => {
                       className="ml-auto w-full max-w-[330px] rounded-xl bg-[#0D1017] border border-white/12 shadow-[0_20px_45px_rgba(0,0,0,0.6)] overflow-hidden"
                     >
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
-                          Speak with a specialist
+                        <span className="text-xs font-semibold text-white flex items-center gap-2">
+                          <SearchCheck className="w-4 h-4 text-blue-400" />
+                          Pre-Call SEO Snapshot
                         </span>
-                        <span className="text-xs text-slate-400">30 min</span>
+                        <span className="text-[11px] font-medium text-blue-400">
+                          30 min review
+                        </span>
                       </div>
 
-                      <div className="p-4 flex items-start gap-4">
-                        <div className="w-20 h-20 rounded-md overflow-hidden bg-slate-800 shrink-0 border border-white/10">
-                          {!imgError ? (
-                            <img
-                              src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=300"
-                              alt="Daniel Mercer - Head of Search"
-                              referrerPolicy="no-referrer"
-                              onError={() => setImgError(true)}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <SpecialistAvatarFallback />
-                          )}
+                      <div className="p-4 space-y-3 text-xs">
+                        <div className="flex items-center justify-between text-slate-300">
+                          <span className="flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            Competitor Gap Check
+                          </span>
+                          <span className="text-white font-semibold">
+                            Top 3 Sites
+                          </span>
                         </div>
-
-                        <div className="min-w-0">
-                          <h4 className="text-sm font-semibold text-white">
-                            Daniel Mercer
-                          </h4>
-                          <p className="text-xs text-blue-400 font-medium">
-                            Head of Search
-                          </p>
-                          <p className="mt-2 text-xs text-slate-400 leading-snug">
-                            SEO strategist with 15+ years driving organic revenue.
-                          </p>
+                        <div className="flex items-center justify-between text-slate-300">
+                          <span className="flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            Buyer Keyword Demand
+                          </span>
+                          <span className="text-white font-semibold">
+                            Mapped
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between text-slate-300">
+                          <span className="flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                            Quick-Win Fixes
+                          </span>
+                          <span className="text-blue-400 font-semibold">
+                            Prioritized
+                          </span>
                         </div>
                       </div>
                     </motion.div>
 
-                    {/* Bottom Card sliding from Left */}
+                    {/* Bottom Card: Site Performance Donut */}
                     <motion.div
                       initial={{ opacity: 0, x: -28 }}
                       animate={{ opacity: 1, x: 0 }}

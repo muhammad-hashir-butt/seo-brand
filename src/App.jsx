@@ -7,7 +7,6 @@ import ApproachSection from "./sections/ApproachSection";
 import ServicesBento from "./sections/ServicesBento";
 import TestimonialsSection from "./sections/TestimonialsSection";
 import FaqSection from "./sections/FaqSection";
-import ClientReviewsSection from "./sections/ClientReviewsSection";
 import Footer from "./components/Footer";
 
 function App() {
@@ -22,7 +21,6 @@ function App() {
         <ServicesBento />
         <TestimonialsSection />
         <FaqSection />
-        <ClientReviewsSection />
       </main>
       <Footer />
     </div>
