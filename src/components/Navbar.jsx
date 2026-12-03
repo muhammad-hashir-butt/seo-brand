@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, Phone, Menu, X } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "Our Work", href: "#work" },
+  { name: "Home", href: "/" },
+  { name: "Our Work", href: "/our-work" },
   {
     name: "Services",
     href: "#services",
@@ -47,7 +48,9 @@ const Navbar = () => {
   const [mobileSubmenu, setMobileSubmenu] = useState(null);
   const [scrolled, setScrolled] = useState(false);
 
-  // Smooth top scroll progress indicator
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -60,6 +63,35 @@ const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Handle navigation across routes and smooth section scrolling
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setActiveDropdown(null);
+
+    if (href === "/" || href === "/our-work") {
+      navigate(href);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (href === "#contact") {
+      document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    if (href.startsWith("#")) {
+      if (location.pathname !== "/") {
+        navigate("/");
+        setTimeout(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      } else {
+        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   return (
     <motion.header
@@ -80,10 +112,11 @@ const Navbar = () => {
         >
           {/* Clean Typographic Brand Wordmark */}
           <motion.a
-            href="#home"
+            href="/"
+            onClick={(e) => handleNavClick(e, "/")}
             whileHover={{ x: 2 }}
             transition={{ duration: 0.2 }}
-            className="flex items-baseline gap-1.5 shrink-0"
+            className="flex items-baseline gap-1.5 shrink-0 cursor-pointer"
           >
             <span className="text-xl font-bold tracking-tight text-white">
               Rank<span className="text-blue-500">Apex</span>
@@ -95,11 +128,18 @@ const Navbar = () => {
             />
           </motion.a>
 
-          {/* Desktop Full-Height Navigation Tabs (Clean, No Blue Hover Fill) */}
+          {/* Desktop Navigation Tabs */}
           <div className="hidden lg:flex items-center h-full">
             {navItems.map((item) => {
+              const isRouteActive =
+                (item.href === "/" && location.pathname === "/") ||
+                (item.href === "/our-work" &&
+                  location.pathname === "/our-work");
+
               const isActive =
-                hoveredItem === item.name || activeDropdown === item.name;
+                hoveredItem === item.name ||
+                activeDropdown === item.name ||
+                isRouteActive;
 
               return (
                 <div
@@ -116,11 +156,11 @@ const Navbar = () => {
                 >
                   <a
                     href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className={`relative h-full flex items-center gap-1.5 px-5 text-[14.5px] font-medium transition-colors duration-200 ${
                       isActive ? "text-white" : "text-slate-300 hover:text-white"
                     }`}
                   >
-                    {/* Shared Gliding White Underline Across Tabs */}
                     {isActive && (
                       <motion.span
                         layoutId="navbar-active-underline"
@@ -143,7 +183,7 @@ const Navbar = () => {
                     )}
                   </a>
 
-                  {/* Flush Downward Unfolding Dropdown */}
+                  {/* Dropdown Panel */}
                   <AnimatePresence>
                     {item.dropdown && activeDropdown === item.name && (
                       <motion.div
@@ -159,6 +199,7 @@ const Navbar = () => {
                             <motion.a
                               key={subItem.label}
                               href={subItem.href}
+                              onClick={(e) => handleNavClick(e, subItem.href)}
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{
@@ -180,7 +221,7 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* Right Side: Animated Phone & Clean Contact Button */}
+          {/* Right Side: Phone & Contact Button */}
           <div className="hidden lg:flex items-center gap-6 shrink-0">
             <motion.a
               href="tel:+17737898636"
@@ -203,6 +244,7 @@ const Navbar = () => {
 
             <motion.a
               href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
               className="px-5 py-2.5 rounded-md bg-white hover:bg-slate-200 text-[#050811] font-semibold text-[14px] transition-colors duration-200"
@@ -266,7 +308,7 @@ const Navbar = () => {
                                 <a
                                   key={sub.label}
                                   href={sub.href}
-                                  onClick={() => setMobileOpen(false)}
+                                  onClick={(e) => handleNavClick(e, sub.href)}
                                   className="block px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-md"
                                 >
                                   {sub.label}
@@ -279,7 +321,7 @@ const Navbar = () => {
                     ) : (
                       <a
                         href={item.href}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={(e) => handleNavClick(e, item.href)}
                         className="block px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
                       >
                         {item.name}
@@ -297,7 +339,7 @@ const Navbar = () => {
                   </a>
                   <a
                     href="#contact"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleNavClick(e, "#contact")}
                     className="w-full text-center py-2.5 rounded-md bg-white text-[#050811] font-semibold text-sm"
                   >
                     Contact

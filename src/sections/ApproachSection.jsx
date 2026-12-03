@@ -43,7 +43,7 @@ const ApproachSection = () => {
   return (
     <section
       id="approach"
-      className="relative overflow-hidden bg-[#060913] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-[#02040A] py-20 lg:py-28 border-t border-white/10"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
         {/* Eyebrow & Heading sliding from Left */}
@@ -124,12 +124,12 @@ const ApproachSection = () => {
                 >
                   {/* White Circular Icon Badge with Step Number */}
                   <div className="relative mb-5">
-                    <div className="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.45)] border-4 border-[#0D162B] group-hover:scale-105 transition-transform duration-200">
+                    <div className="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.45)] border-4 border-[#0B1222] group-hover:scale-105 transition-transform duration-200">
                       <IconComponent className="w-7 h-7 stroke-[2]" />
                     </div>
 
                     {/* Small Number Pill on Top-Left */}
-                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center border-2 border-[#060913] shadow">
+                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center border-2 border-[#02040A] shadow">
                       {step.number}
                     </span>
                   </div>
