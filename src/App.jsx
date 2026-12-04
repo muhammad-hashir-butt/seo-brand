@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import OurWork from "./pages/OurWork";
 import WordPressSupport from "./pages/services/WordPressSupport";
 import SearchEngineOptimization from "./pages/services/SearchEngineOptimization";
+import AiSeoServices from "./pages/services/AiSeoServices";
 
 // Automatically scroll to top when switching pages
 const ScrollToTop = () => {
@@ -34,6 +35,7 @@ function App() {
               path="/services/seo"
               element={<SearchEngineOptimization />}
             />
+            <Route path="/services/ai-seo" element={<AiSeoServices />} />
           </Routes>
         </main>
         <Footer />

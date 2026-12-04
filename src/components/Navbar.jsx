@@ -15,7 +15,7 @@ const navItems = [
         href: "/services/wordpress-support",
       },
       { label: "Search Engine Optimization", href: "/services/seo" },
-      { label: "AI SEO Services", href: "#work" },
+      { label: "AI SEO Services", href: "/services/ai-seo" },
       { label: "Local SEO", href: "#work" },
       { label: "Technical SEO", href: "#services" },
       { label: "Web Analytics Services", href: "#work" },
@@ -67,7 +67,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Handle route navigation and smooth anchor scrolling
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -113,7 +112,6 @@ const Navbar = () => {
             scrolled ? "h-[64px]" : "h-[74px]"
           }`}
         >
-          {/* Brand Wordmark */}
           <motion.a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -131,7 +129,6 @@ const Navbar = () => {
             />
           </motion.a>
 
-          {/* Desktop Navigation Tabs */}
           <div className="hidden lg:flex items-center h-full">
             {navItems.map((item) => {
               const isRouteActive =
@@ -188,7 +185,6 @@ const Navbar = () => {
                     )}
                   </a>
 
-                  {/* Dropdown Panel */}
                   <AnimatePresence>
                     {item.dropdown && activeDropdown === item.name && (
                       <motion.div
@@ -226,7 +222,6 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* Right Side: Phone & Contact Button */}
           <div className="hidden lg:flex items-center gap-6 shrink-0">
             <motion.a
               href="tel:+17737898636"
@@ -258,7 +253,6 @@ const Navbar = () => {
             </motion.a>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -269,7 +263,6 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Menu Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -356,7 +349,6 @@ const Navbar = () => {
         </AnimatePresence>
       </nav>
 
-      {/* Bottom Scroll Progress Indicator */}
       <motion.div
         style={{ scaleX, transformOrigin: "left" }}
         className="h-[2px] w-full bg-blue-500"
