@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import OurWork from "./pages/OurWork";
+import WordPressSupport from "./pages/services/WordPressSupport";
+import SearchEngineOptimization from "./pages/services/SearchEngineOptimization";
 
 // Automatically scroll to top when switching pages
 const ScrollToTop = () => {
@@ -24,6 +26,14 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/our-work" element={<OurWork />} />
+            <Route
+              path="/services/wordpress-support"
+              element={<WordPressSupport />}
+            />
+            <Route
+              path="/services/seo"
+              element={<SearchEngineOptimization />}
+            />
           </Routes>
         </main>
         <Footer />

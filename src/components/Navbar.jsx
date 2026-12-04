@@ -10,8 +10,11 @@ const navItems = [
     name: "Services",
     href: "#services",
     dropdown: [
-      { label: "WordPress Website Support & Maintenance", href: "#services" },
-      { label: "Search Engine Optimization", href: "#services" },
+      {
+        label: "WordPress Website Support & Maintenance",
+        href: "/services/wordpress-support",
+      },
+      { label: "Search Engine Optimization", href: "/services/seo" },
       { label: "AI SEO Services", href: "#work" },
       { label: "Local SEO", href: "#work" },
       { label: "Technical SEO", href: "#services" },
@@ -64,13 +67,13 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Handle navigation across routes and smooth section scrolling
+  // Handle route navigation and smooth anchor scrolling
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileOpen(false);
     setActiveDropdown(null);
 
-    if (href === "/" || href === "/our-work") {
+    if (href.startsWith("/")) {
       navigate(href);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -86,7 +89,7 @@ const Navbar = () => {
         navigate("/");
         setTimeout(() => {
           document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-        }, 120);
+        }, 140);
       } else {
         document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
       }
@@ -110,7 +113,7 @@ const Navbar = () => {
             scrolled ? "h-[64px]" : "h-[74px]"
           }`}
         >
-          {/* Clean Typographic Brand Wordmark */}
+          {/* Brand Wordmark */}
           <motion.a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -134,7 +137,9 @@ const Navbar = () => {
               const isRouteActive =
                 (item.href === "/" && location.pathname === "/") ||
                 (item.href === "/our-work" &&
-                  location.pathname === "/our-work");
+                  location.pathname === "/our-work") ||
+                (item.name === "Services" &&
+                  location.pathname.startsWith("/services"));
 
               const isActive =
                 hoveredItem === item.name ||
