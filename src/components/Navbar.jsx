@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, Phone, Menu, X } from "lucide-react";
@@ -16,11 +17,14 @@ const navItems = [
       },
       { label: "Search Engine Optimization", href: "/services/seo" },
       { label: "AI SEO Services", href: "/services/ai-seo" },
-      { label: "Local SEO", href: "#work" },
-      { label: "Technical SEO", href: "#services" },
-      { label: "Web Analytics Services", href: "#work" },
-      { label: "Content Writing", href: "#services" },
-      { label: "Google Ads & PPC Management", href: "#work" },
+      { label: "Local SEO", href: "/services/local-seo" },
+      { label: "Technical SEO", href: "/services/technical-seo" },
+      { label: "Web Analytics Services", href: "/services/web-analytics" },
+      { label: "Content Writing", href: "/services/content-writing" },
+      {
+        label: "Google Ads & PPC Management",
+        href: "/services/google-ads",
+      },
       { label: "Web Hosting", href: "#services" },
     ],
   },
@@ -55,6 +59,7 @@ const Navbar = () => {
   const location = useLocation();
 
   const { scrollYProgress } = useScroll();
+
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 28,
@@ -63,12 +68,15 @@ const Navbar = () => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
+
     setMobileOpen(false);
     setActiveDropdown(null);
 
@@ -79,18 +87,25 @@ const Navbar = () => {
     }
 
     if (href === "#contact") {
-      document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector("#contact")?.scrollIntoView({
+        behavior: "smooth",
+      });
       return;
     }
 
     if (href.startsWith("#")) {
       if (location.pathname !== "/") {
         navigate("/");
+
         setTimeout(() => {
-          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+          document.querySelector(href)?.scrollIntoView({
+            behavior: "smooth",
+          });
         }, 140);
       } else {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        document.querySelector(href)?.scrollIntoView({
+          behavior: "smooth",
+        });
       }
     }
   };
@@ -122,9 +137,14 @@ const Navbar = () => {
             <span className="text-xl font-bold tracking-tight text-white">
               Rank<span className="text-blue-500">Apex</span>
             </span>
+
             <motion.span
               animate={{ scale: [1, 1.35, 1] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                duration: 2.6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block"
             />
           </motion.a>
@@ -160,7 +180,9 @@ const Navbar = () => {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={`relative h-full flex items-center gap-1.5 px-5 text-[14.5px] font-medium transition-colors duration-200 ${
-                      isActive ? "text-white" : "text-slate-300 hover:text-white"
+                      isActive
+                        ? "text-white"
+                        : "text-slate-300 hover:text-white"
                     }`}
                   >
                     {isActive && (
@@ -176,6 +198,7 @@ const Navbar = () => {
                     )}
 
                     <span className="relative z-10">{item.name}</span>
+
                     {item.dropdown && (
                       <ChevronDown
                         className={`relative z-10 w-3.5 h-3.5 transition-transform duration-200 ${
@@ -191,7 +214,10 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: -8, scaleY: 0.92 }}
                         animate={{ opacity: 1, y: 0, scaleY: 1 }}
                         exit={{ opacity: 0, y: -6, scaleY: 0.94 }}
-                        transition={{ duration: 0.2, ease: smoothEase }}
+                        transition={{
+                          duration: 0.2,
+                          ease: smoothEase,
+                        }}
                         style={{ transformOrigin: "top" }}
                         className="absolute left-0 top-full w-72 z-50"
                       >
@@ -200,7 +226,9 @@ const Navbar = () => {
                             <motion.a
                               key={subItem.label}
                               href={subItem.href}
-                              onClick={(e) => handleNavClick(e, subItem.href)}
+                              onClick={(e) =>
+                                handleNavClick(e, subItem.href)
+                              }
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{
@@ -239,6 +267,7 @@ const Navbar = () => {
               >
                 <Phone className="w-4 h-4 text-blue-500" />
               </motion.span>
+
               <span>773-789-8636</span>
             </motion.a>
 
@@ -259,7 +288,11 @@ const Navbar = () => {
             className="lg:hidden p-2 rounded-md bg-white/10 text-white border border-white/12 hover:bg-white/20 transition-colors"
             aria-label="Toggle Menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
 
@@ -281,15 +314,20 @@ const Navbar = () => {
                           type="button"
                           onClick={() =>
                             setMobileSubmenu(
-                              mobileSubmenu === item.name ? null : item.name
+                              mobileSubmenu === item.name
+                                ? null
+                                : item.name
                             )
                           }
                           className="w-full flex items-center justify-between px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
                         >
                           <span>{item.name}</span>
+
                           <ChevronDown
                             className={`w-4 h-4 transition-transform ${
-                              mobileSubmenu === item.name ? "rotate-180" : ""
+                              mobileSubmenu === item.name
+                                ? "rotate-180"
+                                : ""
                             }`}
                           />
                         </button>
@@ -300,13 +338,19 @@ const Navbar = () => {
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
+                              transition={{
+                                duration: 0.25,
+                                ease: smoothEase,
+                              }}
                               className="overflow-hidden pl-4 mt-1 space-y-1 border-l border-white/15 ml-3"
                             >
                               {item.dropdown.map((sub) => (
                                 <a
                                   key={sub.label}
                                   href={sub.href}
-                                  onClick={(e) => handleNavClick(e, sub.href)}
+                                  onClick={(e) =>
+                                    handleNavClick(e, sub.href)
+                                  }
                                   className="block px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-md"
                                 >
                                   {sub.label}
@@ -319,7 +363,9 @@ const Navbar = () => {
                     ) : (
                       <a
                         href={item.href}
-                        onClick={(e) => handleNavClick(e, item.href)}
+                        onClick={(e) =>
+                          handleNavClick(e, item.href)
+                        }
                         className="block px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
                       >
                         {item.name}
@@ -335,9 +381,12 @@ const Navbar = () => {
                   >
                     <Phone className="w-4 h-4" /> 773-789-8636
                   </a>
+
                   <a
                     href="#contact"
-                    onClick={(e) => handleNavClick(e, "#contact")}
+                    onClick={(e) =>
+                      handleNavClick(e, "#contact")
+                    }
                     className="w-full text-center py-2.5 rounded-md bg-white text-[#050811] font-semibold text-sm"
                   >
                     Contact
