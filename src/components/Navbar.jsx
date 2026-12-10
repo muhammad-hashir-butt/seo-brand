@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, Phone, Menu, X } from "lucide-react";
@@ -25,7 +24,7 @@ const navItems = [
         label: "Google Ads & PPC Management",
         href: "/services/google-ads",
       },
-      { label: "Web Hosting", href: "#services" },
+      { label: "Web Hosting", href: "/services/web-hosting" },
     ],
   },
   {
@@ -42,7 +41,7 @@ const navItems = [
       { label: "B2B & Enterprise", href: "#approach" },
     ],
   },
-  { name: "About", href: "#about" },
+  { name: "About", href: "/about" }, // Updated to /about route
   { name: "Blog", href: "#faq" },
 ];
 
@@ -155,6 +154,8 @@ const Navbar = () => {
                 (item.href === "/" && location.pathname === "/") ||
                 (item.href === "/our-work" &&
                   location.pathname === "/our-work") ||
+                (item.href === "/about" &&
+                  location.pathname === "/about") ||
                 (item.name === "Services" &&
                   location.pathname.startsWith("/services"));
 

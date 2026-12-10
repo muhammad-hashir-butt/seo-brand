@@ -1,155 +1,97 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
 
 const ContentWritingHero = () => {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="relative overflow-hidden bg-[#02040A] pt-32 pb-12 sm:pt-36 lg:pt-40 lg:pb-16">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+    <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24 bg-[#02040A]">
+      {/* Background Glow */}
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
           {/* Left Content */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <motion.div 
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: smoothEase }}
+            className="lg:col-span-7 space-y-6"
           >
-            {/* Clean Tag without the line */}
-            <div className="mb-5">
-              <span className="text-xs font-medium uppercase tracking-[0.15em] text-blue-400">
-                Content Writing Services
-              </span>
-            </div>
-
-            <h1 className="text-[40px] sm:text-[52px] lg:text-[58px] font-semibold leading-[1.1] tracking-tight text-white">
-              Content That Speaks.
-
-              <span className="block mt-1 text-blue-500">
-                Words That Work.
-              </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white leading-tight">
+              Professional Content Writing <br />
+              <span className="text-blue-500 font-semibold">Services</span> for Businesses
             </h1>
 
-            <p className="max-w-xl mt-6 text-[16px] sm:text-[17px] leading-relaxed text-slate-300">
-              Engage your audience, strengthen your brand, and improve
-              your search visibility with professionally written
-              content that delivers real value.
+            <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed max-w-xl">
+              RankApex delivers strategic content writing services with keyword research, SEO optimization, engaging blog posts, website copywriting, and brand storytelling to drive organic growth.
             </p>
 
-            <p className="max-w-xl mt-4 text-[15px] leading-[1.85] text-slate-400">
-              At RankApex, we create strategic content that connects
-              your business with the right audience. From SEO-focused
-              articles and engaging blog posts to compelling website
-              copy, our writing services are built around your brand,
-              your customers, and your business goals.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-
-              <motion.a
-                href="/#contact"
-                whileHover={reduceMotion ? {} : { y: -2 }}
-                whileTap={reduceMotion ? {} : { scale: 0.98 }}
-                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-colors duration-200"
-              >
-                Discuss Your Project
-
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </motion.a>
-
-              <Link
-                to="/our-work"
-                className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                View Our Work
-                <ArrowUpRight size={16} />
-              </Link>
-
+            {/* Checkpoints Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 pt-1">
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                <span className="text-sm font-medium text-slate-200">SEO-Optimized Content</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                <span className="text-sm font-medium text-slate-200">Engaging Website Copy</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                <span className="text-sm font-medium text-slate-200">Thorough Topic Research</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                <span className="text-sm font-medium text-slate-200">Plagiarism-Free Writing</span>
+              </div>
             </div>
+
+            {/* Buttons */}
+            <div className="flex flex-wrap gap-4 pt-3">
+              <a
+                href="/our-work"
+                className="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center"
+              >
+                VIEW OUR WORK
+              </a>
+
+              <a
+                href="#contact"
+                className="px-6 py-3 rounded-lg border border-white/20 hover:bg-white/10 text-white font-semibold text-sm transition-all bg-[#090F1E]/80 flex items-center justify-center"
+              >
+                START YOUR PROJECT
+              </a>
+            </div>
+
           </motion.div>
 
-          {/* Right Image (Clean, Modern, Real Workspace look) */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, x: 25 }}
+          {/* Right Image / Mockup */}
+          <motion.div 
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: reduceMotion ? 0 : 0.15,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative"
+            transition={{ duration: 0.7, ease: smoothEase, delay: 0.2 }}
+            className="lg:col-span-5 relative flex justify-center"
           >
-            <div className="group relative overflow-hidden rounded-xl bg-[#0A101A] border border-white/10 shadow-2xl">
-
-              <img
-                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=85"
-                alt="Professional content writing and creative laptop workspace"
-                className="w-full h-[300px] sm:h-[400px] lg:h-[460px] object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105"
-                fetchPriority="high"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-
+            <div className="relative w-full max-w-md">
+              <div className="absolute inset-0 bg-blue-600/20 rounded-2xl blur-2xl" />
+              
+              <div className="relative bg-[#090F1E] border border-white/15 p-2.5 rounded-2xl shadow-2xl backdrop-blur-md">
+                <div className="bg-[#02040A] rounded-xl overflow-hidden border border-white/10 p-1">
+                  <img 
+                    src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" 
+                    alt="Content Writing Services" 
+                    className="rounded-lg w-full h-[280px] sm:h-[320px] object-cover opacity-90 hover:opacity-100 transition-opacity"
+                  />
+                </div>
+              </div>
             </div>
-
-            <div className="flex items-center justify-between gap-3 mt-4 pb-4 border-b border-white/10 px-1">
-              <span className="text-xs text-slate-400">
-                Research. Strategy. Writing.
-              </span>
-
-              <span className="text-xs text-blue-400 font-medium">
-                RankApex Content
-              </span>
-            </div>
-
           </motion.div>
 
         </div>
-
-        {/* Service Highlights */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.6,
-            delay: reduceMotion ? 0 : 0.3,
-          }}
-          className="mt-12 lg:mt-16 grid gap-5 sm:grid-cols-3 border-t border-white/10 pt-7"
-        >
-          <div className="flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-
-            <span className="text-sm font-medium text-slate-300">
-              SEO Content Writing
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 sm:justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-
-            <span className="text-sm font-medium text-slate-300">
-              Website Copywriting
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 sm:justify-end">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-
-            <span className="text-sm font-medium text-slate-300">
-              Blog & Article Writing
-            </span>
-          </div>
-        </motion.div>
-
       </div>
     </section>
   );

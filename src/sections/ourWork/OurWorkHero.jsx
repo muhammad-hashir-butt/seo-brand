@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -9,25 +8,44 @@ const OurWorkHero = () => {
 
   return (
     <section
+      style={{
+        paddingTop: "136px",
+        paddingBottom: "88px",
+      }}
       className="
         relative isolate
         flex items-center justify-center
-        min-h-[65svh]
-        sm:min-h-[68svh]
-        lg:min-h-[72svh]
+        min-h-[75svh]
+        sm:min-h-[82svh]
+        lg:min-h-[86svh]
         overflow-hidden
         bg-[#02040A]
         px-5 sm:px-8 lg:px-16
-        py-20 sm:py-24 lg:py-28
+        border-b border-white/10
       "
     >
-      {/* Background Lighting */}
+      {/* Background UHD Video from public/ourworkseo */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="pointer-events-none absolute inset-0 -z-20 w-full h-full object-cover object-center"
+      >
+        <source
+          src="/ourworkseo/5977263-uhd_3840_2160_25fps.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Dark Black & Deep Royal-Blue Cinematic Overlay */}
       <div
         aria-hidden="true"
-        className="
-          absolute inset-0 -z-10
-          pointer-events-none overflow-hidden
-        "
+        className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2,4,10,0.80) 0%, rgba(4,10,28,0.66) 50%, rgba(2,4,10,0.96) 100%)",
+        }}
       >
         <motion.div
           initial={false}
@@ -56,36 +74,10 @@ const OurWorkHero = () => {
             `,
           }}
         />
-
-        {/* Smooth Top Transition */}
-        <div
-          className="
-            absolute inset-x-0 top-0
-            h-[20%]
-            bg-gradient-to-b
-            from-[#02040A] to-transparent
-          "
-        />
-
-        {/* Smooth Bottom Transition */}
-        <div
-          className="
-            absolute inset-x-0 bottom-0
-            h-[25%]
-            bg-gradient-to-t
-            from-[#02040A] to-transparent
-          "
-        />
       </div>
 
       {/* Main Content */}
-      <div
-        className="
-          relative z-10
-          mx-auto w-full max-w-[1250px]
-          text-center
-        "
-      >
+      <div className="relative z-10 mx-auto w-full max-w-[1250px] text-center">
         {/* Main Heading */}
         <h1
           className="
@@ -145,21 +137,11 @@ const OurWorkHero = () => {
             }}
             className="mt-2 block"
           >
-            <span className="text-[#5285F5]">
-              Strategy
-            </span>
-
+            <span className="text-[#5285F5]">Strategy</span>
             {", "}
-
-            <span className="text-[#5285F5]">
-              AI
-            </span>
-
+            <span className="text-[#5285F5]">AI</span>
             {" & "}
-
-            <span className="text-[#5285F5]">
-              Search
-            </span>
+            <span className="text-[#5285F5]">Search</span>
           </motion.span>
         </h1>
 
@@ -191,15 +173,13 @@ const OurWorkHero = () => {
             lg:text-[18px]
             font-normal
             leading-[1.85]
-            text-[#A5ADBC]
+            text-slate-200
           "
         >
-          At RankApex, we bring together technical SEO,
-          intelligent search strategies, and AI-driven
-          visibility to help businesses connect with the
-          right audience, generate qualified leads, and
-          build a stronger presence across an evolving
-          digital landscape.
+          At RankApex, we bring together technical SEO, intelligent search
+          strategies, and AI-driven visibility to help businesses connect with
+          the right audience, generate qualified leads, and build a stronger
+          presence across an evolving digital landscape.
         </motion.p>
 
         {/* Supporting Description */}
@@ -229,14 +209,13 @@ const OurWorkHero = () => {
             lg:text-[17px]
             font-normal
             leading-[1.85]
-            text-[#929DB0]
+            text-slate-300
           "
         >
-          Explore our work across different industries
-          and discover how thoughtful execution,
-          data-backed decisions, and long-term search
-          strategies turn complex business challenges
-          into measurable opportunities for growth.
+          Explore our work across different industries and discover how
+          thoughtful execution, data-backed decisions, and long-term search
+          strategies turn complex business challenges into measurable
+          opportunities for growth.
         </motion.p>
       </div>
     </section>
