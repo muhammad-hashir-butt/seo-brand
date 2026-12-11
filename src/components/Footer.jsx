@@ -64,7 +64,7 @@ const Footer = () => {
 
             {/* SEO Wordmark */}
             <a href="#home" className="inline-flex items-baseline gap-1.5">
-              <span className="text-xl font-bold tracking-tight text-[#151515]">
+              <span className="text-2xl font-bold tracking-tight text-[#151515]">
                 SEO
                 <span className="text-[#65C99F]">.</span>
               </span>
@@ -72,13 +72,13 @@ const Footer = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#A3F7D2] inline-block" />
             </a>
 
-            <p className="max-w-[260px] text-sm text-[#666666] leading-relaxed">
+            <p className="max-w-[260px] text-base sm:text-[17px] text-[#666666] leading-relaxed">
               Helping businesses strengthen their online presence through
               strategic SEO, technical optimization, and sustainable organic
               search growth.
             </p>
 
-            <div className="space-y-3 text-sm text-[#666666]">
+            <div className="space-y-3 text-base sm:text-[16px] text-[#666666]">
 
               <p className="flex items-start gap-2.5 leading-relaxed">
                 <MapPin className="w-4 h-4 text-[#65C99F] shrink-0 mt-1" />
@@ -113,7 +113,7 @@ const Footer = () => {
                   <Phone className="w-4 h-4" />
                 </span>
 
-                <span className="text-sm font-semibold text-[#151515] group-hover:text-[#65C99F] transition-colors">
+                <span className="text-base sm:text-lg font-semibold text-[#151515] group-hover:text-[#65C99F] transition-colors">
                   (773) 789-8636
                 </span>
 
@@ -131,7 +131,7 @@ const Footer = () => {
             transition={{ duration: 0.55, delay: 0.08, ease: smoothEase }}
           >
 
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#151515] mb-5">
+            <h4 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#151515] mb-5">
               MENU
             </h4>
 
@@ -142,7 +142,7 @@ const Footer = () => {
 
                   <a
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
+                    className="group inline-flex items-center gap-1.5 text-base sm:text-[16px] text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
                   >
                     <span>{link.label}</span>
 
@@ -164,7 +164,7 @@ const Footer = () => {
             transition={{ duration: 0.55, delay: 0.14, ease: smoothEase }}
           >
 
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#151515] mb-5">
+            <h4 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#151515] mb-5">
               SERVICES
             </h4>
 
@@ -175,7 +175,7 @@ const Footer = () => {
 
                   <a
                     href={link.href}
-                    className="inline-block text-sm text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
+                    className="inline-block text-base sm:text-[16px] text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
                   >
                     {link.label}
                   </a>
@@ -195,7 +195,7 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.2, ease: smoothEase }}
           >
 
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#151515] mb-5">
+            <h4 className="text-sm sm:text-base font-bold uppercase tracking-widest text-[#151515] mb-5">
               MARKETS
             </h4>
 
@@ -206,7 +206,7 @@ const Footer = () => {
 
                   <a
                     href={link.href}
-                    className="inline-block text-sm text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
+                    className="inline-block text-base sm:text-[16px] text-[#666666] hover:text-[#151515] transition-all duration-200 hover:translate-x-1"
                   >
                     {link.label}
                   </a>
@@ -237,11 +237,11 @@ const Footer = () => {
 
             <div className="leading-none">
 
-              <span className="block text-[12px] font-semibold tracking-tight mb-1 text-[#151515]">
+              <span className="block text-sm font-semibold tracking-tight mb-1 text-[#151515]">
                 Google
               </span>
 
-              <span className="block text-[19px] font-normal text-[#151515] tracking-tight">
+              <span className="block text-[21px] font-normal text-[#151515] tracking-tight">
                 Search
               </span>
 
@@ -261,11 +261,11 @@ const Footer = () => {
             </svg>
 
             <div className="leading-tight">
-              <span className="block text-sm font-bold text-[#151515]">
+              <span className="block text-base font-bold text-[#151515]">
                 OpenAI
               </span>
 
-              <span className="block text-xs text-[#777777]">
+              <span className="block text-sm text-[#777777]">
                 AI Technology
               </span>
             </div>
@@ -290,11 +290,11 @@ const Footer = () => {
             </svg>
 
             <div className="leading-tight">
-              <span className="block text-sm font-bold tracking-wider text-[#151515]">
+              <span className="block text-base font-bold tracking-wider text-[#151515]">
                 SEMRUSH
               </span>
 
-              <span className="block text-xs text-[#777777]">
+              <span className="block text-sm text-[#777777]">
                 SEO Platform
               </span>
             </div>
@@ -322,11 +322,11 @@ const Footer = () => {
             </svg>
 
             <div className="leading-tight">
-              <span className="block text-sm font-bold text-[#151515]">
+              <span className="block text-base font-bold text-[#151515]">
                 SE Ranking
               </span>
 
-              <span className="block text-xs text-[#777777]">
+              <span className="block text-sm text-[#777777]">
                 SEO Platform
               </span>
             </div>
@@ -345,11 +345,11 @@ const Footer = () => {
             </svg>
 
             <div className="leading-tight">
-              <span className="block text-sm font-bold text-[#151515]">
+              <span className="block text-base font-bold text-[#151515]">
                 WordPress
               </span>
 
-              <span className="block text-xs text-[#777777]">
+              <span className="block text-sm text-[#777777]">
                 Platform
               </span>
             </div>
@@ -377,11 +377,11 @@ const Footer = () => {
             </svg>
 
             <div className="leading-tight">
-              <span className="block text-sm font-bold text-[#151515]">
+              <span className="block text-base font-bold text-[#151515]">
                 Astro
               </span>
 
-              <span className="block text-xs text-[#777777]">
+              <span className="block text-sm text-[#777777]">
                 Framework
               </span>
             </div>
@@ -393,7 +393,7 @@ const Footer = () => {
         {/* Bottom Copyright & Legal Bar */}
         <div
           style={{ paddingTop: "24px" }}
-          className="border-t border-[#e5e5e5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#777777]"
+          className="border-t border-[#e5e5e5] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#777777]"
         >
 
           <p>

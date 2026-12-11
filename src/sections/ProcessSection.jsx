@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -113,7 +114,7 @@ const AuditDonut = ({ score, segments }) => {
         })}
       </svg>
 
-      <span className="absolute text-2xl font-bold text-white tracking-tight tabular-nums">
+      <span className="absolute text-3xl font-bold text-white tracking-tight tabular-nums">
         {displayScore}
       </span>
     </div>
@@ -138,15 +139,15 @@ const ProcessSection = () => {
           transition={{ duration: 0.65, ease: smoothEase }}
           className="max-w-2xl mb-12 lg:mb-14"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#555555]">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#555555]">
             HOW WE WORK
           </p>
 
-          <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight">
+          <h2 className="mt-2.5 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#151515] leading-tight tracking-tight">
             A Simple SEO Process Designed to Help Your Business Grow
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#555555] leading-relaxed max-w-xl">
+          <p className="mt-4 text-base sm:text-lg text-[#555555] leading-relaxed max-w-xl">
             Good SEO takes the right strategy, consistent work, and regular
             improvements. We follow a clear step-by-step process to help
             your business improve its search visibility, attract relevant
@@ -193,7 +194,7 @@ const ProcessSection = () => {
                     }`}
                   >
                     <span
-                      className={`text-lg sm:text-xl font-semibold tracking-tight transition-colors duration-200 ${
+                      className={`text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-200 ${
                         isOpen
                           ? "text-[#151515]"
                           : "text-[#777777] group-hover:text-[#151515]"
@@ -203,7 +204,7 @@ const ProcessSection = () => {
                     </span>
 
                     <span
-                      className={`text-base sm:text-lg font-medium tabular-nums transition-colors duration-200 ${
+                      className={`text-lg sm:text-xl font-medium tabular-nums transition-colors duration-200 ${
                         isOpen
                           ? "text-[#151515] bg-[#A3F7D2] px-2 py-1 rounded-md"
                           : "text-[#999999] group-hover:text-[#151515]"
@@ -224,12 +225,12 @@ const ProcessSection = () => {
                       >
                         <div className="pt-4 pl-4 pr-4 sm:pr-8">
 
-                          <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
+                          <p className="text-base sm:text-lg text-[#555555] leading-relaxed">
                             {step.description}
                           </p>
 
                           <div className="mt-4 p-4 rounded-xl bg-[#f5fdf9] border border-[#d9f5e8]">
-                            <p className="text-sm text-[#333333] leading-relaxed">
+                            <p className="text-base text-[#333333] leading-relaxed">
                               <span className="font-bold text-[#151515]">
                                 {step.result.split(":")[0]}:
                               </span>{" "}
@@ -282,17 +283,17 @@ const ProcessSection = () => {
                       className="ml-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white flex items-center gap-2">
+                        <span className="text-sm font-semibold text-white flex items-center gap-2">
                           <SearchCheck className="w-4 h-4 text-[#A3F7D2]" />
                           Website SEO Audit
                         </span>
 
-                        <span className="text-[11px] font-medium text-[#A3F7D2]">
+                        <span className="text-xs font-medium text-[#A3F7D2]">
                           Step 01
                         </span>
                       </div>
 
-                      <div className="p-4 space-y-3 text-xs">
+                      <div className="p-4 space-y-3 text-sm">
 
                         <div className="flex items-center justify-between text-[#cccccc]">
                           <span className="flex items-center gap-2">
@@ -344,11 +345,11 @@ const ProcessSection = () => {
                       className="mr-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           Sample audit snapshot
                         </span>
 
-                        <span className="text-[11px] text-[#A3F7D2]">
+                        <span className="text-xs text-[#A3F7D2]">
                           Example only
                         </span>
                       </div>
@@ -364,7 +365,7 @@ const ProcessSection = () => {
                           ]}
                         />
 
-                        <div className="flex-1 space-y-2.5 text-xs">
+                        <div className="flex-1 space-y-2.5 text-sm">
 
                           <div className="flex items-center justify-between">
                             <span className="flex items-center gap-2 text-[#cccccc]">
@@ -387,7 +388,7 @@ const ProcessSection = () => {
                             </span>
                           </div>
 
-                          <p className="text-[10px] text-[#999999] pt-1">
+                          <p className="text-xs text-[#999999] pt-1">
                             Illustrative sample score
                           </p>
 
@@ -413,14 +414,14 @@ const ProcessSection = () => {
                       className="ml-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           Keyword Research
                         </span>
 
                         <Target className="w-4 h-4 text-[#A3F7D2]" />
                       </div>
 
-                      <div className="p-4 space-y-3 text-xs">
+                      <div className="p-4 space-y-3 text-sm">
 
                         <div className="flex justify-between text-[#cccccc]">
                           <span>Buyer-intent keywords</span>
@@ -458,12 +459,12 @@ const ProcessSection = () => {
                       className="mr-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           Your SEO Roadmap
                         </span>
                       </div>
 
-                      <div className="p-4 space-y-3 text-xs text-[#cccccc]">
+                      <div className="p-4 space-y-3 text-sm text-[#cccccc]">
 
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#A3F7D2] shrink-0" />
@@ -501,16 +502,16 @@ const ProcessSection = () => {
                       className="ml-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           SEO Implementation
                         </span>
 
-                        <span className="text-xs text-[#A3F7D2] font-medium">
+                        <span className="text-sm text-[#A3F7D2] font-medium">
                           Workflow
                         </span>
                       </div>
 
-                      <div className="p-4 space-y-3 text-xs text-[#cccccc]">
+                      <div className="p-4 space-y-3 text-sm text-[#cccccc]">
 
                         <div className="flex items-center justify-between">
                           <span>Technical SEO improvements</span>
@@ -551,7 +552,7 @@ const ProcessSection = () => {
                       className="mr-auto w-full max-w-[330px] rounded-xl bg-[#202020] border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.4)] overflow-hidden"
                     >
                       <div className="px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           Example Website Health
                         </span>
                       </div>
@@ -566,7 +567,7 @@ const ProcessSection = () => {
                           ]}
                         />
 
-                        <div className="flex-1 space-y-2 text-xs">
+                        <div className="flex-1 space-y-2 text-sm">
 
                           <div className="flex justify-between text-[#cccccc]">
                             <span>Technical Review</span>
@@ -612,7 +613,7 @@ const ProcessSection = () => {
                     >
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
 
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           SEO Performance Tracking
                         </span>
 
@@ -620,7 +621,7 @@ const ProcessSection = () => {
 
                       </div>
 
-                      <div className="p-4 space-y-3 text-xs">
+                      <div className="p-4 space-y-3 text-sm">
 
                         <div className="flex justify-between text-[#cccccc]">
                           <span>Organic website traffic</span>
@@ -659,12 +660,12 @@ const ProcessSection = () => {
                     >
 
                       <div className="px-4 py-3 border-b border-white/10">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-sm font-semibold text-white">
                           Continuous SEO Improvements
                         </span>
                       </div>
 
-                      <div className="p-4 text-xs text-[#cccccc] leading-relaxed">
+                      <div className="p-4 text-sm text-[#cccccc] leading-relaxed">
                         Every month, we review your website's performance,
                         identify new keyword opportunities, improve pages
                         that need attention, and adjust the SEO strategy
@@ -675,7 +676,7 @@ const ProcessSection = () => {
 
                         <a
                           href="#contact"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3F7D2] hover:text-white transition-colors group"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3F7D2] hover:text-white transition-colors group"
                         >
                           <span>Discuss Your SEO Goals</span>
 
@@ -691,7 +692,7 @@ const ProcessSection = () => {
               </AnimatePresence>
 
               {/* Dashboard Disclaimer */}
-              <p className="relative z-10 mt-6 pt-4 border-t border-white/10 text-[10px] text-[#999999] leading-relaxed">
+              <p className="relative z-10 mt-6 pt-4 border-t border-white/10 text-xs text-[#999999] leading-relaxed">
                 Dashboard visuals are illustrative examples of the SEO
                 review and reporting process, not actual client performance
                 results.
@@ -713,11 +714,11 @@ const ProcessSection = () => {
 
           <div className="max-w-2xl">
 
-            <h3 className="text-xl sm:text-2xl font-bold text-[#151515]">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#151515]">
               Ready to Improve Your Website's Search Visibility?
             </h3>
 
-            <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+            <p className="mt-2 text-base text-[#555555] leading-relaxed">
               Every business has different SEO needs. Let's understand
               your goals, review your current website, and identify
               opportunities that can help you attract more relevant
@@ -728,7 +729,7 @@ const ProcessSection = () => {
 
           <a
             href="#contact"
-            className="shrink-0 inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold uppercase text-xs sm:text-sm transition-colors duration-200"
+            className="shrink-0 inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold uppercase text-sm sm:text-base transition-colors duration-200"
           >
             Start Your SEO Journey
 

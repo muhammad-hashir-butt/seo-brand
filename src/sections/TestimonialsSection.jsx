@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Star, ArrowLeft, ArrowRight } from "lucide-react";
 
-const smoothEase = [0.22, 1, 0.36, 1];
+const smoothEase = [0.22, 1, 1, 1];
 
 const testimonials = [
   {
@@ -69,7 +69,7 @@ const Avatar = ({ photo, initials, name, avatarBg }) => {
   if (failed || !photo) {
     return (
       <div
-        className={`w-10 h-10 rounded-full ${avatarBg} text-[#151515] text-xs font-semibold flex items-center justify-center shrink-0 border border-[#e5e5e5]`}
+        className={`w-10 h-10 rounded-full ${avatarBg} text-[#151515] text-sm font-semibold flex items-center justify-center shrink-0 border border-[#e5e5e5]`}
       >
         {initials}
       </div>
@@ -133,11 +133,11 @@ const TestimonialsSection = () => {
             transition={{ duration: 0.6, ease: smoothEase }}
             className="max-w-xl"
           >
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#555555]">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#555555]">
               TESTIMONIALS
             </p>
 
-            <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight">
+            <h2 className="mt-2.5 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#151515] leading-tight tracking-tight">
               Trusted by businesses to strengthen their online presence and grow
             </h2>
           </motion.div>
@@ -210,7 +210,7 @@ const TestimonialsSection = () => {
                   </div>
 
                   {/* Review Quote */}
-                  <p className="text-sm text-[#555555] leading-relaxed whitespace-normal">
+                  <p className="text-base sm:text-[17px] text-[#555555] leading-relaxed whitespace-normal">
                     {item.quote}
                   </p>
 
@@ -227,11 +227,11 @@ const TestimonialsSection = () => {
                   />
 
                   <div className="min-w-0">
-                    <h4 className="text-sm font-semibold text-[#151515] truncate">
+                    <h4 className="text-base font-semibold text-[#151515] truncate">
                       {item.name}
                     </h4>
 
-                    <p className="text-xs text-[#777777] truncate">
+                    <p className="text-sm text-[#777777] truncate">
                       {item.company}
                     </p>
                   </div>
@@ -257,11 +257,11 @@ const TestimonialsSection = () => {
 
               <div className="relative z-10 space-y-2">
 
-                <div className="text-5xl font-bold text-[#A3F7D2] tracking-tight">
+                <div className="text-6xl font-bold text-[#A3F7D2] tracking-tight">
                   150+
                 </div>
 
-                <p className="text-base font-medium text-white">
+                <p className="text-lg font-medium text-white">
                   Five-star reviews
                 </p>
 
@@ -277,7 +277,7 @@ const TestimonialsSection = () => {
                 <div className="pt-4">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#A3F7D2] hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-[#A3F7D2] hover:text-white transition-colors group"
                   >
                     <span>See all reviews</span>
 

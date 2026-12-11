@@ -1,3 +1,4 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { Search, PenTool, LineChart, Rocket, ArrowRight } from "lucide-react";
@@ -54,11 +55,11 @@ const ApproachSection = () => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: smoothEase }}
         >
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#555555]">
+          <p className="text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#555555]">
             OUR APPROACH TO ORGANIC GROWTH
           </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#151515] leading-[1.18] tracking-[-0.02em]">
+          <h2 className="mt-3 text-4xl sm:text-5xl lg:text-[60px] font-bold text-[#151515] leading-[1.18] tracking-[-0.02em]">
             Strategy, Technology & Growth <br className="hidden sm:block" />
             <span className="bg-[#A3F7D2] px-2">
               - Working Together
@@ -72,7 +73,7 @@ const ApproachSection = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, delay: 0.1, ease: smoothEase }}
-          className="mt-5 max-w-2xl mx-auto text-[15px] sm:text-[15.5px] text-[#555555] leading-relaxed"
+          className="mt-5 max-w-2xl mx-auto text-[17px] sm:text-[18px] text-[#555555] leading-relaxed"
         >
           Your online presence should be more than just a static listing. We
           bring technical SEO, search strategy, high-intent content, and ongoing
@@ -90,7 +91,7 @@ const ApproachSection = () => {
         >
           <a
             href="/about"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-xs sm:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-200 group"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm sm:text-[15px] font-semibold uppercase tracking-wider transition-colors duration-200 group"
           >
             <span>Learn More About Us</span>
 
@@ -139,18 +140,18 @@ const ApproachSection = () => {
                     </div>
 
                     {/* Small Number Pill on Top-Left */}
-                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-[#151515] text-[#A3F7D2] text-xs font-bold flex items-center justify-center border-2 border-white shadow">
+                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-[#151515] text-[#A3F7D2] text-sm font-bold flex items-center justify-center border-2 border-white shadow">
                       {step.number}
                     </span>
 
                   </div>
 
                   {/* Step Title & Description */}
-                  <h3 className="text-[17px] font-bold text-[#151515] mb-2">
+                  <h3 className="text-[21px] sm:text-[22px] font-bold text-[#151515] mb-2">
                     {step.title}
                   </h3>
 
-                  <p className="text-[13.5px] text-[#666666] leading-relaxed max-w-[220px]">
+                  <p className="text-[16px] sm:text-[17px] text-[#666666] leading-relaxed max-w-[250px]">
                     {step.description}
                   </p>
 
