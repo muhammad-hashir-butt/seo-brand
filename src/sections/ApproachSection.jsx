@@ -43,33 +43,36 @@ const ApproachSection = () => {
   return (
     <section
       id="approach"
-      className="relative overflow-hidden bg-[#02040A] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-white py-20 lg:py-28 border-t border-[#e5e5e5]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
-        {/* Eyebrow & Heading sliding from Left */}
+
+        {/* Eyebrow & Heading */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: smoothEase }}
         >
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-blue-400">
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#555555]">
             OUR APPROACH TO ORGANIC GROWTH
           </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.18] tracking-[-0.02em]">
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#151515] leading-[1.18] tracking-[-0.02em]">
             Strategy, Technology & Growth <br className="hidden sm:block" />
-            <span className="text-blue-500">- Working Together</span>
+            <span className="bg-[#A3F7D2] px-2">
+              - Working Together
+            </span>
           </h2>
         </motion.div>
 
-        {/* Supporting Text sliding from Right */}
+        {/* Supporting Text */}
         <motion.p
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, delay: 0.1, ease: smoothEase }}
-          className="mt-5 max-w-2xl mx-auto text-[15px] sm:text-[15.5px] text-slate-300 leading-relaxed"
+          className="mt-5 max-w-2xl mx-auto text-[15px] sm:text-[15.5px] text-[#555555] leading-relaxed"
         >
           Your online presence should be more than just a static listing. We
           bring technical SEO, search strategy, high-intent content, and ongoing
@@ -77,7 +80,7 @@ const ApproachSection = () => {
           business goals.
         </motion.p>
 
-        {/* CTA Button */}
+        {/* About Page CTA Button */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,26 +89,29 @@ const ApproachSection = () => {
           className="mt-8"
         >
           <a
-            href="#contact"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-200 group"
+            href="/about"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-xs sm:text-[13px] font-semibold uppercase tracking-wider transition-colors duration-200 group"
           >
             <span>Learn More About Us</span>
+
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </motion.div>
 
         {/* 4-Step Connected Timeline */}
         <div className="relative mt-16 lg:mt-20">
+
           {/* Horizontal Connecting Line (Desktop Only) */}
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.85, delay: 0.15, ease: smoothEase }}
-            className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-[1px] bg-blue-500/35 origin-center"
+            className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-[2px] bg-[#A3F7D2] origin-center"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative z-10">
+
             {approachSteps.map((step, index) => {
               const IconComponent = step.icon;
 
@@ -122,30 +128,39 @@ const ApproachSection = () => {
                   }}
                   className="flex flex-col items-center text-center group"
                 >
-                  {/* White Circular Icon Badge with Step Number */}
+
+                  {/* Mint Circular Icon Badge with Step Number */}
                   <div className="relative mb-5">
-                    <div className="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.45)] border-4 border-[#0B1222] group-hover:scale-105 transition-transform duration-200">
+
+                    <div className="w-20 h-20 rounded-full bg-[#A3F7D2] text-[#151515] flex items-center justify-center shadow-[0_8px_25px_rgba(0,0,0,0.08)] border-4 border-white group-hover:scale-105 group-hover:shadow-[0_10px_30px_rgba(163,247,210,0.45)] transition-all duration-200">
+
                       <IconComponent className="w-7 h-7 stroke-[2]" />
+
                     </div>
 
                     {/* Small Number Pill on Top-Left */}
-                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center border-2 border-[#02040A] shadow">
+                    <span className="absolute -top-1 -left-1 w-7 h-7 rounded-full bg-[#151515] text-[#A3F7D2] text-xs font-bold flex items-center justify-center border-2 border-white shadow">
                       {step.number}
                     </span>
+
                   </div>
 
                   {/* Step Title & Description */}
-                  <h3 className="text-[17px] font-bold text-white mb-2">
+                  <h3 className="text-[17px] font-bold text-[#151515] mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-[13.5px] text-slate-400 leading-relaxed max-w-[220px]">
+
+                  <p className="text-[13.5px] text-[#666666] leading-relaxed max-w-[220px]">
                     {step.description}
                   </p>
+
                 </motion.div>
               );
             })}
+
           </div>
         </div>
+
       </div>
     </section>
   );

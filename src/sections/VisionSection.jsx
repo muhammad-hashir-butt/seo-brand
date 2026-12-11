@@ -40,7 +40,7 @@ const AnimatedCounter = ({ target, suffix }) => {
   return (
     <span ref={ref}>
       {count}
-      <span className="text-blue-500">{suffix}</span>
+      <span className="text-[#151515]">{suffix}</span>
     </span>
   );
 };
@@ -49,31 +49,34 @@ const VisionSection = () => {
   return (
     <section
       id="vision"
-      className="relative overflow-hidden bg-[#02040A] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-white py-20 lg:py-28 border-t border-[#e5e5e5]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
         {/* PART 1: Animated Count-Up Stats Strip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: smoothEase }}
-          className="border-y border-white/15"
+          className="border-y border-[#e5e5e5]"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e5e5]">
             {stats.map((item) => (
               <div
                 key={item.label}
-                className="group relative px-6 py-8 sm:py-9 text-center lg:text-left overflow-hidden hover:bg-[#080F21] transition-colors duration-200"
+                className="group relative px-6 py-8 sm:py-9 text-center lg:text-left overflow-hidden hover:bg-[#f5f5f5] transition-colors duration-200"
               >
-                <div className="text-4xl font-bold text-white tracking-tight tabular-nums">
+                <div className="text-4xl font-bold text-[#151515] tracking-tight tabular-nums">
                   <AnimatedCounter target={item.target} suffix={item.suffix} />
                 </div>
-                <p className="mt-2 text-sm text-slate-400 group-hover:text-slate-200 transition-colors">
+
+                <p className="mt-2 text-sm text-[#555555] group-hover:text-[#151515] transition-colors">
                   {item.label}
                 </p>
+
                 {/* Bottom Hover Accent Line */}
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#A3F7D2] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
               </div>
             ))}
           </div>
@@ -84,6 +87,7 @@ const VisionSection = () => {
           style={{ marginTop: "80px" }}
           className="max-w-5xl mx-auto flex flex-col md:flex-row items-start gap-6 md:gap-16"
         >
+
           {/* Left Animated Line + Label */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -98,9 +102,10 @@ const VisionSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: smoothEase }}
               style={{ transformOrigin: "left" }}
-              className="w-7 h-[2px] bg-blue-500 inline-block"
+              className="w-7 h-[2px] bg-[#A3F7D2] inline-block"
             />
-            <span className="text-xs font-semibold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#555555] whitespace-nowrap">
               OUR VISION / 01
             </span>
           </motion.div>
@@ -112,7 +117,7 @@ const VisionSection = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight"
             >
               Your digital presence should do more than simply exist.
             </motion.h2>
@@ -122,7 +127,7 @@ const VisionSection = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.65, delay: 0.1, ease: smoothEase }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-blue-500 leading-tight tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight"
             >
               It should rank where buyers search and move your revenue forward.
             </motion.p>

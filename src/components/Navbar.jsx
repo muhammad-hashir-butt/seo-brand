@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, Phone, Menu, X } from "lucide-react";
@@ -41,7 +42,7 @@ const navItems = [
       { label: "B2B & Enterprise", href: "#approach" },
     ],
   },
-  { name: "About", href: "/about" }, // Updated to /about route
+  { name: "About", href: "/about" },
   { name: "Blog", href: "#faq" },
 ];
 
@@ -114,10 +115,13 @@ const Navbar = () => {
       initial={{ y: -72, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: smoothEase }}
+      style={{
+        fontFamily: 'Georgia, "Times New Roman", serif',
+      }}
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 backdrop-blur-md ${
         scrolled
-          ? "bg-[#04070F]/98 border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.65)]"
-          : "bg-[#050811]/90 border-white/10"
+          ? "bg-white border-black/10 shadow-[0_10px_35px_rgba(0,0,0,0.08)]"
+          : "bg-white border-black/10"
       }`}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -126,6 +130,7 @@ const Navbar = () => {
             scrolled ? "h-[64px]" : "h-[74px]"
           }`}
         >
+          {/* Brand */}
           <motion.a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -133,8 +138,8 @@ const Navbar = () => {
             transition={{ duration: 0.2 }}
             className="flex items-baseline gap-1.5 shrink-0 cursor-pointer"
           >
-            <span className="text-xl font-bold tracking-tight text-white">
-              Rank<span className="text-blue-500">Apex</span>
+            <span className="text-2xl font-normal tracking-tight text-[#151515]">
+              SEO &amp; Growth
             </span>
 
             <motion.span
@@ -144,10 +149,11 @@ const Navbar = () => {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block"
+              className="w-1.5 h-1.5 rounded-full bg-[#151515] inline-block"
             />
           </motion.a>
 
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center h-full">
             {navItems.map((item) => {
               const isRouteActive =
@@ -180,10 +186,10 @@ const Navbar = () => {
                   <a
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`relative h-full flex items-center gap-1.5 px-5 text-[14.5px] font-medium transition-colors duration-200 ${
+                    className={`relative h-full flex items-center gap-1.5 px-5 text-[16px] font-normal transition-colors duration-200 ${
                       isActive
-                        ? "text-white"
-                        : "text-slate-300 hover:text-white"
+                        ? "text-[#151515]"
+                        : "text-[#454545] hover:text-[#151515]"
                     }`}
                   >
                     {isActive && (
@@ -194,11 +200,13 @@ const Navbar = () => {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-white z-10"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#151515] z-10"
                       />
                     )}
 
-                    <span className="relative z-10">{item.name}</span>
+                    <span className="relative z-10">
+                      {item.name}
+                    </span>
 
                     {item.dropdown && (
                       <ChevronDown
@@ -209,6 +217,7 @@ const Navbar = () => {
                     )}
                   </a>
 
+                  {/* Desktop Dropdown */}
                   <AnimatePresence>
                     {item.dropdown && activeDropdown === item.name && (
                       <motion.div
@@ -222,7 +231,7 @@ const Navbar = () => {
                         style={{ transformOrigin: "top" }}
                         className="absolute left-0 top-full w-72 z-50"
                       >
-                        <div className="bg-[#090F1E] border border-t-0 border-white/12 shadow-[0_20px_45px_rgba(0,0,0,0.8)] divide-y divide-white/8 overflow-hidden">
+                        <div className="bg-white border border-t-0 border-black/10 shadow-[0_20px_45px_rgba(0,0,0,0.10)] divide-y divide-black/5 overflow-hidden rounded-b-xl">
                           {item.dropdown.map((subItem, idx) => (
                             <motion.a
                               key={subItem.label}
@@ -237,7 +246,7 @@ const Navbar = () => {
                                 delay: idx * 0.025,
                                 ease: smoothEase,
                               }}
-                              className="block px-4 py-3 text-[13.5px] font-normal text-slate-300 hover:bg-white/10 hover:text-white hover:pl-5 transition-all duration-150"
+                              className="block px-4 py-3 text-[15px] font-normal text-[#151515] hover:bg-[#A3F7D2]/30 hover:text-black hover:pl-5 transition-all duration-150"
                             >
                               {subItem.label}
                             </motion.a>
@@ -251,11 +260,12 @@ const Navbar = () => {
             })}
           </div>
 
+          {/* Desktop Contact Area */}
           <div className="hidden lg:flex items-center gap-6 shrink-0">
             <motion.a
               href="tel:+17737898636"
               whileHover="hover"
-              className="flex items-center gap-2 text-[14px] font-semibold text-white hover:text-slate-200 transition-colors"
+              className="flex items-center gap-2 text-[14px] font-medium text-[#151515] hover:text-[#555555] transition-colors"
             >
               <motion.span
                 variants={{
@@ -266,27 +276,29 @@ const Navbar = () => {
                 }}
                 className="inline-flex"
               >
-                <Phone className="w-4 h-4 text-blue-500" />
+                <Phone className="w-4 h-4 text-[#151515]" />
               </motion.span>
 
               <span>773-789-8636</span>
             </motion.a>
 
+            {/* Mint Green Contact Button */}
             <motion.a
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
-              className="px-5 py-2.5 rounded-md bg-white hover:bg-slate-200 text-[#050811] font-semibold text-[14px] transition-colors duration-200"
+              className="px-5 py-2.5 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold text-[14px] uppercase transition-colors duration-200"
             >
               Contact
             </motion.a>
           </div>
 
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-md bg-white/10 text-white border border-white/12 hover:bg-white/20 transition-colors"
+            className="lg:hidden p-2 rounded-md bg-[#A3F7D2] text-[#151515] border border-[#A3F7D2] hover:border-[#82E8BC] hover:bg-[#82E8BC] transition-colors duration-200"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? (
@@ -297,6 +309,7 @@ const Navbar = () => {
           </button>
         </div>
 
+        {/* Mobile Navigation */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -304,7 +317,7 @@ const Navbar = () => {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: smoothEase }}
-              className="lg:hidden overflow-hidden border-t border-white/10 bg-[#050811]"
+              className="lg:hidden overflow-hidden border-t border-black/10 bg-white"
             >
               <div className="py-4 space-y-1.5">
                 {navItems.map((item) => (
@@ -320,7 +333,7 @@ const Navbar = () => {
                                 : item.name
                             )
                           }
-                          className="w-full flex items-center justify-between px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
+                          className="w-full flex items-center justify-between px-3 py-2.5 text-[#151515] font-normal hover:bg-[#A3F7D2]/30 rounded-md transition-colors"
                         >
                           <span>{item.name}</span>
 
@@ -343,7 +356,7 @@ const Navbar = () => {
                                 duration: 0.25,
                                 ease: smoothEase,
                               }}
-                              className="overflow-hidden pl-4 mt-1 space-y-1 border-l border-white/15 ml-3"
+                              className="overflow-hidden pl-4 mt-1 space-y-1 border-l border-black/10 ml-3"
                             >
                               {item.dropdown.map((sub) => (
                                 <a
@@ -352,7 +365,7 @@ const Navbar = () => {
                                   onClick={(e) =>
                                     handleNavClick(e, sub.href)
                                   }
-                                  className="block px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-md"
+                                  className="block px-3 py-2 text-[15px] text-[#151515] hover:text-black hover:bg-[#A3F7D2]/30 rounded-md transition-colors"
                                 >
                                   {sub.label}
                                 </a>
@@ -367,7 +380,7 @@ const Navbar = () => {
                         onClick={(e) =>
                           handleNavClick(e, item.href)
                         }
-                        className="block px-3 py-2.5 text-white font-medium hover:bg-white/10 rounded-md transition-colors"
+                        className="block px-3 py-2.5 text-[#151515] font-normal hover:bg-[#A3F7D2]/30 rounded-md transition-colors"
                       >
                         {item.name}
                       </a>
@@ -375,20 +388,23 @@ const Navbar = () => {
                   </div>
                 ))}
 
-                <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-3">
+                {/* Mobile Contact Area */}
+                <div className="pt-3 mt-2 border-t border-black/10 flex flex-col gap-3">
                   <a
                     href="tel:+17737898636"
-                    className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-blue-400"
+                    className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-[#151515]"
                   >
-                    <Phone className="w-4 h-4" /> 773-789-8636
+                    <Phone className="w-4 h-4" />
+                    773-789-8636
                   </a>
 
+                  {/* Mobile Mint Green Contact Button */}
                   <a
                     href="#contact"
                     onClick={(e) =>
                       handleNavClick(e, "#contact")
                     }
-                    className="w-full text-center py-2.5 rounded-md bg-white text-[#050811] font-semibold text-sm"
+                    className="w-full text-center py-2.5 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold text-sm uppercase transition-colors duration-200"
                   >
                     Contact
                   </a>
@@ -399,9 +415,10 @@ const Navbar = () => {
         </AnimatePresence>
       </nav>
 
+      {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX, transformOrigin: "left" }}
-        className="h-[2px] w-full bg-blue-500"
+        className="h-[2px] w-full bg-[#151515]"
       />
     </motion.header>
   );

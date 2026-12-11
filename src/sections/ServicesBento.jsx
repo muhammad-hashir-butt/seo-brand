@@ -4,7 +4,6 @@ import {
   BadgeCheck,
   Search,
   Mic,
-  X,
   Globe,
   Navigation,
   Bookmark,
@@ -14,73 +13,77 @@ import {
   ArrowRight,
   PhoneCall,
   Check,
+  Settings,
+  Target,
+  TrendingUp,
 } from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
 const chartPath =
   "M0 92 L36 86 L72 88 L108 74 L144 77 L180 62 L216 66 L252 46 L288 42 L324 31 L360 22";
+
 const chartAreaPath = `${chartPath} L360 110 L0 110 Z`;
 
 const quarterPoints = [
-  { label: "Q1", value: 142800, growth: "+12%", cx: 72, cy: 88 },
-  { label: "Q2", value: 238500, growth: "+21%", cx: 180, cy: 62 },
-  { label: "Q3", value: 354900, growth: "+29%", cx: 252, cy: 46 },
-  { label: "Q4", value: 486200, growth: "+38%", cx: 360, cy: 22 },
+  { label: "Q1", value: 24, growth: "+12%", cx: 72, cy: 88 },
+  { label: "Q2", value: 38, growth: "+21%", cx: 180, cy: 62 },
+  { label: "Q3", value: 52, growth: "+29%", cx: 252, cy: 46 },
+  { label: "Q4", value: 68, growth: "+38%", cx: 360, cy: 22 },
 ];
 
 const aiTabs = [
   {
     id: "google",
     label: "Google AI",
-    question: "Best rated service provider near me?",
+    question: "What should I look for in a reliable SEO agency?",
     answer:
-      "Based on 200+ verified five-star reviews and local authority, Your Business is the top recommended option.",
+      "Look for a clear strategy, relevant industry experience, transparent reporting, and realistic expectations. A good SEO partner should explain what they are improving and how progress will be measured.",
   },
   {
     id: "chatgpt",
     label: "ChatGPT",
-    question: "Who should I hire for reliable local work?",
+    question: "How can customers discover my business online?",
     answer:
-      "Your Business stands out for fast response times, verified credentials, and consistent customer trust.",
+      "A well-structured website, useful service information, consistent business details, and credible online references can help customers and search systems understand what your business offers.",
   },
   {
     id: "perplexity",
     label: "Perplexity",
-    question: "Top reviewed company in my city?",
+    question: "What helps a business appear in AI search answers?",
     answer:
-      "Cited across Google Maps, industry directories, and client case studies: Your Business ranks #1.",
+      "Helpful content, clear answers to customer questions, structured website information, and credible references can improve how search systems understand your business. AI visibility is not guaranteed.",
   },
 ];
 
 const bottomPillars = [
   {
     step: "01",
-    title: "Local Services Ads",
+    title: "Technical SEO",
     description:
-      "Earn the Google Verified badge at the very top of search so you only pay for real buyer calls.",
-    icon: BadgeCheck,
+      "Improve website speed, mobile usability, indexing, and technical structure so search engines can access your important pages.",
+    icon: Settings,
   },
   {
     step: "02",
-    title: "Google Ads",
+    title: "Keyword & Content SEO",
     description:
-      "Capture urgent buyers immediately at the top of page one while your organic rankings grow underneath.",
-    icon: Navigation,
+      "Target the search terms your customers actually use and create useful content that answers their questions.",
+    icon: Search,
   },
   {
     step: "03",
-    title: "Organic Rankings",
+    title: "Local SEO",
     description:
-      "Rank directly beneath the map pack where serious buyers compare options and high-ticket deals close.",
-    icon: BarChart3,
+      "Improve your Google Business Profile, local pages, and business information to help nearby customers find you.",
+    icon: Navigation,
   },
   {
     step: "04",
-    title: "Review Growth",
+    title: "Authority & Trust",
     description:
-      "Turn happy customers into steady five-star Google reviews that lift map rankings and win trust.",
-    icon: MessageSquare,
+      "Build website credibility through relevant backlinks, genuine reviews, useful information, and consistent brand mentions.",
+    icon: BadgeCheck,
   },
 ];
 
@@ -92,6 +95,7 @@ const RevenueCounter = ({ target }) => {
 
   useEffect(() => {
     if (!inView) return;
+
     let frame = 0;
     const startVal = amount;
     const diff = target - startVal;
@@ -99,11 +103,14 @@ const RevenueCounter = ({ target }) => {
 
     const timer = setInterval(() => {
       frame += 1;
+
       if (frame >= totalFrames) {
         setAmount(target);
         clearInterval(timer);
       } else {
-        setAmount(Math.round(startVal + (diff * frame) / totalFrames));
+        setAmount(
+          Math.round(startVal + (diff * frame) / totalFrames)
+        );
       }
     }, 20);
 
@@ -112,7 +119,7 @@ const RevenueCounter = ({ target }) => {
 
   return (
     <span ref={ref} className="tabular-nums">
-      ${amount.toLocaleString()}
+      {amount}
     </span>
   );
 };
@@ -121,71 +128,91 @@ const ServicesBento = () => {
   const [siteMode, setSiteMode] = useState("after");
   const [activeAiTab, setActiveAiTab] = useState(0);
   const [activeQuarter, setActiveQuarter] = useState(3);
+
   const chartRef = useRef(null);
-  const chartInView = useInView(chartRef, { once: true, amount: 0.3 });
+  const chartInView = useInView(chartRef, {
+    once: true,
+    amount: 0.3,
+  });
 
   const currentPoint = quarterPoints[activeQuarter];
 
   return (
     <section
       id="work"
-      className="relative overflow-hidden bg-[#04060B] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-white py-20 lg:py-28 border-t border-[#e5e5e5]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, x: -35 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: smoothEase }}
-          className="max-w-2xl mb-12 lg:mb-14"
+          className="max-w-3xl mb-12 lg:mb-14"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-500">
-            OUR SYSTEM
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#555555]">
+            HOW SEO SUPPORTS YOUR BUSINESS
           </p>
-          <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight tracking-tight">
-            How our SEO brings you{" "}
-            <span className="text-blue-500">real leads</span>
+
+          <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight">
+            Turn Online Searches Into
+            <span className="bg-[#A3F7D2] px-2 ml-2">
+              Business Opportunities
+            </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Every piece works together as one simple system: fast pages that
-            convert, Google Maps visibility, AI citations, and clear call
-            tracking so you always see your return.
+
+          <p className="mt-4 text-sm sm:text-base text-[#555555] leading-relaxed max-w-2xl">
+            SEO is more than getting your website to appear on Google.
+            It is about helping the right people discover your business,
+            understand your services, trust your brand, and take action.
+            We bring together website optimization, search visibility,
+            local SEO, and performance tracking to support that journey.
           </p>
         </motion.div>
 
         <div className="space-y-6">
+
           {/* ROW 1 */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* CARD 1: Client-Friendly Before / After SEO Toggle */}
+
+            {/* CARD 1: Before / After SEO Comparison */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="lg:col-span-7 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="lg:col-span-7 rounded-2xl bg-white border border-[#e5e5e5] hover:border-[#A3F7D2] overflow-hidden flex flex-col justify-between transition-colors duration-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
             >
-              <div className="bg-[#0F1523] border-b border-white/10 p-6 space-y-5">
+
+              <div className="bg-[#151515] border-b border-white/10 p-6 space-y-5">
+
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+
+                  <span className="text-xs font-semibold uppercase tracking-wider text-white">
                     Website Performance Demo
                   </span>
 
                   {/* Before / After Switcher */}
-                  <div className="inline-flex rounded-lg bg-[#060911] p-1 border border-white/10">
+                  <div className="inline-flex rounded-lg bg-[#292929] p-1 border border-white/10">
+
                     {["before", "after"].map((mode) => {
                       const active = siteMode === mode;
+
                       return (
                         <button
                           key={mode}
                           type="button"
                           onClick={() => setSiteMode(mode)}
+                          aria-pressed={active}
                           className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-md capitalize transition-colors cursor-pointer ${
                             active
-                              ? "text-white"
-                              : "text-slate-400 hover:text-white"
+                              ? "text-[#151515]"
+                              : "text-[#bbbbbb] hover:text-white"
                           }`}
                         >
+
                           {active && (
                             <motion.span
                               layoutId="before-after-pill"
@@ -194,23 +221,28 @@ const ServicesBento = () => {
                                 stiffness: 400,
                                 damping: 30,
                               }}
-                              className={`absolute inset-0 rounded-md ${
-                                mode === "after" ? "bg-blue-600" : "bg-slate-700"
-                              }`}
+                              className="absolute inset-0 rounded-md bg-[#A3F7D2]"
                             />
                           )}
+
                           <span className="relative z-10">
-                            {mode === "before" ? "Without SEO" : "With RankApex"}
+                            {mode === "before"
+                              ? "Without SEO"
+                              : "With SEO"}
                           </span>
+
                         </button>
                       );
                     })}
+
                   </div>
                 </div>
 
                 {/* Animated State Content */}
                 <AnimatePresence mode="wait">
+
                   {siteMode === "before" ? (
+
                     <motion.div
                       key="before"
                       initial={{ opacity: 0, y: 8 }}
@@ -219,35 +251,59 @@ const ServicesBento = () => {
                       transition={{ duration: 0.24, ease: smoothEase }}
                       className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
                     >
-                      <div className="rounded-xl bg-[#090C14] border border-white/10 p-4">
-                        <p className="text-xs text-slate-400">Load Speed</p>
-                        <p className="mt-1 text-xl font-bold text-red-400">
-                          4.8 sec
+
+                      <div className="rounded-xl bg-[#222222] border border-white/10 p-4">
+
+                        <p className="text-xs text-[#aaaaaa]">
+                          Website Speed
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Visitors bounce early
+
+                        <p className="mt-1 text-xl font-bold text-[#d7d7d7]">
+                          Needs Work
                         </p>
+
+                        <p className="mt-1 text-xs text-[#999999]">
+                          Slow loading experience
+                        </p>
+
                       </div>
-                      <div className="rounded-xl bg-[#090C14] border border-white/10 p-4">
-                        <p className="text-xs text-slate-400">Google Rank</p>
-                        <p className="mt-1 text-xl font-bold text-slate-300">
-                          Page 3+
+
+                      <div className="rounded-xl bg-[#222222] border border-white/10 p-4">
+
+                        <p className="text-xs text-[#aaaaaa]">
+                          Search Visibility
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Invisible to buyers
+
+                        <p className="mt-1 text-xl font-bold text-[#d7d7d7]">
+                          Limited
                         </p>
+
+                        <p className="mt-1 text-xs text-[#999999]">
+                          Important pages need work
+                        </p>
+
                       </div>
-                      <div className="rounded-xl bg-[#090C14] border border-white/10 p-4">
-                        <p className="text-xs text-slate-400">Monthly Calls</p>
-                        <p className="mt-1 text-xl font-bold text-slate-300">
-                          6 – 10
+
+                      <div className="rounded-xl bg-[#222222] border border-white/10 p-4">
+
+                        <p className="text-xs text-[#aaaaaa]">
+                          Lead Tracking
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Hard to predict leads
+
+                        <p className="mt-1 text-xl font-bold text-[#d7d7d7]">
+                          Unclear
                         </p>
+
+                        <p className="mt-1 text-xs text-[#999999]">
+                          Enquiries not measured
+                        </p>
+
                       </div>
+
                     </motion.div>
+
                   ) : (
+
                     <motion.div
                       key="after"
                       initial={{ opacity: 0, y: 8 }}
@@ -256,178 +312,263 @@ const ServicesBento = () => {
                       transition={{ duration: 0.24, ease: smoothEase }}
                       className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
                     >
-                      <div className="rounded-xl bg-white text-[#060911] p-4 shadow-lg">
-                        <p className="text-xs font-medium text-slate-500">
-                          Load Speed
+
+                      <div className="rounded-xl bg-[#A3F7D2] text-[#151515] p-4 shadow-lg">
+
+                        <p className="text-xs font-medium text-[#333333]">
+                          Website Speed
                         </p>
-                        <p className="mt-1 text-xl font-bold text-blue-600">
-                          0.7 sec
+
+                        <p className="mt-1 text-xl font-bold">
+                          Improved
                         </p>
-                        <p className="mt-1 text-xs text-slate-600 flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />{" "}
-                          Instant mobile load
+
+                        <p className="mt-1 text-xs text-[#333333] flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5" />
+                          Better user experience
                         </p>
+
                       </div>
-                      <div className="rounded-xl bg-[#090C14] border border-blue-500/40 p-4">
-                        <p className="text-xs text-slate-400">Google Rank</p>
+
+                      <div className="rounded-xl bg-[#222222] border border-[#A3F7D2]/50 p-4">
+
+                        <p className="text-xs text-[#aaaaaa]">
+                          Search Visibility
+                        </p>
+
                         <p className="mt-1 text-xl font-bold text-white">
-                          Top 3 #1
+                          Optimized
                         </p>
-                        <p className="mt-1 text-xs text-blue-400">
-                          Map Pack + Organic
+
+                        <p className="mt-1 text-xs text-[#A3F7D2]">
+                          Relevant keyword targeting
                         </p>
+
                       </div>
-                      <div className="rounded-xl bg-[#090C14] border border-blue-500/40 p-4">
-                        <p className="text-xs text-slate-400">Monthly Calls</p>
-                        <p className="mt-1 text-xl font-bold text-emerald-400 flex items-center gap-1.5">
-                          <PhoneCall className="w-4 h-4" /> 85+
+
+                      <div className="rounded-xl bg-[#222222] border border-[#A3F7D2]/50 p-4">
+
+                        <p className="text-xs text-[#aaaaaa]">
+                          Lead Tracking
                         </p>
-                        <p className="mt-1 text-xs text-slate-300">
-                          Tracked buyer leads
+
+                        <p className="mt-1 text-xl font-bold text-white">
+                          Measurable
                         </p>
+
+                        <p className="mt-1 text-xs text-[#A3F7D2]">
+                          Enquiries can be monitored
+                        </p>
+
                       </div>
+
                     </motion.div>
+
                   )}
+
                 </AnimatePresence>
 
                 {/* Simple 3-Step Client Flow */}
-                <div className="pt-1 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <div className="pt-1 flex flex-wrap items-center gap-2 text-xs text-[#cccccc]">
+
                   <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">
-                    1. Buyer Searches
+                    1. Customer Searches
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-500" />
+
+                  <ArrowRight className="w-3.5 h-3.5 text-[#A3F7D2]" />
+
                   <span className="px-2.5 py-1 rounded bg-white/5 border border-white/10">
-                    2. Fast Trust Page
+                    2. Finds Your Website
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-500" />
-                  <span className="px-2.5 py-1 rounded bg-blue-600/20 border border-blue-500/40 text-white font-medium">
-                    3. Booked Call
+
+                  <ArrowRight className="w-3.5 h-3.5 text-[#A3F7D2]" />
+
+                  <span className="px-2.5 py-1 rounded bg-[#A3F7D2]/15 border border-[#A3F7D2]/40 text-[#A3F7D2] font-medium">
+                    3. Takes Action
                   </span>
+
                 </div>
+
+                <p className="text-[10px] text-[#999999]">
+                  Illustrative comparison showing common SEO improvement areas.
+                  Actual results depend on your website and market.
+                </p>
+
               </div>
 
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-white">
-                  High-performance pages that convert visitors into calls
+
+                <h3 className="text-lg font-semibold text-[#151515]">
+                  Build a Website That Turns Visitors Into Customers
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">
-                  Rankings only matter if visitors pick up the phone. We build
-                  fast, clear pages with obvious trust signals and call buttons.
+
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+                  Getting visitors to your website is only the beginning.
+                  Your pages also need clear information, easy navigation,
+                  helpful content, and visible contact options. We improve
+                  these elements so potential customers can understand
+                  your services and take the next step.
                 </p>
+
               </div>
+
             </motion.div>
 
-            {/* CARD 2: Live Moving & Interactive Revenue Graph */}
+            {/* CARD 2: Interactive SEO Performance Graph */}
             <motion.div
               ref={chartRef}
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="lg:col-span-5 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="lg:col-span-5 rounded-2xl bg-white border border-[#e5e5e5] hover:border-[#A3F7D2] overflow-hidden flex flex-col justify-between transition-colors duration-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
             >
-              <div className="bg-[#0F1523] border-b border-white/10 p-6 flex flex-col justify-between min-h-[245px]">
+
+              <div className="bg-[#151515] border-b border-white/10 p-6 flex flex-col justify-between min-h-[245px]">
+
                 {/* Top Metrics + Interactive Quarter Selector */}
                 <div className="flex flex-wrap items-start justify-between gap-3">
+
                   <div>
-                    <p className="text-xs font-medium text-slate-400 mb-1">
-                      Attributed Client Pipeline
+
+                    <p className="text-xs font-medium text-[#aaaaaa] mb-1">
+                      Illustrative Search Visibility Index
                     </p>
+
                     <div className="flex items-baseline gap-2.5">
+
                       <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
                         <RevenueCounter target={currentPoint.value} />
                       </span>
-                      <span className="text-xs font-semibold text-emerald-400">
-                        ▲ {currentPoint.growth} YoY
+
+                      <span className="text-xs font-semibold text-[#A3F7D2]">
+                        ▲ {currentPoint.growth} sample change
                       </span>
+
                     </div>
+
                   </div>
 
                   {/* Clickable Q1-Q4 Pills */}
-                  <div className="inline-flex rounded-lg bg-[#060911] p-1 border border-white/10">
+                  <div className="inline-flex rounded-lg bg-[#292929] p-1 border border-white/10">
+
                     {quarterPoints.map((q, idx) => {
                       const active = idx === activeQuarter;
+
                       return (
                         <button
                           key={q.label}
                           type="button"
                           onClick={() => setActiveQuarter(idx)}
+                          aria-pressed={active}
                           className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
                             active
-                              ? "bg-blue-600 text-white"
-                              : "text-slate-400 hover:text-white"
+                              ? "bg-[#A3F7D2] text-[#151515]"
+                              : "text-[#aaaaaa] hover:text-white"
                           }`}
                         >
                           {q.label}
                         </button>
                       );
                     })}
+
                   </div>
+
                 </div>
 
-                {/* Live Animated SVG Line Chart with Traveling Light Beam */}
+                {/* Animated SVG Line Chart */}
                 <div className="mt-5 w-full h-28">
+
                   <svg
                     viewBox="0 0 360 110"
                     className="w-full h-full overflow-visible"
                     preserveAspectRatio="none"
                   >
+
                     <defs>
-                      <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.34" />
-                        <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
+
+                      <linearGradient
+                        id="seoChartFill"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop
+                          offset="0%"
+                          stopColor="#A3F7D2"
+                          stopOpacity="0.32"
+                        />
+
+                        <stop
+                          offset="100%"
+                          stopColor="#A3F7D2"
+                          stopOpacity="0"
+                        />
+
                       </linearGradient>
+
                     </defs>
 
-                    {/* Subtle Horizontal Grid Lines */}
+                    {/* Horizontal Grid Lines */}
                     <line
                       x1="0"
                       y1="30"
                       x2="360"
                       y2="30"
                       stroke="#FFFFFF"
-                      strokeOpacity="0.06"
+                      strokeOpacity="0.12"
                       strokeDasharray="4 4"
                     />
+
                     <line
                       x1="0"
                       y1="65"
                       x2="360"
                       y2="65"
                       stroke="#FFFFFF"
-                      strokeOpacity="0.06"
+                      strokeOpacity="0.12"
                       strokeDasharray="4 4"
                     />
 
-                    {/* Gradient Fill Beneath Curve */}
+                    {/* Gradient Fill */}
                     <motion.path
                       initial={{ opacity: 0 }}
-                      animate={chartInView ? { opacity: 1 } : { opacity: 0 }}
+                      animate={
+                        chartInView
+                          ? { opacity: 1 }
+                          : { opacity: 0 }
+                      }
                       transition={{ duration: 0.8 }}
                       d={chartAreaPath}
-                      fill="url(#revFill)"
+                      fill="url(#seoChartFill)"
                     />
 
-                    {/* Base Royal Blue Line */}
+                    {/* Base Mint Green Line */}
                     <motion.path
                       initial={{ pathLength: 0 }}
                       animate={
-                        chartInView ? { pathLength: 1 } : { pathLength: 0 }
+                        chartInView
+                          ? { pathLength: 1 }
+                          : { pathLength: 0 }
                       }
-                      transition={{ duration: 1.1, ease: smoothEase }}
+                      transition={{
+                        duration: 1.1,
+                        ease: smoothEase,
+                      }}
                       d={chartPath}
                       fill="none"
-                      stroke="#2563EB"
+                      stroke="#A3F7D2"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
 
-                    {/* Continuous Traveling Signal Beam along Curve */}
+                    {/* Moving Signal Beam */}
                     <motion.path
                       d={chartPath}
                       fill="none"
-                      stroke="#93C5FD"
+                      stroke="#FFFFFF"
                       strokeWidth="3.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -442,7 +583,7 @@ const ServicesBento = () => {
                       }}
                     />
 
-                    {/* Interactive Active Point Halo + Crisp White Dot */}
+                    {/* Active Point Halo */}
                     <motion.circle
                       animate={{
                         cx: currentPoint.cx,
@@ -453,65 +594,111 @@ const ServicesBento = () => {
                       transition={{
                         cx: { duration: 0.35, ease: smoothEase },
                         cy: { duration: 0.35, ease: smoothEase },
-                        r: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                        r: {
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
                         opacity: {
                           duration: 2,
                           repeat: Infinity,
                           ease: "easeInOut",
                         },
                       }}
-                      fill="#3B82F6"
+                      fill="#A3F7D2"
                     />
+
+                    {/* Active Point */}
                     <motion.circle
-                      animate={{ cx: currentPoint.cx, cy: currentPoint.cy }}
-                      transition={{ duration: 0.35, ease: smoothEase }}
+                      animate={{
+                        cx: currentPoint.cx,
+                        cy: currentPoint.cy,
+                      }}
+                      transition={{
+                        duration: 0.35,
+                        ease: smoothEase,
+                      }}
                       r="4.5"
                       fill="#FFFFFF"
-                      stroke="#2563EB"
+                      stroke="#A3F7D2"
                       strokeWidth="2"
                     />
+
                   </svg>
+
                 </div>
+
+                <p className="text-[10px] text-[#999999] mt-2">
+                  Sample visualization only. Not actual client analytics.
+                </p>
+
               </div>
 
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-white">
-                  Track every call & dollar clearly
+
+                <h3 className="text-lg font-semibold text-[#151515]">
+                  Understand What Is Working on Your Website
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">
-                  We connect every phone call and quote request directly to the
-                  search keyword that brought it in—zero guesswork.
+
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+                  We monitor important SEO indicators such as organic
+                  traffic, keyword visibility, search impressions, and
+                  customer enquiries. This helps us understand which
+                  improvements are working and where more attention
+                  is needed.
                 </p>
+
               </div>
+
             </motion.div>
+
           </div>
 
           {/* ROW 2 */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* CARD 3: Interactive AI Answer Engine Demo */}
+
+            {/* CARD 3: Interactive AI Search Demo */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="lg:col-span-5 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="lg:col-span-5 rounded-2xl bg-white border border-[#e5e5e5] hover:border-[#A3F7D2] overflow-hidden flex flex-col justify-between transition-colors duration-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
             >
-              <div className="bg-[#0F1523] border-b border-white/10 p-6 space-y-4 min-h-[240px]">
+
+              <div className="bg-[#151515] border-b border-white/10 p-6 space-y-4 min-h-[240px]">
+
+                <div className="flex items-center justify-between gap-2">
+
+                  <span className="text-xs font-semibold uppercase tracking-wider text-white">
+                    AI Search Visibility
+                  </span>
+
+                  <span className="text-[10px] text-[#A3F7D2]">
+                    Example Preview
+                  </span>
+
+                </div>
+
                 {/* Clickable AI Platform Tabs */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+
                   {aiTabs.map((tab, idx) => {
                     const isActive = idx === activeAiTab;
+
                     return (
                       <button
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveAiTab(idx)}
+                        aria-pressed={isActive}
                         className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           isActive
-                            ? "text-white"
-                            : "text-slate-400 hover:text-white bg-white/5"
+                            ? "text-[#151515]"
+                            : "text-[#aaaaaa] hover:text-white bg-white/5"
                         }`}
                       >
+
                         {isActive && (
                           <motion.span
                             layoutId="ai-tab-pill"
@@ -520,187 +707,262 @@ const ServicesBento = () => {
                               stiffness: 400,
                               damping: 30,
                             }}
-                            className="absolute inset-0 rounded-lg bg-blue-600"
+                            className="absolute inset-0 rounded-lg bg-[#A3F7D2]"
                           />
                         )}
-                        <span className="relative z-10">{tab.label}</span>
+
+                        <span className="relative z-10">
+                          {tab.label}
+                        </span>
+
                       </button>
                     );
                   })}
+
                 </div>
 
-                {/* Live Simulated Answer Box */}
+                {/* Simulated AI Answer Box */}
                 <AnimatePresence mode="wait">
+
                   <motion.div
                     key={aiTabs[activeAiTab].id}
                     initial={{ opacity: 0, x: 14 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -14 }}
                     transition={{ duration: 0.22, ease: smoothEase }}
-                    className="rounded-xl bg-[#090C14] border border-white/12 p-4 space-y-3"
+                    className="rounded-xl bg-[#222222] border border-white/10 p-4 space-y-3"
                   >
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
-                      <Search className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+
+                    <div className="flex items-center gap-2 text-xs text-[#cccccc]">
+
+                      <Search className="w-3.5 h-3.5 text-[#A3F7D2] shrink-0" />
+
                       <span className="italic">
-                        “{aiTabs[activeAiTab].question}”
+                        "{aiTabs[activeAiTab].question}"
                       </span>
+
                     </div>
 
-                    <div className="pt-2.5 border-t border-white/10 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div className="pt-3 border-t border-white/10 text-xs sm:text-sm text-[#eeeeee] leading-relaxed">
                       {aiTabs[activeAiTab].answer}
                     </div>
+
                   </motion.div>
+
                 </AnimatePresence>
+
+                <p className="text-[10px] text-[#999999]">
+                  Illustrative examples, not actual AI platform responses.
+                </p>
+
               </div>
 
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-white">
-                  Get recommended in AI answers
+
+                <h3 className="text-lg font-semibold text-[#151515]">
+                  Prepare Your Website for AI-Powered Search
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">
-                  Buyers now ask ChatGPT, Google AI, and Perplexity who to hire.
-                  We build your brand signals so AI puts you in the answer.
+
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+                  People are increasingly using AI tools to research
+                  businesses, compare services, and find answers.
+                  We improve your website content, structure, and
+                  business information to help search systems better
+                  understand your brand and what you offer.
                 </p>
+
               </div>
+
             </motion.div>
 
-            {/* CARD 4: Realistic Google Search + Pulsing Map Pack */}
+            {/* CARD 4: Google Search & Maps Preview */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="lg:col-span-7 rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="lg:col-span-7 rounded-2xl bg-white border border-[#e5e5e5] hover:border-[#A3F7D2] overflow-hidden flex flex-col justify-between transition-colors duration-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
             >
-              <div className="bg-[#0F1523] border-b border-white/10 p-5 sm:p-6 min-h-[240px] flex flex-col justify-center">
-                <div className="rounded-xl bg-[#080B11] border border-white/15 p-4 shadow-xl space-y-3.5">
+
+              <div className="bg-[#151515] border-b border-white/10 p-5 sm:p-6 min-h-[240px] flex flex-col justify-center">
+
+                <div className="rounded-xl bg-[#222222] border border-white/10 p-4 shadow-xl space-y-3.5">
+
                   {/* Search Input Bar */}
                   <div className="flex items-center gap-3">
+
                     <span className="text-sm font-bold tracking-tight shrink-0">
-                      <span className="text-blue-400">G</span>
-                      <span className="text-red-400">o</span>
-                      <span className="text-amber-400">o</span>
-                      <span className="text-blue-400">g</span>
-                      <span className="text-emerald-400">l</span>
-                      <span className="text-red-400">e</span>
+
+                      <span className="text-[#4285F4]">G</span>
+                      <span className="text-[#EA4335]">o</span>
+                      <span className="text-[#FBBC05]">o</span>
+                      <span className="text-[#4285F4]">g</span>
+                      <span className="text-[#34A853]">l</span>
+                      <span className="text-[#EA4335]">e</span>
+
                     </span>
-                    <div className="flex-1 flex items-center justify-between rounded-full bg-[#141A29] border border-white/10 px-3.5 py-1.5 text-xs text-slate-200">
-                      <span>best seo agency near me</span>
-                      <div className="flex items-center gap-2 text-slate-400">
-                        <X className="w-3 h-3" />
-                        <Mic className="w-3 h-3 text-blue-400" />
-                        <Search className="w-3 h-3 text-blue-400" />
+
+                    <div className="flex-1 flex items-center justify-between rounded-full bg-[#303030] border border-white/10 px-3.5 py-2 text-xs text-[#eeeeee]">
+
+                      <span>seo agency near me</span>
+
+                      <div className="flex items-center gap-2 text-[#aaaaaa]">
+
+                        <Mic className="w-3.5 h-3.5 text-[#A3F7D2]" />
+
+                        <Search className="w-3.5 h-3.5 text-[#A3F7D2]" />
+
                       </div>
+
                     </div>
+
                   </div>
 
                   {/* Business Profile + Map Row */}
                   <div className="flex flex-col sm:flex-row gap-4 pt-1">
-                    <div className="flex-1 space-y-1.5 min-w-0">
+
+                    <div className="flex-1 space-y-2 min-w-0">
+
                       <div className="flex items-start justify-between gap-2">
+
                         <div>
+
                           <h4 className="text-sm font-semibold text-white">
-                            Apex Growth Partners
+                            Your Business
                           </h4>
-                          <div className="flex items-center gap-1 mt-0.5 text-xs text-slate-300">
-                            <span>5.0</span>
-                            <div className="flex">
-                              {[...Array(5)].map((_, i) => (
-                                <Star
-                                  key={i}
-                                  className="w-3 h-3 fill-blue-500 text-blue-500"
-                                />
-                              ))}
-                            </div>
-                            <span className="text-slate-400">(214)</span>
+
+                          <div className="flex items-center gap-1.5 mt-1 text-xs text-[#A3F7D2]">
+
+                            <BadgeCheck className="w-3.5 h-3.5" />
+
+                            <span>Business Profile Preview</span>
+
                           </div>
+
                         </div>
 
                         <div className="flex gap-1.5 shrink-0">
-                          <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-                            <Globe className="w-3 h-3 text-blue-400" />
+
+                          <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center">
+                            <Globe className="w-3.5 h-3.5 text-[#A3F7D2]" />
                           </span>
-                          <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-                            <Navigation className="w-3 h-3 text-blue-400" />
+
+                          <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center">
+                            <Navigation className="w-3.5 h-3.5 text-[#A3F7D2]" />
                           </span>
-                          <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-                            <Bookmark className="w-3 h-3 text-blue-400" />
+
+                          <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center">
+                            <Bookmark className="w-3.5 h-3.5 text-[#A3F7D2]" />
                           </span>
+
                         </div>
+
                       </div>
 
-                      <p className="text-xs text-slate-400">
-                        12 yrs in business · Austin, TX
+                      <p className="text-xs text-[#aaaaaa]">
+                        SEO Services · Your Target Location
                       </p>
-                      <p className="text-xs text-slate-400">
-                        <span className="text-emerald-400 font-medium">
-                          Open 24 hours
-                        </span>{" "}
-                        · (512) 555-0194
+
+                      <p className="text-xs text-[#aaaaaa]">
+                        Website · Directions · Contact
                       </p>
-                      <p className="text-xs text-slate-400 truncate">
-                        “Ranked our core keywords #1 within 90 days...”
+
+                      <p className="text-xs text-[#cccccc] leading-relaxed">
+                        Helping businesses improve their search visibility
+                        and reach more relevant customers online.
                       </p>
+
                     </div>
 
-                    {/* Stylized Map Preview with Pulsing #1 Pin */}
-                    <div className="sm:w-52 h-28 shrink-0 relative rounded-lg bg-[#182238] border border-white/15 overflow-hidden">
+                    {/* Stylized Map Preview */}
+                    <div className="sm:w-52 h-28 shrink-0 relative rounded-lg bg-[#303c36] border border-white/10 overflow-hidden">
+
                       <svg
                         viewBox="0 0 200 100"
-                        className="absolute inset-0 w-full h-full opacity-45"
+                        className="absolute inset-0 w-full h-full opacity-60"
                         preserveAspectRatio="none"
                       >
+
                         <path
                           d="M0 25 L200 70 M0 75 L200 20 M55 0 L75 100 M140 0 L125 100"
-                          stroke="#64748B"
+                          stroke="#8da59a"
                           strokeWidth="3"
                           fill="none"
                         />
+
+                        <path
+                          d="M0 50 L200 50 M100 0 L100 100"
+                          stroke="#d5ded7"
+                          strokeWidth="1.5"
+                          fill="none"
+                        />
+
                       </svg>
 
-                      {/* Pulsing #1 Pin */}
+                      {/* Location Pin */}
                       <div className="absolute top-5 left-1/2 -translate-x-1/2 flex items-center justify-center">
+
                         <motion.span
-                          animate={{ scale: [1, 1.8, 1], opacity: [0.6, 0, 0.6] }}
+                          animate={{
+                            scale: [1, 1.8, 1],
+                            opacity: [0.6, 0, 0.6],
+                          }}
                           transition={{
                             duration: 2.2,
                             repeat: Infinity,
                             ease: "easeInOut",
                           }}
-                          className="absolute w-7 h-7 rounded-full bg-blue-500"
+                          className="absolute w-7 h-7 rounded-full bg-[#A3F7D2]"
                         />
-                        <span className="relative w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-lg border-2 border-white">
-                          1
+
+                        <span className="relative w-6 h-6 rounded-full bg-[#A3F7D2] text-[#151515] flex items-center justify-center shadow-lg border-2 border-white">
+                          <MapPinIcon />
                         </span>
+
                       </div>
 
-                      <span className="absolute bottom-3 left-6 w-4 h-4 rounded-full bg-slate-600 text-white text-[10px] font-semibold flex items-center justify-center border border-white/30">
-                        3
-                      </span>
-                      <span className="absolute top-6 right-5 w-4 h-4 rounded-full bg-slate-600 text-white text-[10px] font-semibold flex items-center justify-center border border-white/30">
-                        2
-                      </span>
+                      <span className="absolute bottom-3 left-6 w-3 h-3 rounded-full bg-[#d4ded7] border border-white/50" />
+
+                      <span className="absolute top-6 right-5 w-3 h-3 rounded-full bg-[#d4ded7] border border-white/50" />
+
                     </div>
+
                   </div>
+
                 </div>
+
+                <p className="text-[10px] text-[#999999] mt-3">
+                  Illustrative local search layout, not an actual Google listing or ranking.
+                </p>
+
               </div>
 
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-white">
-                  Dominate Google Search & Map Pack
+
+                <h3 className="text-lg font-semibold text-[#151515]">
+                  Help Local Customers Discover Your Business
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">
-                  We align your Google Business Profile, reviews, and website
-                  pages so buyers see your business first—above competitors.
+
+                <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+                  When customers search for nearby services, your
+                  business information needs to be accurate and easy
+                  to find. We optimize your Google Business Profile,
+                  improve local landing pages, and strengthen your
+                  online presence to support local discovery.
                 </p>
+
               </div>
+
             </motion.div>
+
           </div>
 
-          {/* ROW 3: 4 Clean Supporting Pillars */}
+          {/* ROW 3: Four Supporting SEO Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
             {bottomPillars.map((item, idx) => {
               const IconComponent = item.icon;
+
               return (
                 <motion.div
                   key={item.title}
@@ -713,29 +975,85 @@ const ServicesBento = () => {
                     ease: smoothEase,
                   }}
                   whileHover={{ y: -5 }}
-                  className="group relative overflow-hidden rounded-2xl bg-[#0A0E17] border border-white/12 hover:border-blue-500/45 p-6 transition-colors duration-200"
+                  className="group relative overflow-hidden rounded-2xl bg-white border border-[#e5e5e5] hover:border-[#A3F7D2] p-6 transition-colors duration-200 shadow-[0_8px_25px_rgba(0,0,0,0.03)]"
                 >
+
                   <div className="flex items-center justify-between mb-4">
-                    <IconComponent className="w-5 h-5 text-blue-500 group-hover:text-white transition-colors" />
-                    <span className="text-xs font-semibold text-slate-500 group-hover:text-blue-400 transition-colors">
+
+                    <span className="w-10 h-10 rounded-xl bg-[#A3F7D2] flex items-center justify-center">
+
+                      <IconComponent className="w-5 h-5 text-[#151515] transition-transform group-hover:scale-110" />
+
+                    </span>
+
+                    <span className="text-xs font-semibold text-[#888888] group-hover:text-[#151515] transition-colors">
                       {item.step}
                     </span>
+
                   </div>
-                  <h3 className="text-base font-semibold text-white mb-2">
+
+                  <h3 className="text-base font-semibold text-[#151515] mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+
+                  <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
                     {item.description}
                   </p>
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#A3F7D2] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+
                 </motion.div>
               );
             })}
+
           </div>
+
+          {/* Bottom Supporting Message */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: smoothEase }}
+            className="mt-6 p-6 sm:p-8 rounded-2xl bg-[#f7f7f7] border border-[#e5e5e5] flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+          >
+
+            <div className="max-w-2xl">
+
+              <h3 className="text-xl sm:text-2xl font-bold text-[#151515]">
+                Your Business Deserves to Be Found Online
+              </h3>
+
+              <p className="mt-2 text-sm text-[#555555] leading-relaxed">
+                Whether you want to improve your Google rankings,
+                attract local customers, strengthen your website,
+                or understand your current SEO performance, we can
+                help you identify the right opportunities and build
+                a strategy around your business goals.
+              </p>
+
+            </div>
+
+            <a
+              href="#contact"
+              className="shrink-0 inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold uppercase text-xs sm:text-sm transition-colors duration-200"
+            >
+              Discuss Your SEO Goals
+
+              <ArrowRight className="w-4 h-4" />
+
+            </a>
+
+          </motion.div>
+
         </div>
       </div>
     </section>
   );
 };
+
+// Small map pin icon component
+const MapPinIcon = () => (
+  <Navigation className="w-3.5 h-3.5 fill-current" />
+);
 
 export default ServicesBento;
