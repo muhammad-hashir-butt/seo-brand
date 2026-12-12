@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
@@ -18,6 +19,7 @@ const AnimatedCounter = ({ target, suffix }) => {
 
   useEffect(() => {
     if (!isInView) return;
+
     let start = 0;
     const duration = 1100;
     const stepTime = 20;
@@ -26,6 +28,7 @@ const AnimatedCounter = ({ target, suffix }) => {
 
     const timer = setInterval(() => {
       start += increment;
+
       if (start >= target) {
         setCount(target);
         clearInterval(timer);
@@ -40,7 +43,7 @@ const AnimatedCounter = ({ target, suffix }) => {
   return (
     <span ref={ref}>
       {count}
-      <span className="text-[#151515]">{suffix}</span>
+      <span className="text-[#287A58]">{suffix}</span>
     </span>
   );
 };
@@ -62,23 +65,32 @@ const VisionSection = () => {
           className="border-y border-[#e5e5e5]"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e5e5]">
+
             {stats.map((item) => (
               <div
                 key={item.label}
                 className="group relative px-6 py-8 sm:py-9 text-center lg:text-left overflow-hidden hover:bg-[#f5f5f5] transition-colors duration-200"
               >
-                <div className="text-4xl font-bold text-[#151515] tracking-tight tabular-nums">
-                  <AnimatedCounter target={item.target} suffix={item.suffix} />
+
+                {/* Serif Animated Numbers */}
+                <div className="font-serif text-5xl sm:text-[54px] font-normal text-[#151515] tracking-tight tabular-nums">
+                  <AnimatedCounter
+                    target={item.target}
+                    suffix={item.suffix}
+                  />
                 </div>
 
-                <p className="mt-2 text-sm text-[#555555] group-hover:text-[#151515] transition-colors">
+                {/* Stat Label */}
+                <p className="mt-3 text-[15px] sm:text-base text-[#555555] group-hover:text-[#151515] transition-colors">
                   {item.label}
                 </p>
 
                 {/* Bottom Hover Accent Line */}
                 <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#A3F7D2] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+
               </div>
             ))}
+
           </div>
         </motion.div>
 
@@ -96,6 +108,7 @@ const VisionSection = () => {
             transition={{ duration: 0.6, ease: smoothEase }}
             className="shrink-0 pt-2 flex items-center gap-3"
           >
+
             <motion.span
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
@@ -105,19 +118,21 @@ const VisionSection = () => {
               className="w-7 h-[2px] bg-[#A3F7D2] inline-block"
             />
 
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#555555] whitespace-nowrap">
+            <span className="text-sm font-semibold uppercase tracking-widest text-[#555555] whitespace-nowrap">
               OUR VISION / 01
             </span>
+
           </motion.div>
 
           {/* Right Vision Statements */}
-          <div className="space-y-5">
+          <div className="space-y-6">
+
             <motion.h2
               initial={{ opacity: 0, x: 45 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.65, ease: smoothEase }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight"
+              className="font-serif font-normal text-[38px] sm:text-[48px] lg:text-[60px] text-[#151515] leading-[1.12] tracking-[-0.035em]"
             >
               Your digital presence should do more than simply exist.
             </motion.h2>
@@ -127,12 +142,14 @@ const VisionSection = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.65, delay: 0.1, ease: smoothEase }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight"
+              className="font-serif font-normal text-[38px] sm:text-[48px] lg:text-[60px] text-[#287A58] leading-[1.12] tracking-[-0.035em]"
             >
               It should rank where buyers search and move your revenue forward.
             </motion.p>
+
           </div>
         </div>
+
       </div>
     </section>
   );

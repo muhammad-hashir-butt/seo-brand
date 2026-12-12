@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 
-const smoothEase = [0.22, 1, 0.36, 1];
+const smoothEase = [0.22, 1, 1, 1];
 
 const journeySteps = [
   {
@@ -88,14 +88,15 @@ const ServicesBento = () => {
               </p>
             </div>
 
-            <h2 className="text-[38px] sm:text-[48px] lg:text-[58px] font-semibold text-[#151515] leading-[1.12] tracking-[-0.035em]">
+            <h2 className="font-serif font-normal text-[42px] sm:text-[52px] lg:text-[64px] text-[#151515] leading-[1.12] tracking-[-0.035em]">
               Get Found Online.
               <br />
 
               <span className="relative inline-block mt-1">
-                Grow Your Business.
+                <span className="relative z-10 text-[#287A58]">
+                  Grow Your Business.
+                </span>
                 <span className="absolute left-0 bottom-1 w-full h-[9px] bg-[#A3F7D2]/70 -z-0" />
-                <span className="relative z-10"> </span>
               </span>
             </h2>
 
@@ -153,7 +154,7 @@ const ServicesBento = () => {
 
                   </div>
 
-                  <h3 className="text-[24px] sm:text-[26px] lg:text-[28px] font-semibold text-[#151515] leading-tight">
+                  <h3 className="font-serif font-medium text-[26px] sm:text-[28px] lg:text-[30px] text-[#151515] leading-[1.2] tracking-[-0.025em]">
                     {step.title}
                   </h3>
 
@@ -183,7 +184,7 @@ const ServicesBento = () => {
               THE FOUNDATION OF BETTER SEO
             </p>
 
-            <h3 className="text-[30px] sm:text-[38px] lg:text-[42px] font-semibold text-[#151515] leading-tight tracking-tight">
+            <h3 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[50px] text-[#151515] leading-[1.15] tracking-[-0.035em]">
               Four Areas That Help Your Website Grow
             </h3>
 
@@ -239,7 +240,7 @@ const ServicesBento = () => {
 
                   </div>
 
-                  <h4 className="text-[20px] sm:text-[22px] font-semibold text-[#151515]">
+                  <h4 className="font-serif font-medium text-[23px] sm:text-[25px] text-[#151515] leading-tight">
                     {item.title}
                   </h4>
 
@@ -265,11 +266,11 @@ const ServicesBento = () => {
 
           <div className="max-w-2xl">
 
-            <h3 className="text-[25px] sm:text-[30px] font-semibold text-[#151515]">
+            <h3 className="font-serif font-medium text-[29px] sm:text-[34px] lg:text-[36px] text-[#151515] leading-tight">
               Ready to Improve Your Search Visibility?
             </h3>
 
-            <p className="mt-2 text-[16px] sm:text-[17px] text-[#666666] leading-[1.75]">
+            <p className="mt-3 text-[16px] sm:text-[17px] text-[#666666] leading-[1.75]">
               Let's understand your website, identify opportunities,
               and build an SEO strategy around your business goals.
             </p>

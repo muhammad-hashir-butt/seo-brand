@@ -1,15 +1,24 @@
+
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import {
+  CheckCircle2,
+  ShieldCheck,
+  ArrowRight,
+  RefreshCw,
+  Activity,
+  Database,
+  Settings,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
 const highlights = [
-  { label: "Ongoing Website Support", fromX: -36 },
-  { label: "Security & Daily Backups", fromX: 36 },
-  { label: "Core & Plugin Updates", fromX: -36 },
-  { label: "Performance Monitoring", fromX: 36 },
+  { label: "Ongoing Website Support", fromX: -25 },
+  { label: "Security & Daily Backups", fromX: 25 },
+  { label: "Core & Plugin Updates", fromX: -25 },
+  { label: "Performance Monitoring", fromX: 25 },
 ];
 
 const WordPressHero = () => {
@@ -20,53 +29,103 @@ const WordPressHero = () => {
       style={{
         paddingTop: "136px",
         paddingBottom: "88px",
-        minHeight: "86vh",
+        minHeight: "82vh",
       }}
-      className="relative flex items-center overflow-hidden bg-[#02040A] border-b border-white/10"
+      className="relative flex items-center overflow-hidden bg-white border-b border-[#e5e5e5]"
     >
-      {/* Subtle Bottom Dark-Blue Ambient Horizon */}
+      {/* BACKGROUND EFFECTS */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-[radial-gradient(ellipse_75%_65%_at_65%_100%,rgba(22,78,196,0.22),rgba(10,32,90,0.08)_55%,transparent_80%)]"
+        className="absolute top-0 right-0 w-[550px] h-[550px] rounded-full bg-[#A3F7D2]/15 blur-[110px] pointer-events-none"
+      />
+
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#A3F7D2]/10 blur-[100px] pointer-events-none"
       />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-          {/* LEFT COLUMN: Silky Side-Sliding Cascade */}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          {/* LEFT COLUMN */}
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.12] tracking-[-0.03em]">
+
+            {/* EYEBROW */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="flex items-center gap-3"
+            >
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+              <span className="text-sm font-bold uppercase tracking-[0.16em] text-[#287A58]">
+                WORDPRESS CARE & SUPPORT
+              </span>
+            </motion.div>
+
+            {/* MAIN HEADING */}
+            <h1 className="font-serif text-[42px] sm:text-[54px] lg:text-[65px] xl:text-[70px] font-medium leading-[1.1] tracking-[-0.035em] text-[#151515]">
+
               <motion.span
-                initial={{ opacity: 0, x: -75 }}
+                initial={{ opacity: 0, x: -45 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.85, ease: smoothEase }}
-                className="block text-[#F5F7FA]"
+                className="block"
               >
                 WordPress Website
               </motion.span>
+
               <motion.span
-                initial={{ opacity: 0, x: 75 }}
+                initial={{ opacity: 0, x: 45 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }}
-                className="block text-[#5285F5] mt-1.5"
+                transition={{
+                  duration: 0.85,
+                  delay: 0.12,
+                  ease: smoothEase,
+                }}
+                className="block mt-1 text-[#287A58]"
               >
-                Maintenance & Support Services
+                Maintenance & Support
               </motion.span>
+
+              <motion.span
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.22,
+                  ease: smoothEase,
+                }}
+                className="block mt-1"
+              >
+                Services
+              </motion.span>
+
             </h1>
 
+            {/* DESCRIPTION */}
             <motion.p
-              initial={{ opacity: 0, x: -45 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: smoothEase }}
-              className="text-[15px] sm:text-[16.5px] font-normal text-[#A5ADBC] max-w-xl leading-[1.7]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.3,
+                ease: smoothEase,
+              }}
+              className="text-base sm:text-lg lg:text-[19px] font-normal text-[#555555] max-w-[610px] leading-[1.85]"
             >
-              Our WordPress maintenance services include plugin and core
-              updates, website backups, security checks, performance monitoring,
-              and technical support to keep your website fast, secure, and
-              search-ready.
+              Your website needs more than an occasional update. Our
+              WordPress maintenance services help keep your site secure,
+              fast, and running smoothly through regular updates,
+              reliable backups, security checks, and ongoing technical
+              support.
             </motion.p>
 
-            {/* 2x2 Blue Checkmarks sliding smoothly from left & right */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-lg pt-1">
+            {/* SERVICE HIGHLIGHTS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-4 max-w-[590px] pt-2">
+
               {highlights.map((item, idx) => (
                 <motion.div
                   key={item.label}
@@ -74,145 +133,220 @@ const WordPressHero = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{
                     duration: 0.65,
-                    delay: 0.28 + idx * 0.07,
+                    delay: 0.35 + idx * 0.08,
                     ease: smoothEase,
                   }}
-                  className="flex items-center gap-2.5"
+                  className="flex items-center gap-3"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                  <span className="text-sm font-medium text-slate-200">
+                  <CheckCircle2
+                    className="w-5 h-5 text-[#287A58] shrink-0"
+                    strokeWidth={2}
+                  />
+
+                  <span className="text-base sm:text-[17px] font-medium text-[#333333]">
                     {item.label}
                   </span>
                 </motion.div>
               ))}
+
             </div>
 
-            {/* Clean Action Buttons sliding from opposite sides */}
-            <div
-              style={{ paddingTop: "12px" }}
-              className="flex flex-wrap items-center gap-4"
-            >
+            {/* CTA BUTTONS */}
+            <div className="flex flex-wrap items-center gap-4 pt-4">
+
               <motion.button
                 type="button"
-                initial={{ opacity: 0, x: -35 }}
+                initial={{ opacity: 0, x: -25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.48, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.6,
+                  ease: smoothEase,
+                }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   navigate("/our-work");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
                 }}
-                className="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm sm:text-base font-semibold transition-colors duration-200 cursor-pointer group"
               >
                 View Our Work
+
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </motion.button>
 
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, x: 35 }}
+                initial={{ opacity: 0, x: 25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.52, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.65,
+                  ease: smoothEase,
+                }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-lg border border-white/30 text-white hover:bg-white hover:text-[#04070F] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-[#B8DCCB] bg-white hover:bg-[#F2FCF7] hover:border-[#82E8BC] text-[#151515] text-sm sm:text-base font-semibold transition-all duration-200"
               >
                 Start Your Project
+
+                <ArrowRight className="w-4 h-4" />
               </motion.a>
+
             </div>
+
           </div>
 
-          {/* RIGHT COLUMN: Layered Side-Entry Showcase */}
+          {/* RIGHT COLUMN: IMAGE SHOWCASE */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
-            <div
-              className="relative w-full"
-              style={{ maxWidth: "460px", padding: "20px" }}
-            >
-              {/* Top-Left Blue Circle entering smoothly from Top-Left */}
-              <motion.div
-                initial={{ opacity: 0, x: -40, y: -30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [-5, 5, -5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.15, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "124px",
-                  height: "124px",
-                  top: "-4px",
-                  left: "-4px",
-                  background:
-                    "linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
 
-              {/* Bottom-Right Blue Circle entering smoothly from Bottom-Right */}
-              <motion.div
-                initial={{ opacity: 0, x: 40, y: 30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [5, -5, 5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.2, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "136px",
-                  height: "136px",
-                  bottom: "-6px",
-                  right: "-4px",
-                  background:
-                    "linear-gradient(315deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
+            <div className="relative w-full max-w-[490px] px-3 py-5 sm:px-5">
 
-              {/* Crisp White Outline Frame */}
+              {/* TOP MINT CIRCLE */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, scale: 0.7 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }}
-                style={{
-                  position: "absolute",
-                  inset: "10px 18px",
-                  border: "1px solid rgba(255, 255, 255, 0.28)",
-                  borderRadius: "16px",
-                  zIndex: 10,
+                transition={{
+                  duration: 0.9,
+                  delay: 0.2,
+                  ease: smoothEase,
                 }}
+                className="absolute -top-3 -right-1 sm:right-0 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#A3F7D2]/60 z-0"
               />
 
-              {/* Dark Analytics & Development Screen Image */}
+              {/* BOTTOM MINT CIRCLE */}
               <motion.div
-                initial={{ opacity: 0, x: 90 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.12, ease: smoothEase }}
-                whileHover={{ scale: 1.02 }}
-                style={{ position: "relative", zIndex: 20 }}
-                className="rounded-xl overflow-hidden shadow-[0_25px_55px_rgba(0,0,0,0.75)] border border-white/15 bg-[#0A101D] group"
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.3,
+                  ease: smoothEase,
+                }}
+                className="absolute -bottom-3 -left-1 sm:left-0 w-24 h-24 sm:w-32 sm:h-32 rounded-full border-[12px] border-[#A3F7D2]/45 z-0"
+              />
+
+              {/* MAIN IMAGE CARD */}
+              <motion.div
+                initial={{ opacity: 0, x: 65, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.15,
+                  ease: smoothEase,
+                }}
+                className="relative z-10 group isolate overflow-hidden rounded-2xl h-[440px] sm:h-[460px] lg:h-[470px] border border-[#e5e5e5] bg-[#101814] shadow-[0_25px_60px_rgba(0,0,0,0.12)] cursor-pointer"
               >
+
+                {/* WORDPRESS MAINTENANCE IMAGE */}
                 <img
-                  src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=900"
-                  alt="WordPress Website Maintenance and Analytics"
+                  src="https://koala.sh/api/image/v2-9ur0r-ydmj6.jpg?dream=&height=832&width=1216"
+                  alt="WordPress website maintenance and management dashboard"
                   referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "290px", objectFit: "cover" }}
-                  className="transition-transform duration-500 ease-out group-hover:scale-105"
+                  loading="eager"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
+
+                {/* IMAGE OVERLAY */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101814]/90 via-[#101814]/10 to-[#101814]/10 pointer-events-none" />
+
+                {/* TOP CATEGORY */}
+                <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between gap-3">
+
+                  <span className="inline-flex items-center px-3 py-2 rounded-md bg-white/95 text-[#252525] text-[10px] sm:text-xs font-bold tracking-wider">
+                    WORDPRESS MAINTENANCE
+                  </span>
+
+                  <span className="w-11 h-11 rounded-full bg-[#A3F7D2] flex items-center justify-center shrink-0 shadow-lg transition-transform duration-300 group-hover:rotate-12">
+                    <ShieldCheck className="w-5 h-5 text-[#151515]" />
+                  </span>
+
+                </div>
+
+                {/* BOTTOM CONTENT PANEL */}
+                <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-7 bg-gradient-to-t from-[#101814] via-[#101814]/95 to-[#101814]/85">
+
+                  {/* CATEGORY LABEL */}
+                  <p className="text-[#A3F7D2] text-xs sm:text-sm font-bold tracking-[0.16em] mb-3">
+                    01 / WEBSITE CARE
+                  </p>
+
+                  {/* HEADING: ALWAYS VISIBLE */}
+                  <h3 className="font-serif text-[25px] sm:text-[28px] lg:text-[30px] font-semibold text-white leading-[1.2] max-w-[410px]">
+                    Keep Your Website Secure & Updated
+                  </h3>
+
+                  {/* HIDDEN CONTENT: REVEALS ON HOVER */}
+                  <div
+                    className="
+                      overflow-hidden
+                      max-h-0
+                      opacity-0
+                      translate-y-6
+                      mt-0
+                      md:group-hover:max-h-[240px]
+                      md:group-hover:opacity-100
+                      md:group-hover:translate-y-0
+                      md:group-hover:mt-4
+                      transition-all duration-500 ease-out
+
+                      max-md:max-h-[240px]
+                      max-md:opacity-100
+                      max-md:translate-y-0
+                      max-md:mt-4
+                    "
+                  >
+
+                    {/* DESCRIPTION */}
+                    <p className="text-sm sm:text-[15px] text-white/85 leading-[1.75]">
+                      Regular WordPress updates, reliable backups,
+                      security monitoring, and performance checks
+                      help protect your website and keep it working
+                      as expected.
+                    </p>
+
+                    {/* SERVICE FEATURES */}
+                    <div className="flex flex-wrap gap-x-5 gap-y-3 mt-5">
+
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
+                        <RefreshCw className="w-4 h-4 text-[#A3F7D2] shrink-0" />
+                        Updates
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
+                        <Database className="w-4 h-4 text-[#A3F7D2] shrink-0" />
+                        Backups
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
+                        <Activity className="w-4 h-4 text-[#A3F7D2] shrink-0" />
+                        Monitoring
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
+                        <Settings className="w-4 h-4 text-[#A3F7D2] shrink-0" />
+                        Maintenance
+                      </div>
+
+                    </div>
+
+                    {/* ACCENT LINE */}
+                    <div className="mt-5 h-[2px] w-12 bg-[#A3F7D2] transition-all duration-500 md:group-hover:w-24" />
+
+                  </div>
+
+                </div>
+
               </motion.div>
+
             </div>
+
           </div>
+
         </div>
       </div>
     </section>

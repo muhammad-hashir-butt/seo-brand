@@ -123,7 +123,7 @@ const TestimonialsSection = () => {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-        {/* Header Row with Left Title & Right Navigation Arrows */}
+        {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
 
           <motion.div
@@ -137,7 +137,8 @@ const TestimonialsSection = () => {
               TESTIMONIALS
             </p>
 
-            <h2 className="mt-2.5 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#151515] leading-tight tracking-tight">
+            {/* Premium Serif Main Heading */}
+            <h2 className="mt-3 font-serif text-[40px] sm:text-[50px] lg:text-[62px] font-normal text-[#151515] leading-[1.12] tracking-[-0.035em]">
               Trusted by businesses to strengthen their online presence and grow
             </h2>
           </motion.div>
@@ -181,7 +182,7 @@ const TestimonialsSection = () => {
 
         </div>
 
-        {/* Framer Motion Controlled Carousel Viewport */}
+        {/* Framer Motion Controlled Carousel */}
         <div style={{ overflow: "hidden", width: "100%" }}>
 
           <motion.div
@@ -210,7 +211,7 @@ const TestimonialsSection = () => {
                   </div>
 
                   {/* Review Quote */}
-                  <p className="text-base sm:text-[17px] text-[#555555] leading-relaxed whitespace-normal">
+                  <p className="text-base sm:text-[17px] text-[#555555] leading-[1.85] whitespace-normal">
                     {item.quote}
                   </p>
 
@@ -227,7 +228,7 @@ const TestimonialsSection = () => {
                   />
 
                   <div className="min-w-0">
-                    <h4 className="text-base font-semibold text-[#151515] truncate">
+                    <h4 className="font-serif text-lg sm:text-xl font-medium text-[#151515] truncate">
                       {item.name}
                     </h4>
 
@@ -257,11 +258,12 @@ const TestimonialsSection = () => {
 
               <div className="relative z-10 space-y-2">
 
-                <div className="text-6xl font-bold text-[#A3F7D2] tracking-tight">
+                {/* Premium Serif Counter */}
+                <div className="font-serif text-6xl font-normal text-[#A3F7D2] tracking-tight">
                   150+
                 </div>
 
-                <p className="text-lg font-medium text-white">
+                <p className="font-serif text-xl font-medium text-white">
                   Five-star reviews
                 </p>
 

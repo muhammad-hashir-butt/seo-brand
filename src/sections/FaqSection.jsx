@@ -103,15 +103,15 @@ const FaqSection = () => {
           >
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#555555]">
+              <p className="text-sm sm:text-base font-semibold uppercase tracking-[0.16em] text-[#555555]">
                 QUESTIONS & ANSWERS
               </p>
 
-              <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#151515] leading-tight tracking-tight">
+              <h2 className="mt-3 font-serif text-[40px] sm:text-[48px] lg:text-[58px] font-normal text-[#151515] leading-[1.12] tracking-[-0.035em]">
                 Clear answers before we start
               </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-[#666666] leading-relaxed">
+              <p className="mt-5 text-[16px] sm:text-[17px] text-[#666666] leading-[1.8]">
                 Straightforward details on SEO services, timelines,
                 technical improvements, local search visibility,
                 and what working with our team actually looks like.
@@ -121,7 +121,7 @@ const FaqSection = () => {
             {/* Interactive Category Filter */}
             <div className="pt-2">
 
-              <p className="text-xs font-medium text-[#777777] uppercase tracking-wider mb-3">
+              <p className="text-sm font-medium text-[#777777] uppercase tracking-wider mb-3">
                 Filter by topic
               </p>
 
@@ -135,7 +135,7 @@ const FaqSection = () => {
                       key={cat}
                       type="button"
                       onClick={() => handleCategoryChange(cat)}
-                      className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`relative px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                         isActive
                           ? "text-[#151515]"
                           : "text-[#666666] hover:text-[#151515]"
@@ -168,13 +168,13 @@ const FaqSection = () => {
             {/* Contact Callout */}
             <div className="pt-4">
 
-              <div className="rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] p-6 space-y-3">
+              <div className="rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] p-6 sm:p-7 space-y-4">
 
-                <h3 className="text-base font-semibold text-[#151515]">
+                <h3 className="font-serif text-[23px] sm:text-[26px] font-medium text-[#151515] leading-tight">
                   Still have a specific question?
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
+                <p className="text-[15px] sm:text-base text-[#666666] leading-[1.8]">
                   Tell us your website URL and target market. Our team
                   can review your current search visibility and identify
                   areas where your website can improve.
@@ -182,11 +182,11 @@ const FaqSection = () => {
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 pt-1 text-sm font-semibold text-[#151515] hover:text-[#555555] transition-colors group"
+                  className="inline-flex items-center gap-2 pt-1 text-[15px] font-semibold text-[#151515] hover:text-[#287A58] transition-colors group"
                 >
                   <span>Speak with an SEO strategist</span>
 
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
 
               </div>
@@ -244,15 +244,15 @@ const FaqSection = () => {
                       type="button"
                       onClick={() => toggleFaq(faq.id)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left cursor-pointer group"
+                      className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-6 text-left cursor-pointer group"
                     >
 
                       <div className="flex items-baseline gap-4 min-w-0">
 
                         <span
-                          className={`text-xs font-semibold tabular-nums shrink-0 transition-colors ${
+                          className={`text-sm font-semibold tabular-nums shrink-0 transition-colors ${
                             isOpen
-                              ? "text-[#151515]"
+                              ? "text-[#287A58]"
                               : "text-[#999999]"
                           }`}
                         >
@@ -260,10 +260,10 @@ const FaqSection = () => {
                         </span>
 
                         <span
-                          className={`text-base sm:text-lg font-medium transition-colors ${
+                          className={`font-serif text-[19px] sm:text-[21px] lg:text-[22px] font-medium leading-[1.4] transition-colors ${
                             isOpen
                               ? "text-[#151515]"
-                              : "text-[#444444] group-hover:text-[#151515]"
+                              : "text-[#444444] group-hover:text-[#287A58]"
                           }`}
                         >
                           {faq.question}
@@ -275,13 +275,13 @@ const FaqSection = () => {
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={{ duration: 0.22, ease: smoothEase }}
-                        className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                           isOpen
                             ? "bg-[#A3F7D2] border-[#A3F7D2] text-[#151515]"
                             : "bg-white border-[#e5e5e5] text-[#777777] group-hover:border-[#A3F7D2] group-hover:text-[#151515]"
                         }`}
                       >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="w-5 h-5" />
                       </motion.span>
 
                     </button>
@@ -301,7 +301,7 @@ const FaqSection = () => {
                           className="overflow-hidden"
                         >
 
-                          <div className="px-5 sm:px-6 pb-6 pl-12 sm:pl-14 pr-10 text-sm sm:text-base text-[#666666] leading-relaxed">
+                          <div className="px-5 sm:px-6 pb-7 pl-12 sm:pl-14 pr-10 text-[15px] sm:text-[16px] lg:text-[17px] text-[#666666] leading-[1.85]">
                             {faq.answer}
                           </div>
 

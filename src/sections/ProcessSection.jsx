@@ -114,7 +114,7 @@ const AuditDonut = ({ score, segments }) => {
         })}
       </svg>
 
-      <span className="absolute text-3xl font-bold text-white tracking-tight tabular-nums">
+      <span className="absolute font-serif text-3xl font-normal text-white tracking-tight tabular-nums">
         {displayScore}
       </span>
     </div>
@@ -143,7 +143,7 @@ const ProcessSection = () => {
             HOW WE WORK
           </p>
 
-          <h2 className="mt-2.5 text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#151515] leading-tight tracking-tight">
+          <h2 className="mt-3 font-serif text-[40px] sm:text-[50px] lg:text-[62px] font-normal text-[#151515] leading-[1.12] tracking-[-0.035em]">
             A Simple SEO Process Designed to Help Your Business Grow
           </h2>
 
@@ -194,7 +194,7 @@ const ProcessSection = () => {
                     }`}
                   >
                     <span
-                      className={`text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-200 ${
+                      className={`font-serif text-[22px] sm:text-[25px] lg:text-[27px] font-medium leading-[1.25] tracking-[-0.02em] transition-colors duration-200 ${
                         isOpen
                           ? "text-[#151515]"
                           : "text-[#777777] group-hover:text-[#151515]"
@@ -714,7 +714,7 @@ const ProcessSection = () => {
 
           <div className="max-w-2xl">
 
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#151515]">
+            <h3 className="font-serif text-[29px] sm:text-[34px] lg:text-[36px] font-medium text-[#151515] leading-tight tracking-[-0.025em]">
               Ready to Improve Your Website's Search Visibility?
             </h3>
 

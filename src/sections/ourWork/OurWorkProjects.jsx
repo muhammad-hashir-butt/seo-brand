@@ -297,11 +297,11 @@ const ProjectCard = ({
         group relative min-w-0
         flex flex-col
         rounded-[12px]
-        border border-white/[0.09]
-        bg-[#080C15]
+        border border-[#E4E9E5]
+        bg-white
         overflow-hidden
         transition-colors duration-500
-        hover:border-[#5285F5]/40
+        hover:border-[#A3F7D2]
       "
     >
       {/* Website Showcase */}
@@ -309,7 +309,7 @@ const ProjectCard = ({
       <div
         className="
           relative overflow-hidden
-          bg-[#0D1525]
+          bg-[#F2F7F4]
           px-5 pt-5
           sm:px-7 sm:pt-7
           lg:px-9 lg:pt-8
@@ -327,7 +327,7 @@ const ProjectCard = ({
             background: `
               radial-gradient(
                 ellipse at 80% 0%,
-                rgba(53, 91, 178, 0.13),
+                rgba(163, 247, 210, 0.30),
                 transparent 65%
               )
             `,
@@ -347,10 +347,10 @@ const ProjectCard = ({
         >
           <span
             className="
-              text-[12px]
-              sm:text-[13px]
+              text-[13px]
+              sm:text-[14px]
               font-medium
-              text-[#A7B1C3]
+              text-[#626B65]
             "
           >
             {project.industry}
@@ -358,11 +358,11 @@ const ProjectCard = ({
 
           <span
             className="
-              text-[13px]
-              sm:text-[14px]
-              font-medium
+              text-[14px]
+              sm:text-[15px]
+              font-semibold
               tracking-[-0.02em]
-              text-[#8DB1FF]
+              text-[#287A58]
             "
           >
             {project.resultMetric}
@@ -387,7 +387,7 @@ const ProjectCard = ({
             ${
               isWhitePreview
                 ? "bg-[#F5F6F8] border-white/20 text-[#121B29]"
-                : "bg-[#111827] border-white/10 text-white"
+                : "bg-[#151D18] border-white/10 text-white"
             }
           `}
         >
@@ -401,8 +401,8 @@ const ProjectCard = ({
               py-3 border-b
               ${
                 isWhitePreview
-                  ? "bg-[#E9ECF0] border-black/[0.07]"
-                  : "bg-[#161F2F] border-white/[0.07]"
+                  ? "bg-[#EAF3ED] border-black/[0.07]"
+                  : "bg-[#17211C] border-white/[0.07]"
               }
             `}
           >
@@ -431,8 +431,8 @@ const ProjectCard = ({
                 sm:text-[11px]
                 ${
                   isWhitePreview
-                    ? "bg-white/80 text-slate-500"
-                    : "bg-[#0B111C] text-slate-400"
+                    ? "bg-white/80 text-[#68736C]"
+                    : "bg-[#26332B] text-[#D5DED7]"
                 }
               `}
             >
@@ -490,14 +490,14 @@ const ProjectCard = ({
                       ? `
                         radial-gradient(
                           ellipse at 100% 20%,
-                          rgba(61, 100, 181, 0.09),
+                          rgba(163, 247, 210, 0.20),
                           transparent 75%
                         )
                       `
                       : `
                         radial-gradient(
                           ellipse at 100% 20%,
-                          rgba(61, 100, 181, 0.16),
+                          rgba(163, 247, 210, 0.13),
                           transparent 75%
                         )
                       `,
@@ -513,8 +513,8 @@ const ProjectCard = ({
                       font-medium
                       ${
                         isWhitePreview
-                          ? "text-[#536785]"
-                          : "text-[#90A8D0]"
+                          ? "text-[#547264]"
+                          : "text-[#A3F7D2]"
                       }
                     `}
                   >
@@ -532,7 +532,7 @@ const ProjectCard = ({
                       tracking-[-0.04em]
                       ${
                         isWhitePreview
-                          ? "text-[#172235]"
+                          ? "text-[#151515]"
                           : "text-[#F1F4FA]"
                       }
                     `}
@@ -545,8 +545,8 @@ const ProjectCard = ({
                       mt-6 h-px w-12
                       ${
                         isWhitePreview
-                          ? "bg-[#5775AE]"
-                          : "bg-[#6B98F6]"
+                          ? "bg-[#83DDB6]"
+                          : "bg-[#A3F7D2]"
                       }
                     `}
                   />
@@ -563,7 +563,7 @@ const ProjectCard = ({
         className="
           flex flex-1 flex-col
           justify-between
-          border-t border-white/[0.08]
+          border-t border-[#E5E9E6]
           px-5 py-6
           sm:px-7 sm:py-7
           lg:px-8
@@ -581,15 +581,15 @@ const ProjectCard = ({
           <div className="min-w-0">
             <h3
               className="
-                text-[21px]
-                sm:text-[23px]
-                font-medium
+                text-[23px]
+                sm:text-[26px]
+                font-serif font-medium
                 leading-tight
                 tracking-[-0.025em]
-                text-[#F2F4F8]
+                text-[#151515]
                 transition-colors
                 duration-300
-                group-hover:text-[#8DB1FF]
+                group-hover:text-[#287A58]
               "
             >
               {project.title}
@@ -598,11 +598,11 @@ const ProjectCard = ({
             <p
               className="
                 mt-3
-                max-w-[380px]
-                text-[12px]
-                sm:text-[13px]
+                max-w-[420px]
+                text-[13px]
+                sm:text-[14px]
                 leading-[1.7]
-                text-[#929EB1]
+                text-[#66706A]
               "
             >
               {project.services.join(" · ")}
@@ -624,20 +624,21 @@ const ProjectCard = ({
               items-center
               justify-between
               gap-4
-              border border-white/[0.16]
+              border border-[#D9E2DC]
               rounded-[5px]
               px-4 py-3
-              text-[12px]
-              font-medium
-              text-white
+              text-[13px]
+              sm:text-[14px]
+              font-semibold
+              text-[#151515]
               cursor-pointer
               transition-all duration-300
-              hover:border-[#5285F5]
-              hover:bg-[#5285F5]
+              hover:border-[#A3F7D2]
+              hover:bg-[#A3F7D2]
               focus-visible:outline
               focus-visible:outline-2
               focus-visible:outline-offset-4
-              focus-visible:outline-blue-400
+              focus-visible:outline-[#63C99B]
             "
           >
             View Project
@@ -713,9 +714,9 @@ const ProjectModal = ({
         overflow-y-auto
         overscroll-contain
         rounded-[12px]
-        border border-white/[0.13]
-        bg-[#090E19]
-        p-0 text-white
+        border border-[#DCE5DE]
+        bg-white
+        p-0 text-[#151515]
         shadow-2xl
         backdrop:bg-black/80
         backdrop:backdrop-blur-sm
@@ -752,9 +753,9 @@ const ProjectModal = ({
         <div
           className="
             relative
-            border-b border-white/[0.09]
+            border-b border-[#E5EAE6]
             p-6 sm:p-9
-            bg-[#101827]
+            bg-[#F0FFF7]
           "
         >
           <div
@@ -766,8 +767,9 @@ const ProjectModal = ({
             <div>
               <p
                 className="
-                  mb-3 text-[13px]
-                  text-[#96A5BE]
+                  mb-3 text-[14px]
+                  sm:text-[15px]
+                  text-[#65736A]
                 "
               >
                 {project.industry}
@@ -776,9 +778,9 @@ const ProjectModal = ({
               <h3
                 id="case-study-title"
                 className="
-                  text-[29px]
-                  sm:text-[38px]
-                  font-medium
+                  text-[32px]
+                  sm:text-[42px]
+                  font-serif font-medium
                   leading-[1.12]
                   tracking-[-0.035em]
                 "
@@ -797,14 +799,14 @@ const ProjectModal = ({
                 shrink-0 items-center
                 justify-center
                 rounded-[5px]
-                border border-white/15
-                text-slate-300
+                border border-[#D9E2DC]
+                text-[#59645D]
                 transition-colors duration-300
-                hover:bg-white/10
-                hover:text-white
+                hover:bg-[#A3F7D2]/35
+                hover:text-[#151515]
                 cursor-pointer
                 focus-visible:outline
-                focus-visible:outline-blue-400
+                focus-visible:outline-[#63C99B]
               "
             >
               <X size={20} />
@@ -813,9 +815,10 @@ const ProjectModal = ({
 
           <p
             className="
-              mt-5 text-[13px]
+              mt-5 text-[14px]
+              sm:text-[15px]
               leading-relaxed
-              text-slate-400
+              text-[#68736C]
             "
           >
             {project.services.join(" · ")}
@@ -828,7 +831,7 @@ const ProjectModal = ({
           <div
             className="
               mb-8 pb-7
-              border-b border-white/10
+              border-b border-[#E5E9E6]
             "
           >
             <p
@@ -838,7 +841,7 @@ const ProjectModal = ({
                 font-medium
                 tracking-[-0.045em]
                 leading-tight
-                text-[#8DB1FF]
+                text-[#287A58]
               "
             >
               {project.resultMetric}
@@ -851,9 +854,9 @@ const ProjectModal = ({
             <h4
               className="
                 mb-3
-                text-[18px]
-                font-medium
-                text-white
+                text-[20px]
+                font-semibold
+                text-[#151515]
               "
             >
               The Challenge
@@ -861,10 +864,10 @@ const ProjectModal = ({
 
             <p
               className="
-                text-[14px]
-                sm:text-[15px]
+                text-[15px]
+                sm:text-[16px]
                 leading-[1.85]
-                text-[#A5B0C2]
+                text-[#626B65]
               "
             >
               {project.challenge}
@@ -877,9 +880,9 @@ const ProjectModal = ({
             <h4
               className="
                 mb-3
-                text-[18px]
-                font-medium
-                text-white
+                text-[20px]
+                font-semibold
+                text-[#151515]
               "
             >
               Our SEO Strategy
@@ -887,10 +890,10 @@ const ProjectModal = ({
 
             <p
               className="
-                text-[14px]
-                sm:text-[15px]
+                text-[15px]
+                sm:text-[16px]
                 leading-[1.85]
-                text-[#A5B0C2]
+                text-[#626B65]
               "
             >
               {project.solution}
@@ -903,9 +906,9 @@ const ProjectModal = ({
             <h4
               className="
                 mb-4
-                text-[18px]
-                font-medium
-                text-white
+                text-[20px]
+                font-semibold
+                text-[#151515]
               "
             >
               Project Outcomes
@@ -913,8 +916,8 @@ const ProjectModal = ({
 
             <div
               className="
-                border-t border-white/10
-                divide-y divide-white/10
+                border-t border-[#E5E9E6]
+                divide-y divide-[#E5E9E6]
               "
             >
               {project.outcomes.map(
@@ -945,9 +948,10 @@ const ProjectModal = ({
                     className="
                       flex items-start
                       gap-3 py-4
-                      text-[14px]
+                      text-[15px]
+                      sm:text-[16px]
                       leading-relaxed
-                      text-[#C5CEDC]
+                      text-[#424B45]
                     "
                   >
                     <Check
@@ -955,7 +959,7 @@ const ProjectModal = ({
                       className="
                         mt-[2px]
                         shrink-0
-                        text-[#8DB1FF]
+                        text-[#287A58]
                       "
                     />
 
@@ -977,15 +981,15 @@ const ProjectModal = ({
                 inline-flex items-center
                 justify-between gap-8
                 rounded-[5px]
-                bg-[#5285F5]
+                bg-[#A3F7D2]
                 px-6 py-4
-                text-[13px]
-                font-medium text-white
+                text-[14px]
+                font-semibold text-[#151515]
                 transition-colors duration-300
-                hover:bg-[#3972E9]
+                hover:bg-[#82E8BC]
                 focus-visible:outline
                 focus-visible:outline-offset-4
-                focus-visible:outline-blue-400
+                focus-visible:outline-[#63C99B]
               "
             >
               Discuss Your Project
@@ -1044,7 +1048,7 @@ const OurWorkProjects = () => {
       className="
         relative isolate
         overflow-hidden
-        bg-[#02040A]
+        bg-white
         px-5 sm:px-8 lg:px-12
         pt-16 sm:pt-20 lg:pt-24
         pb-24 lg:pb-36
@@ -1064,7 +1068,7 @@ const OurWorkProjects = () => {
           background: `
             radial-gradient(
               ellipse 60% 25% at 50% 35%,
-              rgba(24, 52, 113, 0.06),
+              rgba(163, 247, 210, 0.22),
               transparent 100%
             )
           `,
@@ -1077,6 +1081,47 @@ const OurWorkProjects = () => {
           w-full max-w-[1320px]
         "
       >
+        {/* SECTION INTRODUCTION */}
+
+        <motion.div
+          initial={
+            reducedMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 22,
+                }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.8,
+            ease: smoothEase,
+          }}
+          className="max-w-3xl mx-auto mb-10 lg:mb-12 text-center"
+        >
+          <p className="mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#287A58]">
+            SELECTED SEO PROJECTS
+          </p>
+
+          <h2 className="font-serif text-[36px] sm:text-[44px] lg:text-[54px] font-normal leading-[1.12] tracking-[-0.035em] text-[#151515]">
+            Work That Moves{" "}
+            <span className="text-[#287A58]">Search Forward.</span>
+          </h2>
+
+          <p className="mt-5 text-[15px] sm:text-[17px] leading-[1.8] text-[#626B65]">
+            Explore project examples across organic search, technical SEO,
+            local visibility, content and digital performance. Each case
+            study highlights the challenge, the strategy and the outcomes.
+          </p>
+        </motion.div>
+
         {/* Service Filters */}
 
         <motion.div
@@ -1101,7 +1146,7 @@ const OurWorkProjects = () => {
             ease: smoothEase,
           }}
           className="
-            mb-14 lg:mb-20
+            mb-12 lg:mb-16
             flex flex-wrap
             items-center justify-center
             gap-2.5 sm:gap-3
@@ -1126,8 +1171,8 @@ const OurWorkProjects = () => {
                   border
                   px-4 py-3
                   sm:px-5
-                  text-[12px]
-                  sm:text-[13px]
+                  text-[13px]
+                  sm:text-[14px]
                   font-medium
                   leading-snug
                   cursor-pointer
@@ -1136,11 +1181,11 @@ const OurWorkProjects = () => {
                   focus-visible:outline
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
-                  focus-visible:outline-blue-400
+                  focus-visible:outline-[#63C99B]
                   ${
                     isActive
-                      ? "border-[#5285F5] text-white"
-                      : "border-white/[0.12] bg-[#080C15] text-[#A1ABBD] hover:border-white/30 hover:text-white"
+                      ? "border-[#A3F7D2] text-[#151515]"
+                      : "border-[#DCE5DE] bg-white text-[#59645D] hover:border-[#A3F7D2] hover:text-[#151515]"
                   }
                 `}
               >
@@ -1157,7 +1202,7 @@ const OurWorkProjects = () => {
                       absolute inset-0
                       -z-10
                       rounded-[4px]
-                      bg-[#3267D4]
+                      bg-[#A3F7D2]
                     "
                   />
                 )}
@@ -1219,7 +1264,7 @@ const OurWorkProjects = () => {
 
         {filteredProjects.length === 0 && (
           <div className="py-16 text-center">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#68736C]">
               No projects available for this service.
             </p>
           </div>
