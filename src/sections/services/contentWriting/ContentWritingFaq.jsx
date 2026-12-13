@@ -5,250 +5,419 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
-import { Plus } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const faqs = [
   {
-    question: "What types of content writing services do you offer?",
+    id: 1,
+    num: "01",
+    question:
+      "What types of content writing services do you offer?",
     answer:
-      "RankApex provides a range of professional content writing services, including SEO articles, website copywriting, blog posts, landing page copy, product descriptions, and existing content optimization. We develop content around your business objectives, target audience, and industry requirements.",
+      "We provide professional SEO content writing, website copywriting, blog articles, landing page copy, product descriptions, and existing content optimization. Every piece of content is developed around your business objectives, target audience, and industry requirements.",
   },
   {
-    question: "How do you create SEO-friendly content?",
+    id: 2,
+    num: "02",
+    question:
+      "How do you create content for Google and AI search?",
     answer:
-      "Our process begins with keyword research, search intent analysis, and an understanding of your target audience. We incorporate relevant keywords naturally, develop clear headings, and organize information logically. The goal is to create useful content that supports organic search visibility without compromising readability.",
+      "Our process combines keyword research, search intent analysis, industry research, and clear content structure. We incorporate relevant keywords naturally and provide meaningful answers to help search engines and AI-powered platforms understand your content without compromising readability.",
   },
   {
-    question: "Can you match my brand's tone of voice?",
+    id: 3,
+    num: "03",
+    question:
+      "Can you match my brand voice and industry requirements?",
     answer:
-      "Yes. Before writing, we review your existing website, brand guidelines, audience expectations, and preferred communication style. Whether your brand requires a professional, conversational, technical, or educational tone, we adapt the content to maintain a consistent brand identity.",
+      "Yes. Before writing, we review your brand guidelines, existing website, target audience, competitors, and industry information. Whether your preferred tone is professional, conversational, technical, or educational, we adapt our writing to reflect your brand identity.",
   },
   {
-    question: "Do you research my industry before writing?",
+    id: 4,
+    num: "04",
+    question:
+      "Can you rewrite and improve my existing website content?",
     answer:
-      "Industry research is an essential part of our content development process. We study your services, competitors, customer questions, and relevant industry information to develop content that is informative, accurate, and appropriate for your audience. For specialized topics, we can also work with information supplied by your subject matter experts.",
+      "Absolutely. We review your existing content to identify outdated information, unclear messaging, weak structure, and missed SEO opportunities. Our content refresh services improve readability, relevance, and messaging while keeping your current business objectives in focus.",
   },
   {
-    question: "Can you improve my existing website content?",
+    id: 5,
+    num: "05",
+    question:
+      "Is your content original, professionally edited, and revised?",
     answer:
-      "Absolutely. We review existing website pages to identify outdated information, unclear messaging, weak content structure, and missed search opportunities. Our content optimization services help improve readability, topical relevance, and the overall quality of your existing website content.",
+      "Our writing process focuses on original, audience-specific content. Each piece undergoes editorial review and proofreading to improve accuracy, clarity, grammar, and consistency. We also provide revisions within the agreed project scope to ensure the content aligns with your requirements.",
   },
   {
-    question: "Is your content original and professionally edited?",
+    id: 6,
+    num: "06",
+    question:
+      "How much does content writing cost, and how long does it take?",
     answer:
-      "Our content development process focuses on original, audience-specific writing. Before delivery, content goes through editorial review and proofreading to identify grammatical errors, improve clarity, maintain consistency, and address potential originality concerns.",
-  },
-  {
-    question: "How often should my business publish new content?",
-    answer:
-      "The ideal publishing frequency depends on your industry, audience demand, competition, and marketing objectives. Rather than publishing content simply to maintain volume, we recommend a consistent content schedule built around relevant topics, useful information, and sustainable quality.",
-  },
-  {
-    question: "Can your content support Google and AI search visibility?",
-    answer:
-      "We develop content with clear answers, descriptive headings, relevant terminology, and meaningful topic coverage. This structure helps traditional search engines and AI-powered discovery platforms interpret your content. While specific rankings or AI citations cannot be guaranteed, well-written content provides a stronger foundation for online discovery.",
-  },
-  {
-    question: "Do you offer revisions after content delivery?",
-    answer:
-      "We understand that content may require adjustments to align with your expectations. Revision requirements are agreed upon during project planning, allowing us to refine messaging, tone, structure, or specific information within the agreed scope.",
-  },
-  {
-    question: "How much do professional content writing services cost?",
-    answer:
-      "Content writing costs depend on the type of content, word count, research complexity, technical requirements, and project volume. We review your requirements before providing a customized proposal so that the scope and pricing are clearly defined.",
-  },
-  {
-    question: "How long does it take to deliver content?",
-    answer:
-      "Delivery timelines vary depending on the amount of content, research requirements, industry complexity, and editorial review. Individual website pages or articles may take several business days, while larger content projects require a structured delivery schedule agreed upon before work begins.",
+      "Pricing and delivery timelines depend on the content type, word count, research complexity, and project volume. Individual articles or website pages may take several business days, while larger projects follow a structured delivery schedule. We provide a customized proposal based on your requirements.",
   },
 ];
 
 const ContentWritingFaq = () => {
-  const [activeIndex, setActiveIndex] = useState(null);
-  const faqId = useId();
-  const reduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(1);
 
-  const handleToggle = (index) => {
-    setActiveIndex((current) =>
-      current === index ? null : index
+  const faqId = useId();
+  const reducedMotion = useReducedMotion();
+
+  const leftCol = faqs.slice(0, 3);
+  const rightCol = faqs.slice(3, 6);
+
+  const handleToggle = (id) => {
+    setActiveIndex((prev) => (prev === id ? null : id));
+  };
+
+  const renderItem = (faq, index, fromX) => {
+    const isOpen = activeIndex === faq.id;
+
+    const questionId = `${faqId}-question-${faq.id}`;
+    const answerId = `${faqId}-answer-${faq.id}`;
+
+    return (
+      <motion.article
+        key={faq.id}
+        initial={
+          reducedMotion
+            ? false
+            : { opacity: 0, x: fromX }
+        }
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.6,
+          delay: reducedMotion ? 0 : index * 0.08,
+          ease: smoothEase,
+        }}
+        className={`
+          relative border-b
+          transition-colors duration-300
+          ${
+            isOpen
+              ? "border-[#A3F7D2]"
+              : "border-[#E5E5E5]"
+          }
+        `}
+      >
+
+        {/* FAQ QUESTION */}
+
+        <h3>
+          <button
+            type="button"
+            id={questionId}
+            aria-expanded={isOpen}
+            aria-controls={answerId}
+            onClick={() => handleToggle(faq.id)}
+            className="
+              group w-full
+              flex items-center justify-between
+              gap-4 sm:gap-5
+              py-6 sm:py-7
+              text-left cursor-pointer
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-inset
+              focus-visible:ring-[#287A58]
+            "
+          >
+
+            {/* QUESTION NUMBER & TEXT */}
+
+            <span className="flex items-start gap-4 sm:gap-5 min-w-0">
+
+              <span
+                style={headingFont}
+                className={`
+                  w-7 shrink-0
+                  text-[20px] sm:text-[23px]
+                  font-medium
+                  leading-[1.4]
+                  tabular-nums
+                  transition-colors duration-300
+                  ${
+                    isOpen
+                      ? "text-[#287A58]"
+                      : "text-[#929292] group-hover:text-[#287A58]"
+                  }
+                `}
+              >
+                {faq.num}
+              </span>
+
+              <span
+                className={`
+                  text-[17px]
+                  sm:text-[19px]
+                  lg:text-[20px]
+                  font-medium
+                  leading-[1.5]
+                  transition-colors duration-300
+                  ${
+                    isOpen
+                      ? "text-[#287A58]"
+                      : "text-[#151515] group-hover:text-[#287A58]"
+                  }
+                `}
+              >
+                {faq.question}
+              </span>
+
+            </span>
+
+            {/* PLUS / MINUS ICON */}
+
+            <span
+              aria-hidden="true"
+              className={`
+                relative w-6 h-6 shrink-0
+                flex items-center justify-center
+                transition-colors duration-300
+                ${
+                  isOpen
+                    ? "text-[#287A58]"
+                    : "text-[#555555] group-hover:text-[#287A58]"
+                }
+              `}
+            >
+
+              <AnimatePresence mode="wait" initial={false}>
+
+                <motion.span
+                  key={isOpen ? "minus" : "plus"}
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    rotate: reducedMotion ? 0 : -90,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    rotate: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    rotate: reducedMotion ? 0 : 90,
+                  }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.15,
+                    ease: smoothEase,
+                  }}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  {isOpen ? (
+                    <Minus size={20} strokeWidth={1.8} />
+                  ) : (
+                    <Plus size={20} strokeWidth={1.8} />
+                  )}
+                </motion.span>
+
+              </AnimatePresence>
+
+            </span>
+
+          </button>
+        </h3>
+
+        {/* EXPANDABLE FAQ ANSWER */}
+
+        <div
+          id={answerId}
+          aria-labelledby={questionId}
+          aria-hidden={!isOpen}
+        >
+
+          <AnimatePresence initial={false}>
+
+            {isOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.3,
+                  ease: smoothEase,
+                }}
+                className="overflow-hidden"
+              >
+
+                <div className="pl-[44px] sm:pl-[48px] pr-4 sm:pr-8 pb-7">
+
+                  <p className="
+                    text-[16px] sm:text-[17px]
+                    text-[#666666]
+                    leading-[1.85]
+                  ">
+                    {faq.answer}
+                  </p>
+
+                </div>
+
+              </motion.div>
+            )}
+
+          </AnimatePresence>
+
+        </div>
+
+        {/* ACTIVE MINT ACCENT LINE */}
+
+        <motion.span
+          aria-hidden="true"
+          initial={false}
+          animate={{
+            scaleX: isOpen ? 1 : 0,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.4,
+            ease: smoothEase,
+          }}
+          className="
+            absolute bottom-[-1px] left-0
+            w-full h-[2px]
+            bg-[#A3F7D2]
+            origin-left
+            pointer-events-none
+          "
+        />
+
+      </motion.article>
     );
   };
 
   return (
     <section
       id="content-writing-faq"
-      className="bg-[#02040A] py-16 sm:py-20 lg:py-24"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-14 sm:py-16 lg:py-20
+        border-b border-[#E5E5E5]
+      "
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+        {/* =====================================
+            CENTERED SECTION HEADER
+        ===================================== */}
+
         <motion.div
           initial={
-            reduceMotion
+            reducedMotion
               ? false
-              : { opacity: 0, y: 20 }
+              : { opacity: 0, y: 25 }
           }
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{
-            duration: 0.65,
-            ease: [0.22, 1, 0.36, 1],
+            duration: reducedMotion ? 0 : 0.7,
+            ease: smoothEase,
           }}
-          className="mx-auto mb-10 max-w-3xl text-center sm:mb-12"
+          className="mx-auto max-w-[950px] text-center"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-400 sm:text-xs">
-            Content Writing Questions
-          </span>
 
-          <h2 className="mt-4 text-[30px] font-semibold leading-[1.15] tracking-tight text-white sm:text-[42px] lg:text-[46px]">
-            Frequently Asked{" "}
+          {/* SECTION LABEL */}
 
-            <span className="text-blue-500">
-              Questions
-            </span>
+          <div className="flex items-center justify-center gap-3 mb-5">
 
-            <span className="mt-1 block">
-              About Content Writing Services
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+            <p className="
+              text-xs sm:text-sm
+              font-semibold uppercase
+              tracking-[0.17em]
+              text-[#287A58]
+            ">
+              CONTENT WRITING QUESTIONS
+            </p>
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+
+          <h2
+            style={headingFont}
+            className="
+              font-medium
+              text-[36px]
+              sm:text-[46px]
+              lg:text-[54px]
+              leading-[1.15]
+              tracking-[-0.035em]
+              text-[#151515]
+            "
+          >
+            Frequently Asked Questions
+
+            <span className="block mt-1 text-[#287A58]">
+              About Content Writing.
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[680px] text-[14px] leading-[1.85] text-slate-400 sm:text-[15px]">
-            Find out how our research, writing, and editorial
-            process helps your business communicate clearly,
-            connect with the right audience, and build a
-            stronger online presence.
+          {/* SHORT SECTION DESCRIPTION */}
+
+          <p className="
+            mt-5
+            max-w-[750px] mx-auto
+            text-[16px]
+            sm:text-[17px]
+            lg:text-[18px]
+            text-[#555555]
+            leading-[1.8]
+          ">
+            Learn more about our writing process, SEO strategy,
+            editorial standards, and how professionally written
+            content can support your business goals.
           </p>
+
         </motion.div>
 
-        {/* FAQ accordion */}
-        <div className="mx-auto max-w-[900px] space-y-2.5">
+        {/* =====================================
+            TWO-COLUMN FAQ ACCORDION
+        ===================================== */}
 
-          {faqs.map((faq, index) => {
-            const isOpen = activeIndex === index;
-            const questionId = `${faqId}-question-${index}`;
-            const answerId = `${faqId}-answer-${index}`;
+        <div className="
+          mt-10 sm:mt-12 lg:mt-14
+          grid grid-cols-1 lg:grid-cols-2
+          gap-0 lg:gap-14
+          items-start
+        ">
 
-            return (
-              <motion.div
-                key={faq.question}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 12 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.45,
-                  delay: reduceMotion
-                    ? 0
-                    : Math.min(index * 0.035, 0.18),
-                }}
-                className={`overflow-hidden rounded-md border transition-colors duration-300 ${
-                  isOpen
-                    ? "border-blue-500/35 bg-[#0A101C]"
-                    : "border-white/10 bg-[#080C14] hover:border-white/20 hover:bg-[#0B101A]"
-                }`}
-              >
+          {/* LEFT COLUMN */}
 
-                {/* Question */}
-                <h3>
-                  <button
-                    id={questionId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => handleToggle(index)}
-                    className="group flex w-full items-center justify-between gap-5 px-4 py-[18px] text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:px-6 sm:py-5"
-                  >
-                    <span
-                      className={`text-[14px] font-medium leading-relaxed transition-colors duration-200 sm:text-[15px] ${
-                        isOpen
-                          ? "text-blue-400"
-                          : "text-slate-200 group-hover:text-white"
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
+          <div className="w-full min-w-0 border-t border-[#E5E5E5]">
 
-                    <motion.span
-                      animate={{
-                        rotate: isOpen ? 45 : 0,
-                      }}
-                      transition={{
-                        duration: reduceMotion ? 0 : 0.25,
-                        ease: "easeInOut",
-                      }}
-                      className={`flex shrink-0 items-center justify-center transition-colors ${
-                        isOpen
-                          ? "text-blue-400"
-                          : "text-slate-500 group-hover:text-white"
-                      }`}
-                    >
-                      <Plus
-                        size={19}
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
-                    </motion.span>
+            {leftCol.map((faq, index) =>
+              renderItem(faq, index, -30)
+            )}
 
-                  </button>
-                </h3>
+          </div>
 
-                {/* Answer */}
-                <div
-                  id={answerId}
-                  aria-labelledby={questionId}
-                  aria-hidden={!isOpen}
-                >
-                  <AnimatePresence initial={false}>
+          {/* RIGHT COLUMN */}
 
-                    {isOpen && (
-                      <motion.div
-                        initial={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        transition={{
-                          duration: reduceMotion ? 0 : 0.3,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 pb-5 sm:px-6 sm:pb-6">
+          <div className="w-full min-w-0 lg:border-t border-[#E5E5E5]">
 
-                          <div className="mb-4 h-px bg-white/10" />
+            {rightCol.map((faq, index) =>
+              renderItem(faq, index, 30)
+            )}
 
-                          <p className="max-w-[790px] text-[13.5px] leading-[1.85] text-slate-400 sm:text-[14px]">
-                            {faq.answer}
-                          </p>
-
-                        </div>
-                      </motion.div>
-                    )}
-
-                  </AnimatePresence>
-                </div>
-
-              </motion.div>
-            );
-          })}
+          </div>
 
         </div>
+
       </div>
+
     </section>
   );
 };

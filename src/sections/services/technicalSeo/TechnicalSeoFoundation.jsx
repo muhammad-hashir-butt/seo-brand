@@ -1,36 +1,44 @@
+
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Code2 } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+import {
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
 const techSlides = [
   {
     id: 1,
-    tag: "Crawlability & Schema",
-    title: "Clean Code, XML Sitemaps & JSON-LD",
+    tag: "CRAWLABILITY & STRUCTURED DATA",
+    title: "Make Your Website Easier to Discover.",
     description:
-      "Eliminated duplicate URLs, fixed broken canonicals, and structured schema markup so search bots index priority pages cleanly.",
+      "We improve XML sitemaps, resolve duplicate URLs, correct canonical tags, and implement structured data to help search engines discover and understand your important website pages.",
     image:
-      "https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/270348/pexels-photo-270348.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: 2,
-    tag: "Core Web Vitals",
-    title: "Sub-Second Mobile & Desktop Performance",
+    tag: "SPEED & CORE WEB VITALS",
+    title: "Create a Faster Browsing Experience.",
     description:
-      "Removed render-blocking scripts, optimized image delivery, and stabilized layout shifts to hit 98+ PageSpeed scores.",
+      "We optimize images, reduce unnecessary scripts, improve loading times, and address layout stability issues to deliver a smoother experience across mobile and desktop devices.",
     image:
-      "https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     id: 3,
-    tag: "Site Architecture",
-    title: "Flat URL Structure & Redirect Hygiene",
+    tag: "WEBSITE ARCHITECTURE",
+    title: "Build a Clearer Website Structure.",
     description:
-      "Streamlined internal linking depth and cleared 301 redirect chains so link authority flows directly to commercial pages.",
+      "We strengthen internal linking, improve URL structures, and resolve unnecessary redirect chains to make your website easier to navigate for visitors and search engines.",
     image:
-      "https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
 ];
 
@@ -38,17 +46,27 @@ const TechnicalSeoFoundation = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [direction, setDirection] = useState(1);
 
+  const reducedMotion = useReducedMotion();
+
   const handlePrev = () => {
     setDirection(-1);
-    setActiveSlide((prev) => (prev === 0 ? techSlides.length - 1 : prev - 1));
+
+    setActiveSlide((prev) =>
+      prev === 0 ? techSlides.length - 1 : prev - 1
+    );
   };
 
   const handleNext = () => {
     setDirection(1);
-    setActiveSlide((prev) => (prev === techSlides.length - 1 ? 0 : prev + 1));
+
+    setActiveSlide((prev) =>
+      prev === techSlides.length - 1 ? 0 : prev + 1
+    );
   };
 
   const handleDot = (idx) => {
+    if (idx === activeSlide) return;
+
     setDirection(idx > activeSlide ? 1 : -1);
     setActiveSlide(idx);
   };
@@ -57,148 +75,466 @@ const TechnicalSeoFoundation = () => {
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="technical-seo-foundation"
+      className="
+        relative overflow-hidden
+        bg-white
+        py-20 sm:py-24 lg:py-28
+        border-b border-[#E5E5E5]
+      "
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* LEFT COLUMN: Editorial Copy sliding from Left */}
-          <motion.div
-            initial={{ opacity: 0, x: -55 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-            className="w-full space-y-5"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-              TECHNICAL SEO SERVICES
-            </p>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em]">
-              <span className="block text-[#F5F7FA]">
-                Give Your Website a
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+          {/* =====================================
+              LEFT COLUMN: EDITORIAL CONTENT
+          ===================================== */}
+
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : -40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5 w-full min-w-0"
+          >
+
+            {/* SECTION LABEL */}
+            <div className="flex items-center gap-3 mb-6">
+
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.17em] text-[#287A58]">
+
+                TECHNICAL SEO SERVICES
+
+              </p>
+
+            </div>
+
+            {/* MAIN HEADING */}
+            <h2
+              className="
+                font-serif font-medium
+                text-[38px]
+                sm:text-[48px]
+                lg:text-[52px]
+                xl:text-[56px]
+                leading-[1.15]
+                tracking-[-0.035em]
+                text-[#151515]
+              "
+            >
+
+              Give Your Website a
+
+              <span className="block mt-1 text-[#287A58]">
+
+                Stronger Technical Foundation.
+
               </span>
-              <span className="block text-[#5285F5] mt-1">
-                Stronger Technical Foundation
-              </span>
+
             </h2>
 
-            <p className="text-[15px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.75]">
-              Make your website easier to crawl, navigate, and use. RankApex
-              resolves technical SEO issues that limit how search engines
-              discover and index your content. We review page speed, mobile
-              performance, internal links, redirects, and site structure to
-              identify where improvements are needed—prioritized around your
-              website’s condition and business goals so your organic rankings
-              scale smoothly.
+            {/* PRIMARY DESCRIPTION */}
+            <p
+              className="
+                mt-6
+                text-[17px]
+                sm:text-[18px]
+                lg:text-[19px]
+                text-[#555555]
+                leading-[1.85]
+              "
+            >
+
+              A well-designed website can still struggle to
+              perform in search results when technical issues
+              exist. Slow loading pages, broken links, indexing
+              errors, and poor website structure can make it
+              difficult for both customers and search engines
+              to access your content.
+
             </p>
+
+            {/* SECONDARY DESCRIPTION */}
+            <p
+              className="
+                mt-5
+                text-[16px]
+                sm:text-[17px]
+                lg:text-[18px]
+                text-[#666666]
+                leading-[1.85]
+              "
+            >
+
+              Our technical SEO services identify these
+              underlying problems and prioritize improvements
+              according to your website's condition and
+              business goals. We focus on creating a faster,
+              healthier, and more accessible website that
+              supports long-term search performance.
+
+            </p>
+
+            {/* SIMPLE EDITORIAL HIGHLIGHT */}
+            <div className="mt-7 pl-5 border-l-[3px] border-[#A3F7D2]">
+
+              <p className="font-serif font-medium text-[22px] sm:text-[25px] text-[#151515] leading-[1.4]">
+
+                Better for search engines.
+
+                <span className="block text-[#287A58]">
+
+                  Better for your customers.
+
+                </span>
+
+              </p>
+
+            </div>
+
           </motion.div>
 
-          {/* RIGHT COLUMN: 3-Slide Technical Showcase sliding from Right */}
+          {/* =====================================
+              RIGHT COLUMN: TECHNICAL SEO SLIDER
+          ===================================== */}
+
           <motion.div
-            initial={{ opacity: 0, x: 55 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, ease: smoothEase }}
-            className="w-full"
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.75,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-7 w-full min-w-0"
           >
-            <div className="flex items-center gap-2 sm:gap-4">
-              {/* Left Arrow */}
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous technical slide"
-                className="w-9 h-9 rounded-full bg-[#0A101E] hover:bg-blue-600 border border-white/15 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200 cursor-pointer active:scale-95"
+
+            {/* SLIDER HEADER */}
+            <div className="flex items-center justify-between gap-4 mb-5">
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#287A58]">
+
+                EXPLORE OUR APPROACH
+
+              </p>
+
+              <span className="text-sm font-medium text-[#777777] tabular-nums shrink-0">
+
+                {String(activeSlide + 1).padStart(2, "0")}
+                {" / "}
+                {String(techSlides.length).padStart(2, "0")}
+
+              </span>
+
+            </div>
+
+            {/* =====================================
+                IMAGE AND CONTENT SHOWCASE
+            ===================================== */}
+
+            <div className="relative overflow-hidden">
+
+              <AnimatePresence
+                mode="wait"
+                initial={false}
+                custom={direction}
               >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
 
-              {/* Framed Showcase Card */}
-              <div className="flex-1 rounded-2xl bg-[#070B16] border border-white/15 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, x: direction > 0 ? 40 : -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: direction > 0 ? -40 : 40 }}
-                    transition={{ duration: 0.3, ease: smoothEase }}
+                <motion.div
+                  key={current.id}
+                  custom={direction}
+                  variants={{
+                    enter: (dir) => ({
+                      opacity: reducedMotion ? 1 : 0,
+                      x: reducedMotion ? 0 : dir * 35,
+                    }),
+                    center: {
+                      opacity: 1,
+                      x: 0,
+                    },
+                    exit: (dir) => ({
+                      opacity: 0,
+                      x: reducedMotion ? 0 : dir * -35,
+                    }),
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.35,
+                    ease: smoothEase,
+                  }}
+                >
+
+                  {/* CLEAN IMAGE — NO FLOATING BADGES */}
+                  <div
+                    className="
+                      group relative
+                      w-full
+                      h-[260px]
+                      sm:h-[340px]
+                      lg:h-[380px]
+                      xl:h-[400px]
+                      rounded-[20px]
+                      overflow-hidden
+                      bg-[#F2F5F3]
+                    "
                   >
-                    <div
-                      style={{ height: "245px" }}
-                      className="relative w-full overflow-hidden bg-[#091020]"
-                    >
-                      <img
-                        src={current.image}
-                        alt={current.title}
-                        referrerPolicy="no-referrer"
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-transparent to-transparent"
-                      />
 
-                      <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#04070F]/85 border border-white/15 backdrop-blur-md text-[11px] font-semibold text-blue-400">
-                        <Code2 className="w-3 h-3" />
-                        <span>{current.tag}</span>
-                      </div>
-                    </div>
+                    <img
+                      src={current.image}
+                      alt={current.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="
+                        w-full h-full
+                        object-cover object-center
+                        transition-transform duration-700
+                        ease-out
+                        group-hover:scale-105
+                        motion-reduce:transform-none
+                        motion-reduce:transition-none
+                      "
+                    />
 
-                    <div
-                      style={{ padding: "20px 24px" }}
-                      className="border-t border-white/10 bg-[#070B16]"
-                    >
-                      <h3 className="text-base font-semibold text-white">
-                        {current.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        {current.description}
+                  </div>
+
+                  {/* =====================================
+                      SLIDE CONTENT
+                      DIRECTLY ON WHITE BACKGROUND
+                  ===================================== */}
+
+                  <div
+                    className="
+                      pt-6 sm:pt-7
+                      min-h-[210px]
+                      sm:min-h-[190px]
+                      lg:min-h-[230px]
+                      xl:min-h-[200px]
+                    "
+                  >
+
+                    {/* CATEGORY */}
+                    <div className="flex items-center gap-3">
+
+                      <span className="w-7 h-[2px] bg-[#A3F7D2] shrink-0" />
+
+                      <p
+                        className="
+                          text-xs sm:text-sm
+                          font-semibold uppercase
+                          tracking-[0.13em]
+                          text-[#287A58]
+                        "
+                      >
+
+                        {current.tag}
+
                       </p>
+
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+
+                    {/* SLIDE HEADING */}
+                    <h3
+                      className="
+                        mt-3
+                        font-serif font-medium
+                        text-[27px]
+                        sm:text-[32px]
+                        lg:text-[34px]
+                        xl:text-[36px]
+                        text-[#151515]
+                        leading-[1.25]
+                        tracking-tight
+                      "
+                    >
+
+                      {current.title}
+
+                    </h3>
+
+                    {/* SLIDE DESCRIPTION */}
+                    <p
+                      className="
+                        mt-4
+                        text-[16px]
+                        sm:text-[17px]
+                        text-[#666666]
+                        leading-[1.85]
+                      "
+                    >
+
+                      {current.description}
+
+                    </p>
+
+                  </div>
+
+                </motion.div>
+
+              </AnimatePresence>
+
+            </div>
+
+            {/* =====================================
+                SLIDER NAVIGATION
+            ===================================== */}
+
+            <div
+              className="
+                mt-5 pt-5
+                border-t border-[#E5E5E5]
+                flex items-center
+                justify-between gap-4
+              "
+            >
+
+              {/* PAGINATION DOTS */}
+              <div className="flex items-center gap-2">
+
+                {techSlides.map((slide, idx) => {
+
+                  const isActive = idx === activeSlide;
+
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => handleDot(idx)}
+                      aria-label={`View slide ${idx + 1}`}
+                      aria-current={
+                        isActive ? "true" : undefined
+                      }
+                      className="
+                        h-8 px-1
+                        flex items-center justify-center
+                        cursor-pointer
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[#287A58]
+                        rounded
+                      "
+                    >
+
+                      <span
+                        className={`
+                          block h-2 rounded-full
+                          transition-all duration-300
+                          ${
+                            isActive
+                              ? "w-9 bg-[#287A58]"
+                              : "w-2 bg-[#D5D5D5] hover:bg-[#A3F7D2]"
+                          }
+                        `}
+                      />
+
+                    </button>
+                  );
+                })}
+
               </div>
 
-              {/* Right Arrow */}
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next technical slide"
-                className="w-9 h-9 rounded-full bg-[#0A101E] hover:bg-blue-600 border border-white/15 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200 cursor-pointer active:scale-95"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              {/* PREVIOUS / NEXT ARROWS */}
+              <div className="flex items-center gap-3">
+
+                {/* PREVIOUS BUTTON */}
+                <motion.button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous technical slide"
+                  whileTap={{
+                    scale: reducedMotion ? 1 : 0.95,
+                  }}
+                  className="
+                    w-12 h-12
+                    rounded-full
+                    border border-[#E5E5E5]
+                    bg-white
+                    text-[#287A58]
+                    hover:bg-[#E9FBF3]
+                    hover:border-[#A3F7D2]
+                    flex items-center justify-center
+                    transition-colors duration-300
+                    cursor-pointer
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                  "
+                >
+
+                  <ChevronLeft
+                    className="w-5 h-5"
+                    strokeWidth={1.8}
+                  />
+
+                </motion.button>
+
+                {/* NEXT BUTTON */}
+                <motion.button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next technical slide"
+                  whileTap={{
+                    scale: reducedMotion ? 1 : 0.95,
+                  }}
+                  className="
+                    w-12 h-12
+                    rounded-full
+                    border border-[#A3F7D2]
+                    bg-[#A3F7D2]
+                    text-[#151515]
+                    hover:bg-[#82E8BC]
+                    hover:border-[#82E8BC]
+                    flex items-center justify-center
+                    transition-colors duration-300
+                    cursor-pointer
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                  "
+                >
+
+                  <ChevronRight
+                    className="w-5 h-5"
+                    strokeWidth={1.8}
+                  />
+
+                </motion.button>
+
+              </div>
+
             </div>
 
-            {/* 3 Pagination Dots */}
-            <div
-              style={{ marginTop: "20px" }}
-              className="flex items-center justify-center gap-2.5"
-            >
-              {techSlides.map((slide, idx) => {
-                const active = idx === activeSlide;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => handleDot(idx)}
-                    aria-label={`View slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                      active
-                        ? "w-6 bg-blue-500"
-                        : "w-2 bg-slate-600 hover:bg-slate-400"
-                    }`}
-                  />
-                );
-              })}
-            </div>
           </motion.div>
+
         </div>
+
       </div>
+
     </section>
   );
 };

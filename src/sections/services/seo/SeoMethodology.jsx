@@ -1,6 +1,12 @@
+
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Search, Settings, Link2, Check } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Search,
+  Settings,
+  Link2,
+  Check,
+} from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
@@ -9,11 +15,11 @@ const seoPillars = [
     number: "01",
     title: "Keyword & On-Page Strategy",
     description:
-      "We target commercial keywords with real buyer intent—restructuring your service pages, headings, and copy to convert searchers into calls.",
+      "We identify the keywords your potential customers use and optimize your website pages to attract relevant visitors, communicate your services, and encourage more enquiries.",
     items: [
-      "Competitor keyword gap mapping",
-      "Buyer-intent landing page optimization",
-      "Meta titles, schema & internal linking",
+      "Competitor and keyword research",
+      "Service and landing page optimization",
+      "Meta titles, schema and internal linking",
     ],
     icon: Search,
     enterX: -40,
@@ -22,10 +28,10 @@ const seoPillars = [
     number: "02",
     title: "Technical SEO Foundation",
     description:
-      "Clean site architecture and sub-second page speeds ensure Google crawls, indexes, and rewards your highest-margin pages effortlessly.",
+      "We improve your website's technical structure, loading speed, and mobile experience to help search engines discover, understand, and index your important pages.",
     items: [
-      "Crawl errors & redirect cleanup",
-      "Core Web Vitals speed optimization",
+      "Crawl errors and redirect fixes",
+      "Core Web Vitals optimization",
       "Structured JSON-LD schema markup",
     ],
     icon: Settings,
@@ -35,11 +41,11 @@ const seoPillars = [
     number: "03",
     title: "Authority & Link Building",
     description:
-      "Competitive keywords require real domain trust. We earn white-hat editorial backlinks and brand citations competitors cannot easily copy.",
+      "We strengthen your website's credibility through relevant backlinks, industry mentions, and ethical outreach strategies that support sustainable organic search growth.",
     items: [
-      "Editorial outreach & niche placements",
-      "Digital PR & local authority citations",
-      "Backlink profile & anchor monitoring",
+      "Editorial outreach and relevant backlinks",
+      "Digital PR and local business citations",
+      "Backlink quality and profile monitoring",
     ],
     icon: Link2,
     enterX: 40,
@@ -49,214 +55,493 @@ const seoPillars = [
 const roadmap = [
   {
     phase: "MONTH 01",
-    title: "Audit & Quick Wins",
+    number: "01",
+    title: "Research, Audit & Initial Improvements",
     detail:
-      "Deep technical crawl, analytics/call tracking setup, and fixing immediate ranking blockers.",
+      "We review your website, analyze competitors, set up performance tracking, and address technical issues that may be limiting your search visibility.",
   },
   {
     phase: "MONTH 02",
-    title: "Pages & Content Build",
+    number: "02",
+    title: "Website & Content Optimization",
     detail:
-      "Rebuilding commercial service pages, local landing hubs, and high-intent search copy.",
+      "We improve important service pages, develop relevant content, optimize local landing pages, and target keywords aligned with your customers' needs.",
   },
   {
     phase: "MONTH 03+",
-    title: "Authority & Compounding ROI",
+    number: "03",
+    title: "Build Authority & Continue Growing",
     detail:
-      "Consistent editorial backlinks, AI search visibility, and conversion tuning for steady leads.",
+      "We strengthen website authority, monitor search performance, refine your content, and identify new opportunities to attract qualified visitors and enquiries.",
   },
 ];
 
 const SeoMethodology = () => {
   const [activePillar, setActivePillar] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="seo-methodology"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-b border-[#E5E5E5]"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Top Asymmetric Header */}
-        <div
-          style={{ marginBottom: "52px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end"
-        >
+
+      {/* SUBTLE MINT BACKGROUND ACCENTS */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 -right-24 w-[450px] h-[450px] rounded-full bg-[#A3F7D2]/15 blur-[130px] pointer-events-none"
+      />
+
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 -left-24 w-[350px] h-[350px] rounded-full bg-[#A3F7D2]/10 blur-[110px] pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-end mb-12 lg:mb-16">
+
+          {/* LEFT HEADING */}
           <motion.div
-            initial={{ opacity: 0, x: -45 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : -40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-7"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-              HOW OUR SEO WORKS
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-              A Complete SEO System Built to{" "}
-              <span className="text-[#5285F5]">Outrank Competitors</span>
+
+            {/* SECTION LABEL */}
+            <div className="flex items-center gap-3 mb-5">
+
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+                HOW OUR SEO WORKS
+              </p>
+
+            </div>
+
+            {/* MAIN HEADING */}
+            <h2
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+              }}
+              className="text-[38px] sm:text-[48px] lg:text-[58px] font-medium leading-[1.15] tracking-[-0.035em] text-[#151515]"
+            >
+              A Complete SEO Strategy.
+
+              <span className="block mt-2 text-[#287A58]">
+                Built for Sustainable Growth.
+              </span>
+
             </h2>
+
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, x: 45 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: smoothEase }}
-            className="text-[15px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.75]"
+          {/* RIGHT DESCRIPTION */}
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              delay: reducedMotion ? 0 : 0.1,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5"
           >
-            Ranking on page one requires more than publishing blog posts. We
-            align on-page relevance, technical speed, and domain authority so
-            your business wins sustainable traffic and booked revenue.
-          </motion.p>
+
+            <p className="text-[17px] sm:text-[18px] lg:text-[19px] text-[#555555] leading-[1.85]">
+              Effective SEO requires more than adding keywords
+              to your website. We bring together three essential
+              areas of search optimization to help your business
+              become more visible, competitive, and accessible
+              to potential customers.
+            </p>
+
+          </motion.div>
+
         </div>
 
-        {/* 3 Interactive SEO Pillar Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* THREE SEO PILLAR CARDS */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+
           {seoPillars.map((pillar, idx) => {
             const IconComponent = pillar.icon;
             const isActive = idx === activePillar;
 
             return (
-              <motion.div
+              <motion.article
                 key={pillar.number}
-                initial={{ opacity: 0, x: pillar.enterX, y: idx === 1 ? 24 : 0 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={{
+                  opacity: reducedMotion ? 1 : 0,
+                  x: reducedMotion ? 0 : pillar.enterX,
+                  y: reducedMotion ? 0 : 20,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                }}
                 transition={{
-                  duration: 0.65,
-                  delay: idx * 0.08,
+                  duration: reducedMotion ? 0 : 0.65,
+                  delay: reducedMotion ? 0 : idx * 0.09,
                   ease: smoothEase,
                 }}
-                whileHover={{ y: -6 }}
+                whileHover={{
+                  y: reducedMotion ? 0 : -6,
+                }}
                 onMouseEnter={() => setActivePillar(idx)}
                 onClick={() => setActivePillar(idx)}
-                style={{ padding: "32px" }}
-                className={`rounded-2xl border cursor-pointer transition-colors duration-300 flex flex-col justify-between ${
-                  isActive
-                    ? "bg-white text-[#04070F] border-white shadow-[0_20px_50px_rgba(37,99,235,0.2)]"
-                    : "bg-[#070B16] text-white border-white/12 hover:border-blue-500/50"
-                }`}
+                onFocus={() => setActivePillar(idx)}
+                tabIndex={0}
+                className={`
+                  group relative
+                  flex flex-col h-full
+                  overflow-hidden
+                  rounded-[22px]
+                  border
+                  p-6 sm:p-8
+                  cursor-pointer
+                  transition-colors duration-300
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#287A58]
+                  ${
+                    isActive
+                      ? "bg-[#F0FBF5] border-[#A3F7D2] shadow-[0_12px_35px_rgba(40,122,88,0.07)]"
+                      : "bg-white border-[#E5E5E5] hover:border-[#A3F7D2]"
+                  }
+                `}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                        isActive
-                          ? "bg-blue-600 text-white"
-                          : "bg-[#0F182E] border border-blue-500/30 text-blue-400"
-                      }`}
-                    >
-                      <IconComponent className="w-5 h-5" />
-                    </div>
 
-                    <span
-                      className={`text-2xl font-bold tracking-tight ${
-                        isActive ? "text-slate-200" : "text-white/15"
-                      }`}
-                    >
-                      {pillar.number}
-                    </span>
+                {/* CARD TOP */}
+                <div className="flex items-center justify-between gap-4 mb-8">
+
+                  {/* ICON */}
+                  <div
+                    className={`
+                      w-14 h-14 sm:w-16 sm:h-16
+                      rounded-2xl
+                      flex items-center justify-center
+                      transition-colors duration-300
+                      ${
+                        isActive
+                          ? "bg-[#A3F7D2] text-[#151515]"
+                          : "bg-[#EAFBF3] text-[#287A58]"
+                      }
+                    `}
+                  >
+
+                    <IconComponent
+                      className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.8}
+                    />
+
                   </div>
 
-                  <h3
-                    className={`text-xl font-semibold tracking-tight mb-3 ${
-                      isActive ? "text-[#04070F]" : "text-white"
-                    }`}
+                  {/* PILLAR NUMBER */}
+                  <span
+                    style={{
+                      fontFamily: '"Playfair Display", Georgia, serif',
+                    }}
+                    className={`
+                      text-[36px] sm:text-[44px]
+                      font-medium
+                      tracking-tight
+                      transition-colors duration-300
+                      ${
+                        isActive
+                          ? "text-[#287A58]"
+                          : "text-[#CBDDD3]"
+                      }
+                    `}
                   >
-                    {pillar.title}
-                  </h3>
+                    {pillar.number}
+                  </span>
 
-                  <p
-                    className={`text-sm leading-relaxed mb-6 ${
-                      isActive ? "text-slate-600" : "text-slate-400"
-                    }`}
-                  >
-                    {pillar.description}
-                  </p>
                 </div>
 
-                <ul
-                  className={`pt-5 border-t space-y-2.5 ${
-                    isActive ? "border-slate-200" : "border-white/10"
-                  }`}
+                {/* PILLAR TITLE */}
+                <h3
+                  style={{
+                    fontFamily: '"Playfair Display", Georgia, serif',
+                  }}
+                  className="text-[25px] sm:text-[28px] font-medium leading-[1.3] tracking-tight text-[#151515] group-hover:text-[#287A58] transition-colors duration-300"
                 >
-                  {pillar.items.map((point) => (
-                    <li
-                      key={point}
-                      className={`flex items-start gap-2.5 text-xs sm:text-sm font-medium ${
-                        isActive ? "text-slate-800" : "text-slate-300"
-                      }`}
-                    >
-                      <Check
-                        className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          isActive ? "text-blue-600" : "text-blue-400"
-                        }`}
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+                  {pillar.title}
+                </h3>
+
+                {/* PILLAR DESCRIPTION */}
+                <p className="mt-4 mb-7 text-[16px] sm:text-[17px] text-[#666666] leading-[1.8]">
+                  {pillar.description}
+                </p>
+
+                {/* SERVICE CHECKPOINTS */}
+                <div className="mt-auto pt-6 border-t border-[#DDE9E2]">
+
+                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#287A58] mb-5">
+                    WHAT WE FOCUS ON
+                  </p>
+
+                  <ul className="space-y-4">
+
+                    {pillar.items.map((point) => (
+
+                      <li
+                        key={point}
+                        className="flex items-start gap-3"
+                      >
+
+                        <span className="w-6 h-6 rounded-full bg-[#A3F7D2]/60 flex items-center justify-center shrink-0 mt-0.5">
+
+                          <Check
+                            className="w-4 h-4 text-[#287A58]"
+                            strokeWidth={2.4}
+                          />
+
+                        </span>
+
+                        <span className="text-[14px] sm:text-[15px] lg:text-[16px] font-medium text-[#444444] leading-relaxed">
+                          {point}
+                        </span>
+
+                      </li>
+
+                    ))}
+
+                  </ul>
+
+                </div>
+
+                {/* BOTTOM ACTIVE ACCENT */}
+                <div
+                  className={`
+                    absolute bottom-0 left-0
+                    h-[3px] bg-[#A3F7D2]
+                    transition-all duration-500
+                    ${isActive ? "w-full" : "w-0"}
+                  `}
+                />
+
+              </motion.article>
             );
           })}
+
         </div>
 
-        {/* 90-Day Execution Roadmap Bar */}
+        {/* 90-DAY SEO ROADMAP */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: smoothEase }}
-          style={{ marginTop: "56px", padding: "32px" }}
-          className="rounded-2xl bg-[#060A15] border border-white/12"
+          initial={{
+            opacity: reducedMotion ? 1 : 0,
+            y: reducedMotion ? 0 : 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.7,
+            ease: smoothEase,
+          }}
+          className="
+            relative overflow-hidden
+            mt-14 sm:mt-16 lg:mt-20
+            rounded-[26px]
+            bg-[#F1FBF6]
+            border border-[#DCEFE4]
+            px-6 py-8
+            sm:px-9 sm:py-10
+            lg:px-12 lg:py-12
+          "
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-white/10">
-            <h3 className="text-base sm:text-lg font-semibold text-white">
-              What Happens in Your First 90 Days
-            </h3>
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-              Transparent Monthly Execution
-            </span>
-          </div>
 
-          <div className="relative pt-6">
-            {/* Animated Blue Timeline Line */}
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, ease: smoothEase }}
-              style={{ transformOrigin: "left" }}
-              className="hidden lg:block h-[2px] w-full bg-gradient-to-r from-blue-600 via-blue-400 to-white/30 mb-6"
-            />
+          {/* DECORATIVE MINT SHAPE */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-28 -right-20 w-[320px] h-[320px] rounded-full border-[45px] border-[#A3F7D2]/30 pointer-events-none"
+          />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {roadmap.map((step, idx) => (
-                <motion.div
-                  key={step.phase}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: idx * 0.12,
-                    ease: smoothEase,
+          <div className="relative z-10">
+
+            {/* ROADMAP HEADER */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end pb-8 border-b border-[#D6E9DF]">
+
+              <div className="lg:col-span-7">
+
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58] mb-4">
+                  YOUR SEO GROWTH ROADMAP
+                </p>
+
+                <h3
+                  style={{
+                    fontFamily: '"Playfair Display", Georgia, serif',
                   }}
+                  className="text-[30px] sm:text-[38px] lg:text-[44px] font-medium leading-[1.2] tracking-tight text-[#151515]"
                 >
-                  <span className="text-xs font-bold tracking-widest text-blue-500">
-                    {step.phase}
+                  What Happens in Your
+
+                  <span className="block text-[#287A58]">
+                    First 90 Days?
                   </span>
-                  <h4 className="mt-1.5 text-base font-semibold text-white">
-                    {step.title}
-                  </h4>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    {step.detail}
-                  </p>
-                </motion.div>
-              ))}
+
+                </h3>
+
+              </div>
+
+              <p className="lg:col-span-5 text-[16px] sm:text-[17px] text-[#555555] leading-[1.8]">
+                A clear, month-by-month plan that helps you
+                understand what we work on, why it matters,
+                and how your SEO strategy develops over time.
+              </p>
+
             </div>
+
+            {/* ROADMAP TIMELINE */}
+            <div className="relative mt-10">
+
+              {/* CONNECTING TIMELINE LINE */}
+              <motion.div
+                aria-hidden="true"
+                initial={{
+                  scaleX: reducedMotion ? 1 : 0,
+                }}
+                whileInView={{
+                  scaleX: 1,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.3,
+                }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.9,
+                  ease: smoothEase,
+                }}
+                className="hidden lg:block absolute top-[26px] left-0 right-0 h-[2px] bg-[#B5E7CE] origin-left"
+              />
+
+              <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-9 lg:gap-10">
+
+                {roadmap.map((step, idx) => (
+
+                  <motion.article
+                    key={step.phase}
+                    initial={{
+                      opacity: reducedMotion ? 1 : 0,
+                      y: reducedMotion ? 0 : 20,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                      amount: 0.2,
+                    }}
+                    transition={{
+                      duration: reducedMotion ? 0 : 0.6,
+                      delay: reducedMotion ? 0 : idx * 0.12,
+                      ease: smoothEase,
+                    }}
+                    className="group relative"
+                  >
+
+                    {/* MONTH NUMBER CIRCLE */}
+                    <div className="relative z-10 w-[54px] h-[54px] rounded-full bg-[#A3F7D2] border-4 border-[#F1FBF6] ring-1 ring-[#B5E7CE] flex items-center justify-center mb-6 group-hover:bg-[#82E8BC] transition-colors duration-300">
+
+                      <span className="text-base font-bold text-[#151515]">
+                        {step.number}
+                      </span>
+
+                    </div>
+
+                    {/* MONTH LABEL */}
+                    <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#287A58] mb-3">
+                      {step.phase}
+                    </p>
+
+                    {/* ROADMAP TITLE */}
+                    <h4
+                      style={{
+                        fontFamily: '"Playfair Display", Georgia, serif',
+                      }}
+                      className="text-[23px] sm:text-[25px] lg:text-[27px] font-medium leading-[1.3] text-[#151515]"
+                    >
+                      {step.title}
+                    </h4>
+
+                    {/* ROADMAP DESCRIPTION */}
+                    <p className="mt-4 text-[15px] sm:text-[16px] text-[#666666] leading-[1.85]">
+                      {step.detail}
+                    </p>
+
+                    {/* MINT ACCENT */}
+                    <div className="mt-5 w-10 h-[2px] bg-[#65C99F] group-hover:w-20 transition-all duration-500" />
+
+                  </motion.article>
+
+                ))}
+
+              </div>
+
+            </div>
+
+            {/* ROADMAP SUPPORTING NOTE */}
+            <div className="mt-9 pt-6 border-t border-[#D6E9DF] flex items-start gap-3">
+
+              <Check
+                className="w-5 h-5 text-[#287A58] shrink-0 mt-0.5"
+                strokeWidth={2.2}
+              />
+
+              <p className="text-[14px] sm:text-[15px] text-[#555555] leading-relaxed">
+                Every SEO campaign is tailored to your website,
+                industry, competition, and business goals.
+                Implementation timelines may vary based on
+                your website's requirements.
+              </p>
+
+            </div>
+
           </div>
+
         </motion.div>
+
       </div>
+
     </section>
   );
 };

@@ -1,310 +1,386 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ClipboardCheck, Compass, Gauge, Layers } from "lucide-react";
+
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ClipboardCheck,
+  Search,
+  Gauge,
+  Network,
+} from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
-const techPillars = [
+const leftServices = [
   {
-    num: "01",
+    number: "01",
     title: "Technical SEO Audits",
     description:
-      "We inspect your entire website for hidden technical issues affecting organic visibility—turning findings into a prioritized action roadmap.",
+      "We examine your website to uncover broken links, redirect errors, duplicate content, and hidden technical issues that may be affecting your search visibility.",
+    benefit:
+      "A healthier website with fewer technical issues.",
     icon: ClipboardCheck,
-    chartTitle: "Overall Site Health Score",
-    beforeScore: 48,
-    afterScore: 98,
-    metrics: [
-      { label: "Error-Free Pages", before: 52, after: 99 },
-      { label: "Redirect Cleanliness", before: 44, after: 97 },
-      { label: "Meta & Tag Health", before: 58, after: 100 },
-    ],
   },
   {
-    num: "02",
+    number: "02",
     title: "Crawlability & Indexing",
     description:
-      "We refine XML sitemaps, robots.txt, canonical tags, and indexing rules so Google discovers priority pages without duplicate waste.",
-    icon: Compass,
-    chartTitle: "Crawl & Index Efficiency",
-    beforeScore: 54,
-    afterScore: 99,
-    metrics: [
-      { label: "Priority Pages Indexed", before: 61, after: 100 },
-      { label: "Canonical Accuracy", before: 49, after: 98 },
-      { label: "Crawl Budget Efficiency", before: 52, after: 96 },
-    ],
+      "We improve XML sitemaps, robots.txt files, and indexing settings to help search engines discover, access, and understand your most important website pages.",
+    benefit:
+      "Better discoverability across search engines.",
+    icon: Search,
   },
+];
+
+const rightServices = [
   {
-    num: "03",
+    number: "03",
     title: "Website Speed & Performance",
     description:
-      "We diagnose Core Web Vitals bottlenecks, oversized scripts, and mobile layout shifts to make pages load fast and stay stable.",
+      "We optimize images, scripts, loading times, and Core Web Vitals to improve website responsiveness and deliver a smoother experience across desktop and mobile devices.",
+    benefit:
+      "A faster and more user-friendly website.",
     icon: Gauge,
-    chartTitle: "Core Web Vitals Benchmark",
-    beforeScore: 42,
-    afterScore: 97,
-    metrics: [
-      { label: "Mobile Speed Score", before: 39, after: 96 },
-      { label: "Visual Stability (CLS)", before: 48, after: 99 },
-      { label: "Server Response (TTFB)", before: 45, after: 97 },
-    ],
   },
   {
-    num: "04",
+    number: "04",
     title: "Site Architecture & Structured Data",
     description:
-      "We strengthen internal linking, URL hierarchy, and JSON-LD schema markup so search engines and AI clearly interpret your content.",
-    icon: Layers,
-    chartTitle: "Architecture & Schema Coverage",
-    beforeScore: 50,
-    afterScore: 98,
-    metrics: [
-      { label: "Internal Link Depth", before: 55, after: 98 },
-      { label: "Valid Schema Markup", before: 32, after: 100 },
-      { label: "Topical Hub Structure", before: 58, after: 97 },
-    ],
+      "We improve your website hierarchy, internal linking, URL structure, and schema markup to make your content easier to navigate and understand.",
+    benefit:
+      "Clearer navigation and stronger content discovery.",
+    icon: Network,
   },
 ];
 
 const TechnicalSeoChart = () => {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = techPillars[activeIdx];
+  const reducedMotion = useReducedMotion();
+
+  const renderService = (service, idx, side) => {
+    const IconComponent = service.icon;
+    const isLeft = side === "left";
+
+    return (
+      <motion.article
+        key={service.number}
+        initial={{
+          opacity: reducedMotion ? 1 : 0,
+          x: reducedMotion ? 0 : isLeft ? -30 : 30,
+        }}
+        whileInView={{
+          opacity: 1,
+          x: 0,
+        }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.65,
+          delay: reducedMotion ? 0 : idx * 0.1,
+          ease: smoothEase,
+        }}
+        className={`
+          group min-w-0
+          flex flex-col
+          items-start text-left
+          ${
+            isLeft
+              ? "lg:items-end lg:text-right"
+              : "lg:items-start lg:text-left"
+          }
+        `}
+      >
+
+        {/* SERVICE ICON AND NUMBER */}
+        <div
+          className={`
+            flex items-center gap-3 mb-4
+            ${isLeft ? "lg:flex-row-reverse" : ""}
+          `}
+        >
+
+          <IconComponent
+            aria-hidden="true"
+            strokeWidth={1.6}
+            className="
+              w-9 h-9 sm:w-10 sm:h-10
+              text-[#287A58]
+              transition-transform duration-300
+              group-hover:-translate-y-1
+              motion-reduce:transform-none
+            "
+          />
+
+          <span className="text-sm font-medium tracking-[0.15em] text-[#287A58]">
+            {service.number}
+          </span>
+
+        </div>
+
+        {/* SERVICE HEADING */}
+        <h3
+          className="
+            font-serif font-medium
+            text-[26px]
+            sm:text-[28px]
+            xl:text-[30px]
+            leading-[1.25]
+            tracking-tight
+            text-[#151515]
+          "
+        >
+
+          {service.title}
+
+        </h3>
+
+        {/* SERVICE DESCRIPTION */}
+        <p
+          className="
+            mt-4
+            text-[16px] sm:text-[17px]
+            text-[#666666]
+            leading-[1.8]
+          "
+        >
+
+          {service.description}
+
+        </p>
+
+        {/* BUSINESS BENEFIT */}
+        <p
+          className="
+            mt-4
+            text-[15px] sm:text-[16px]
+            font-medium
+            text-[#287A58]
+            leading-[1.65]
+          "
+        >
+
+          {service.benefit}
+
+        </p>
+
+        {/* SIMPLE MINT ACCENT */}
+        <span
+          aria-hidden="true"
+          className="
+            mt-5
+            w-10 h-[2px]
+            bg-[#A3F7D2]
+            group-hover:w-16
+            transition-all duration-300
+            motion-reduce:transition-none
+          "
+        />
+
+      </motion.article>
+    );
+  };
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="technical-seo-services"
+      className="
+        relative overflow-hidden
+        bg-white
+        py-20 sm:py-24 lg:py-28
+        border-b border-[#E5E5E5]
+      "
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Centered Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: smoothEase }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-            OUR TECHNICAL SEO SERVICES
-          </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-            Improve the <span className="text-[#5285F5]">Technical Foundations</span>{" "}
-            Behind Your Search Performance
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* CENTERED SECTION HEADER */}
+        <motion.div
+          initial={{
+            opacity: reducedMotion ? 1 : 0,
+            y: reducedMotion ? 0 : 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.7,
+            ease: smoothEase,
+          }}
+          className="max-w-[900px] mx-auto text-center"
+        >
+
+          {/* SECTION LABEL */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.17em] text-[#287A58]">
+
+              OUR TECHNICAL SEO SERVICES
+
+            </p>
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+          <h2
+            className="
+              font-serif font-medium
+              text-[38px]
+              sm:text-[48px]
+              lg:text-[58px]
+              leading-[1.15]
+              tracking-[-0.035em]
+              text-[#151515]
+            "
+          >
+
+            Building a Better Website.
+
+            <span className="block mt-1 text-[#287A58]">
+
+              From the Inside Out.
+
+            </span>
+
           </h2>
 
-          <p className="mt-4 text-[14.5px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.72]">
-            Search engines must crawl and understand your website before your
-            content can compete. Our technical SEO fixes speed, indexing, and
-            site architecture so priority pages rank cleanly.
+          {/* SECTION DESCRIPTION */}
+          <p
+            className="
+              mt-6
+              max-w-[800px] mx-auto
+              text-[17px]
+              sm:text-[18px]
+              lg:text-[19px]
+              text-[#555555]
+              leading-[1.85]
+            "
+          >
+
+            A successful website needs more than great content
+            and design. Our technical SEO services improve the
+            foundations of your website, helping search engines
+            discover your content while delivering a faster,
+            smoother experience for your customers.
+
           </p>
+
         </motion.div>
 
-        {/* 2-Column Interactive Chart + 4-Layer List */}
+        {/* =====================================
+            CENTER IMAGE WITH SIDE CONTENT
+        ===================================== */}
+
         <div
-          style={{ marginTop: "56px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center"
+          className="
+            mt-12 sm:mt-16
+            grid grid-cols-1
+            lg:grid-cols-[1fr_1.15fr_1fr]
+            gap-10 lg:gap-9 xl:gap-12
+            items-stretch
+          "
         >
-          {/* LEFT COLUMN: Live Animated Technical Benchmark Chart */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-            className="w-full"
+
+          {/* LEFT SIDE — TWO SERVICES */}
+          <div
+            className="
+              order-2 lg:order-1
+              grid grid-cols-1 sm:grid-cols-2
+              lg:grid-cols-1
+              lg:grid-rows-2
+              gap-10 lg:gap-12
+              lg:py-5
+            "
           >
-            <div className="rounded-2xl bg-[#070B16] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
-              {/* Chart Header */}
-              <div
-                style={{ padding: "22px 26px" }}
-                className="bg-[#0B1224] border-b border-white/10 flex items-center justify-between gap-4"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-blue-400">
-                    {current.num} · Diagnostic Benchmark
-                  </span>
-                  <h3 className="mt-1 text-lg font-semibold text-white">
-                    {current.chartTitle}
-                  </h3>
-                </div>
 
-                {/* Legend */}
-                <div className="flex items-center gap-4 text-[11px] font-medium shrink-0">
-                  <span className="flex items-center gap-1.5 text-slate-400">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-slate-600 inline-block" />
-                    Before
-                  </span>
-                  <span className="flex items-center gap-1.5 text-white">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-blue-500 inline-block" />
-                    After Fix
-                  </span>
-                </div>
-              </div>
+            {leftServices.map((service, idx) =>
+              renderService(service, idx, "left")
+            )}
 
-              {/* Animated Bar Chart Rows */}
-              <div style={{ padding: "26px" }} className="space-y-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.num}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="space-y-5"
-                  >
-                    {current.metrics.map((m, idx) => (
-                      <div key={m.label} className="space-y-2">
-                        <div className="flex items-center justify-between text-xs sm:text-sm">
-                          <span className="font-medium text-slate-200">
-                            {m.label}
-                          </span>
-                          <span className="font-semibold tabular-nums">
-                            <span className="text-slate-500">{m.before}%</span>
-                            <span className="text-slate-600 mx-1.5">→</span>
-                            <span className="text-blue-400">{m.after}%</span>
-                          </span>
-                        </div>
+          </div>
 
-                        {/* Track with Before & After Animated Bars */}
-                        <div className="space-y-1.5">
-                          {/* Before Bar */}
-                          <div className="h-2 w-full rounded-full bg-white/5 overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${m.before}%` }}
-                              transition={{
-                                duration: 0.55,
-                                delay: idx * 0.08,
-                                ease: smoothEase,
-                              }}
-                              className="h-full rounded-full bg-slate-600"
-                            />
-                          </div>
+          {/* CENTER IMAGE */}
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              scale: reducedMotion ? 1 : 0.95,
+            }}
+            whileInView={{
+              opacity: 1,
+              scale: 1,
+            }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.85,
+              ease: smoothEase,
+            }}
+            className="
+              order-1 lg:order-2
+              relative w-full min-w-0
+              max-w-[500px] lg:max-w-none
+              mx-auto
+              self-stretch
+            "
+          >
 
-                          {/* After Bar */}
-                          <div className="h-2.5 w-full rounded-full bg-white/5 overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${m.after}%` }}
-                              transition={{
-                                duration: 0.75,
-                                delay: 0.1 + idx * 0.08,
-                                ease: smoothEase,
-                              }}
-                              className="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
-                </AnimatePresence>
+            {/* CLEAN IMAGE FRAME */}
+            <div
+              className="
+                group relative
+                w-full h-[350px]
+                sm:h-[450px]
+                lg:h-full lg:min-h-[500px]
+                rounded-[22px]
+                overflow-hidden
+                bg-[#E9FBF3]
+              "
+            >
 
-                {/* Crisp White Bottom Score Comparison Strip */}
-                <div
-                  style={{ padding: "16px 20px", marginTop: "24px" }}
-                  className="rounded-xl bg-white text-[#04070F] flex items-center justify-between gap-4"
-                >
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      Average Audit Lift
-                    </p>
-                    <p className="text-sm font-bold text-[#04070F]">
-                      {current.title}
-                    </p>
-                  </div>
+              <img
+                src="https://images.pexels.com/photos/7988086/pexels-photo-7988086.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Developer working with programming code on a laptop and external monitor"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="
+                  absolute inset-0
+                  w-full h-full
+                  object-cover object-center
+                  transition-transform duration-700
+                  ease-out
+                  group-hover:scale-105
+                  motion-reduce:transform-none
+                  motion-reduce:transition-none
+                "
+              />
 
-                  <div className="flex items-baseline gap-2 shrink-0">
-                    <span className="text-sm font-semibold text-slate-400 line-through tabular-nums">
-                      {current.beforeScore}/100
-                    </span>
-                    <span className="text-2xl font-bold text-blue-600 tabular-nums">
-                      {current.afterScore}/100
-                    </span>
-                  </div>
-                </div>
-              </div>
             </div>
+
           </motion.div>
 
-          {/* RIGHT COLUMN: 4 Interactive Technical Layers (Box-Free Hairline List) */}
-          <div className="w-full min-w-0 border-t border-b border-white/12 divide-y divide-white/12">
-            {techPillars.map((pillar, idx) => {
-              const IconComponent = pillar.icon;
-              const isSelected = idx === activeIdx;
+          {/* RIGHT SIDE — TWO SERVICES */}
+          <div
+            className="
+              order-3
+              grid grid-cols-1 sm:grid-cols-2
+              lg:grid-cols-1
+              lg:grid-rows-2
+              gap-10 lg:gap-12
+              lg:py-5
+            "
+          >
 
-              return (
-                <motion.div
-                  key={pillar.num}
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: idx * 0.08,
-                    ease: smoothEase,
-                  }}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={() => setActiveIdx(idx)}
-                  style={{ padding: "22px 18px" }}
-                  className={`relative cursor-pointer transition-colors duration-200 ${
-                    isSelected ? "bg-[#070E1F]" : "hover:bg-white/[0.02]"
-                  }`}
-                >
-                  {/* Gliding Left Blue Indicator */}
-                  {isSelected && (
-                    <motion.span
-                      layoutId="tech-chart-active-bar"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500"
-                    />
-                  )}
+            {rightServices.map((service, idx) =>
+              renderService(service, idx, "right")
+            )}
 
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected
-                          ? "bg-blue-600 text-white"
-                          : "bg-white/5 border border-white/10 text-blue-400"
-                      }`}
-                    >
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3
-                          className={`text-base sm:text-lg font-semibold tracking-tight ${
-                            isSelected ? "text-white" : "text-slate-200"
-                          }`}
-                        >
-                          {pillar.title}
-                        </h3>
-                        <span
-                          className={`text-xs font-bold tracking-widest ${
-                            isSelected ? "text-blue-400" : "text-slate-500"
-                          }`}
-                        >
-                          {pillar.num}
-                        </span>
-                      </div>
-
-                      <p className="mt-1.5 text-xs sm:text-sm text-[#A5ADBC] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
           </div>
+
         </div>
+
       </div>
+
     </section>
   );
 };

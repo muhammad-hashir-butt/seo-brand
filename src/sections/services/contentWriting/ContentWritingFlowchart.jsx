@@ -1,318 +1,315 @@
 
-import React, { useId } from "react";
+import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Search,
   PenLine,
   TrendingUp,
   BrainCircuit,
-  FileText,
-  Target,
-  ArrowDown,
 } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const benefits = [
   {
-    number: "01",
     icon: Search,
-    title: "Match Search Intent",
+    title: "Reach the Right Audience.",
     description:
-      "Understand the questions, challenges, and needs behind your audience's searches. We create relevant content that delivers useful answers and connects potential customers with your services.",
+      "We create relevant content around your customers' questions, needs, and search behavior to connect your business with the right audience.",
   },
   {
-    number: "02",
     icon: PenLine,
-    title: "Communicate Your Expertise",
+    title: "Build Brand Authority.",
     description:
-      "Turn complex ideas into clear, engaging website content that reflects your brand voice, demonstrates industry knowledge, and helps customers understand why your business is the right choice.",
+      "Communicate your expertise through engaging, professional writing that reflects your brand voice and strengthens your credibility.",
   },
   {
-    number: "03",
     icon: TrendingUp,
-    title: "Strengthen Organic Visibility",
+    title: "Strengthen Organic Visibility.",
     description:
-      "Combine relevant keywords, meaningful headings, internal linking, and valuable information to support search engine visibility and attract audiences genuinely interested in your services.",
+      "Strategic keywords, meaningful headings, and useful information help improve content discoverability across search engines.",
   },
   {
-    number: "04",
     icon: BrainCircuit,
-    title: "Support AI Search Discovery",
+    title: "Support AI Search Discovery.",
     description:
-      "Create well-structured content with direct answers, connected topics, and clear contextual information that helps search engines and AI-powered discovery platforms understand your expertise.",
+      "Clear answers and well-structured content help modern search engines and AI-powered platforms understand your business expertise.",
   },
 ];
 
-const ease = [0.22, 1, 0.36, 1];
-
-const Connector = ({ type = "split" }) => {
-  const reduceMotion = useReducedMotion();
-  const connectorId = useId();
-
-  const paths =
-    type === "split"
-      ? [
-          "M 400 0 V 35 H 190 V 76",
-          "M 400 0 V 35 H 610 V 76",
-        ]
-      : type === "straight"
-        ? [
-            "M 190 0 V 76",
-            "M 610 0 V 76",
-          ]
-        : [
-            "M 190 0 V 35 H 400 V 76",
-            "M 610 0 V 35 H 400 V 76",
-          ];
-
-  return (
-    <div
-      aria-hidden="true"
-      className="relative hidden h-[76px] w-full md:block"
-    >
-      <svg
-        viewBox="0 0 800 76"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full overflow-visible"
-      >
-        {paths.map((path, index) => (
-          <g key={index}>
-
-            {/* Base connector */}
-            <path
-              d={path}
-              fill="none"
-              stroke="#26354A"
-              strokeWidth="1.3"
-              vectorEffect="non-scaling-stroke"
-            />
-
-            {/* Animated connector */}
-            <motion.path
-              id={`${connectorId}-${index}`}
-              d={path}
-              fill="none"
-              stroke="#3B82F6"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              initial={{
-                pathLength: reduceMotion ? 1 : 0,
-                opacity: 0.7,
-              }}
-              whileInView={{
-                pathLength: 1,
-                opacity: 0.7,
-              }}
-              viewport={{ once: true }}
-              transition={{
-                duration: reduceMotion ? 0 : 1.2,
-                delay: index * 0.15,
-                ease: "easeInOut",
-              }}
-            />
-
-            {/* Moving signal */}
-            {!reduceMotion && (
-              <circle r="3" fill="#60A5FA">
-                <animateMotion
-                  dur="3.5s"
-                  begin={`${index * 0.8}s`}
-                  repeatCount="indefinite"
-                  path={path}
-                />
-              </circle>
-            )}
-
-          </g>
-        ))}
-
-        {type === "split" && (
-          <circle cx="400" cy="35" r="3.5" fill="#3B82F6" />
-        )}
-
-        {type === "merge" && (
-          <circle cx="400" cy="35" r="3.5" fill="#3B82F6" />
-        )}
-      </svg>
-    </div>
-  );
-};
-
-const MobileConnector = () => (
-  <div
-    aria-hidden="true"
-    className="flex h-12 items-center justify-center text-blue-500 md:hidden"
-  >
-    <ArrowDown size={21} strokeWidth={1.5} />
-  </div>
-);
-
-const BenefitCard = ({ benefit, index }) => {
-  const Icon = benefit.icon;
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.article
-      initial={
-        reduceMotion ? false : { opacity: 0, y: 20 }
-      }
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.55,
-        delay: reduceMotion ? 0 : index * 0.08,
-        ease,
-      }}
-      className="group relative h-full rounded-lg border border-white/10 bg-[#080D16] p-6 transition-colors duration-300 hover:border-blue-500/40 sm:p-7"
-    >
-      {/* Connection points */}
-      <span className="absolute -top-[4px] left-1/2 hidden h-2 w-2 -translate-x-1/2 rounded-full border border-blue-500/70 bg-[#02040A] md:block" />
-
-      <span className="absolute -bottom-[4px] left-1/2 hidden h-2 w-2 -translate-x-1/2 rounded-full border border-blue-500/70 bg-[#02040A] md:block" />
-
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-blue-500/15 bg-blue-500/[0.08] text-blue-400 transition-colors duration-300 group-hover:bg-blue-500/15">
-          <Icon size={21} strokeWidth={1.7} />
-        </div>
-
-        <span className="font-mono text-xs text-slate-500">
-          {benefit.number}
-        </span>
-      </div>
-
-      <h3 className="text-[19px] font-semibold tracking-tight text-white sm:text-xl">
-        {benefit.title}
-      </h3>
-
-      <p className="mt-3 text-[14px] leading-[1.8] text-slate-400">
-        {benefit.description}
-      </p>
-    </motion.article>
-  );
-};
-
 const ContentWritingFlowchart = () => {
-  const reduceMotion = useReducedMotion();
+  const reducedMotion = useReducedMotion();
+
+  const getTransition = (delay = 0) => ({
+    duration: reducedMotion ? 0 : 0.65,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
 
   return (
-    <section className="relative overflow-hidden bg-[#02040A] py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section
+      id="content-writing-benefits"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-14 sm:py-16 lg:py-20
+        border-b border-[#E5E5E5]
+      "
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
-        <motion.div
-          initial={
-            reduceMotion ? false : { opacity: 0, y: 22 }
-          }
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, ease }}
-          className="mx-auto mb-12 max-w-3xl text-center"
-        >
-          <span className="text-xs font-medium uppercase tracking-[0.16em] text-blue-400">
-            SEO & Content Writing Services
-          </span>
+        <div className="
+          grid grid-cols-1 lg:grid-cols-12
+          gap-10 lg:gap-12 xl:gap-14
+          items-center
+        ">
 
-          <h2 className="mt-4 text-[30px] font-semibold leading-[1.15] tracking-tight text-white sm:text-[40px] lg:text-[46px]">
-            Create Content That Builds
+          {/* LEFT SIDE — HEADING & IMAGE */}
 
-            <span className="block text-blue-500">
-              Visibility, Authority & Trust.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.85] text-slate-400">
-            Our content writing services combine audience research,
-            SEO strategy, and professional writing to turn your
-            business expertise into valuable information. We create
-            content that supports search visibility, strengthens
-            credibility, and helps potential customers make
-            informed decisions.
-          </p>
-        </motion.div>
-
-        {/* Flowchart */}
-        <div className="mx-auto max-w-[1000px]">
-
-          {/* Starting point */}
           <motion.div
             initial={
-              reduceMotion ? false : { opacity: 0, y: 15 }
+              reducedMotion
+                ? false
+                : { opacity: 0, x: -30 }
             }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease }}
-            className="relative mx-auto flex w-fit items-center gap-3 rounded-lg border border-blue-500/30 bg-[#0A1220] px-6 py-4 sm:px-8"
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={getTransition()}
+            className="lg:col-span-5 min-w-0"
           >
-            <FileText
-              size={21}
-              strokeWidth={1.7}
-              className="text-blue-400"
-            />
+            {/* SECTION LABEL */}
 
-            <span className="text-[15px] font-medium text-white">
-              Content Strategy
-            </span>
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
 
-            <span className="absolute -bottom-[4px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-blue-500" />
-          </motion.div>
-
-          <Connector type="split" />
-          <MobileConnector />
-
-          {/* First row */}
-          <div className="grid gap-0 md:grid-cols-2 md:gap-[5%]">
-            <BenefitCard benefit={benefits[0]} index={0} />
-
-            <MobileConnector />
-
-            <BenefitCard benefit={benefits[1]} index={1} />
-          </div>
-
-          <Connector type="straight" />
-          <MobileConnector />
-
-          {/* Second row */}
-          <div className="grid gap-0 md:grid-cols-2 md:gap-[5%]">
-            <BenefitCard benefit={benefits[2]} index={2} />
-
-            <MobileConnector />
-
-            <BenefitCard benefit={benefits[3]} index={3} />
-          </div>
-
-          <Connector type="merge" />
-          <MobileConnector />
-
-          {/* Final outcome */}
-          <motion.div
-            initial={
-              reduceMotion ? false : { opacity: 0, y: 18 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease }}
-            className="relative mx-auto max-w-[460px] rounded-lg border border-blue-500/30 bg-[#0A1220] px-5 py-6 text-center sm:px-8"
-          >
-            <span className="absolute -top-[4px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-blue-500" />
-
-            <div className="flex items-center justify-center gap-3">
-              <Target
-                size={23}
-                strokeWidth={1.7}
-                className="shrink-0 text-blue-400"
-              />
-
-              <h3 className="text-lg font-semibold text-white sm:text-xl">
-                Stronger Digital Presence
-              </h3>
+              <p className="
+                text-xs sm:text-sm
+                font-semibold uppercase
+                tracking-[0.16em]
+                text-[#287A58]
+              ">
+                WHY CONTENT MATTERS
+              </p>
             </div>
 
-            <p className="mt-3 text-[13px] leading-relaxed text-slate-400">
-              Relevant traffic. Brand authority. Customer trust.
+            {/* MAIN HEADING */}
+
+            <h2
+              style={headingFont}
+              className="
+                font-medium
+                text-[36px]
+                sm:text-[44px]
+                lg:text-[46px]
+                xl:text-[50px]
+                leading-[1.15]
+                tracking-[-0.035em]
+                text-[#151515]
+              "
+            >
+              More Than Just Words.
+
+              <span className="block mt-1 text-[#287A58]">
+                Content With a Purpose.
+              </span>
+            </h2>
+
+            {/* SHORT DESCRIPTION */}
+
+            <p className="
+              mt-5
+              text-[16px] sm:text-[17px]
+              text-[#666666]
+              leading-[1.8]
+            ">
+              Connect with your audience, communicate your
+              expertise, and build a stronger digital presence
+              through purposeful, research-driven content.
             </p>
+
+            {/* COMPACT LANDSCAPE IMAGE */}
+
+            <div className="
+              group relative
+              mt-6
+              w-full
+              h-[190px] sm:h-[220px] lg:h-[210px]
+              rounded-[16px]
+              overflow-hidden
+              bg-[#F2F5F3]
+            ">
+              <img
+                src="https://images.pexels.com/photos/733856/pexels-photo-733856.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Creative writing and editorial workspace"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="
+                  w-full h-full
+                  object-cover object-center
+                  transition-transform duration-700
+                  ease-out
+                  group-hover:scale-105
+                  motion-reduce:transform-none
+                  motion-reduce:transition-none
+                "
+              />
+            </div>
+
           </motion.div>
 
+          {/* RIGHT SIDE — FOUR CONTENT BENEFITS */}
+
+          <div className="lg:col-span-7 min-w-0">
+
+            <div className="
+              grid grid-cols-1 sm:grid-cols-2
+              gap-x-8 gap-y-7
+              items-stretch
+            ">
+
+              {benefits.map((benefit, index) => {
+                const Icon = benefit.icon;
+
+                return (
+                  <motion.article
+                    key={benefit.title}
+                    initial={
+                      reducedMotion
+                        ? false
+                        : { opacity: 0, y: 20 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={getTransition(index * 0.08)}
+                    className="
+                      group relative
+                      min-w-0
+                      h-full
+                      flex flex-col
+                      pb-6
+                      border-b border-[#E5E5E5]
+                    "
+                  >
+
+                    {/* SERVICE ICON */}
+
+                    <Icon
+                      aria-hidden="true"
+                      strokeWidth={1.5}
+                      className="
+                        w-9 h-9 sm:w-10 sm:h-10
+                        mb-4
+                        text-[#287A58]
+                        transition-transform duration-300
+                        group-hover:-translate-y-1
+                        motion-reduce:transform-none
+                      "
+                    />
+
+                    {/* BENEFIT HEADING */}
+
+                    <h3
+                      style={headingFont}
+                      className="
+                        font-medium
+                        text-[24px]
+                        sm:text-[26px]
+                        lg:text-[27px]
+                        leading-[1.3]
+                        tracking-tight
+                        text-[#151515]
+                        transition-colors duration-300
+                        group-hover:text-[#287A58]
+                      "
+                    >
+                      {benefit.title}
+                    </h3>
+
+                    {/* BENEFIT DESCRIPTION */}
+
+                    <p className="
+                      mt-3
+                      text-[15px] sm:text-[16px]
+                      text-[#666666]
+                      leading-[1.75]
+                    ">
+                      {benefit.description}
+                    </p>
+
+                    {/* SMOOTH HOVER ACCENT */}
+
+                    <span
+                      aria-hidden="true"
+                      className="
+                        absolute bottom-[-1px] left-0
+                        w-full h-[2px]
+                        bg-[#A3F7D2]
+                        origin-left scale-x-0
+                        group-hover:scale-x-100
+                        transition-transform duration-500
+                        motion-reduce:transition-none
+                      "
+                    />
+
+                  </motion.article>
+                );
+              })}
+
+            </div>
+
+            {/* COMPACT BUSINESS OUTCOME */}
+
+            <motion.div
+              initial={
+                reducedMotion
+                  ? false
+                  : { opacity: 0, y: 12 }
+              }
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={getTransition(0.2)}
+              className="
+                mt-6
+                flex flex-wrap items-center
+                gap-x-3 gap-y-2
+              "
+            >
+
+              {[
+                "Relevant Traffic",
+                "Brand Authority",
+                "Customer Trust",
+              ].map((item, index) => (
+                <React.Fragment key={item}>
+
+                  {index !== 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#65C99F]"
+                    />
+                  )}
+
+                  <span className="
+                    text-[14px] sm:text-[15px]
+                    font-medium text-[#287A58]
+                  ">
+                    {item}
+                  </span>
+
+                </React.Fragment>
+              ))}
+
+            </motion.div>
+
+          </div>
+
         </div>
+
       </div>
     </section>
   );

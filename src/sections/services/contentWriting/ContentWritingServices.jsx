@@ -1,25 +1,25 @@
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import {
   motion,
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Check,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const services = [
   {
     id: "01",
     name: "SEO Content Writing",
-    title: "Be found for the right reasons.",
+    title: "Be Found for the Right Reasons.",
     description:
-      "Search visibility begins with content that understands what people are looking for. We create well-researched, informative content aligned with relevant keywords, search intent, and your business objectives.",
-    details:
-      "Rather than simply adding keywords to a page, we focus on meaningful topic coverage, natural language, and clear content structure that serves both your audience and search engines.",
+      "We create research-driven content around relevant keywords, search intent, and your business objectives. Our approach combines natural language, meaningful topic coverage, and clear content structure to serve both your audience and search engines.",
     features: [
       "Keyword and search intent research",
       "SEO-friendly content structure",
@@ -27,17 +27,15 @@ const services = [
       "Search-focused content optimization",
     ],
     image:
-      "https://images.pexels.com/photos/6483627/pexels-photo-6483627.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/6483627/pexels-photo-6483627.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Professional digital marketing workspace with laptop display",
   },
   {
     id: "02",
     name: "Website Copywriting",
-    title: "Give your brand a clearer voice.",
+    title: "Give Your Brand a Clearer Voice.",
     description:
-      "Your website is often the first meaningful interaction a potential customer has with your business. We create clear, persuasive website copy that communicates your expertise, explains your services, and builds credibility.",
-    details:
-      "Every page is written with your audience in mind, maintaining a consistent brand voice while guiding visitors toward the information and actions that matter most.",
+      "Communicate your expertise with clear, persuasive website copy that reflects your brand identity. We write audience-focused content that explains your services, strengthens credibility, and guides visitors toward meaningful actions.",
     features: [
       "Homepage and about us content",
       "Professional service page copy",
@@ -45,17 +43,15 @@ const services = [
       "Conversion-focused website content",
     ],
     image:
-      "https://images.pexels.com/photos/7181184/pexels-photo-7181184.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/7181184/pexels-photo-7181184.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Professional business website displayed on a modern laptop",
   },
   {
     id: "03",
     name: "Blog & Article Writing",
-    title: "Become a trusted industry resource.",
+    title: "Become a Trusted Industry Resource.",
     description:
-      "Consistent, informative articles give your audience a reason to return to your website. Our blog writing services help businesses share valuable knowledge, answer industry-specific questions, and develop a stronger online presence.",
-    details:
-      "From educational articles to detailed industry guides, we develop content around relevant topics and genuine audience interests, supported by research and professional editorial review.",
+      "Share valuable knowledge through informative, well-researched articles that answer your audience's questions. From educational blog posts to detailed industry guides, we develop content that supports credibility and long-term organic visibility.",
     features: [
       "Long-form blog posts and articles",
       "Industry-specific topic research",
@@ -63,17 +59,15 @@ const services = [
       "Professional editing and proofreading",
     ],
     image:
-      "https://images.pexels.com/photos/14680513/pexels-photo-14680513.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/14680513/pexels-photo-14680513.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Editorial writing desk with typewriter and published materials",
   },
   {
     id: "04",
     name: "Landing Page Copy",
-    title: "Turn attention into meaningful action.",
+    title: "Turn Attention Into Meaningful Action.",
     description:
-      "An effective landing page needs more than an attractive design. It needs messaging that immediately communicates value, addresses customer concerns, and encourages visitors to take the next step.",
-    details:
-      "We develop focused landing page copy for advertising campaigns, service promotions, lead generation, and product launches, keeping the message aligned with your audience and campaign objectives.",
+      "We create focused landing page messaging that communicates your value, addresses customer concerns, and encourages visitors to take the next step. Every page is aligned with your campaign, audience, and lead generation objectives.",
     features: [
       "Campaign-specific copywriting",
       "Compelling headlines and messaging",
@@ -81,17 +75,15 @@ const services = [
       "Strategic calls to action",
     ],
     image:
-      "https://images.pexels.com/photos/18096282/pexels-photo-18096282.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/18096282/pexels-photo-18096282.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Modern website interface displayed on a laptop",
   },
   {
     id: "05",
     name: "eCommerce Content",
-    title: "Help customers buy with confidence.",
+    title: "Help Customers Buy With Confidence.",
     description:
-      "Customers need accurate, useful information before making an online purchase. We write product and category content that explains features, highlights practical benefits, and helps shoppers understand what makes your products different.",
-    details:
-      "Our approach combines product-focused research with readable, search-friendly messaging to support both product discovery and a more informative shopping experience.",
+      "Make your products easier to discover and understand with informative, search-friendly content. We create product descriptions and category copy that highlight practical benefits and help customers make informed purchasing decisions.",
     features: [
       "Professional product descriptions",
       "Category and collection page content",
@@ -99,17 +91,15 @@ const services = [
       "eCommerce SEO content optimization",
     ],
     image:
-      "https://images.pexels.com/photos/29502376/pexels-photo-29502376.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/29502376/pexels-photo-29502376.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Modern eCommerce website and mobile shopping interface",
   },
   {
     id: "06",
     name: "Content Refresh & Optimization",
-    title: "Make your existing content work harder.",
+    title: "Make Your Existing Content Work Harder.",
     description:
-      "Existing website content can lose relevance as customer expectations, industry information, and business offerings change. We review your current content to identify opportunities for clearer messaging, stronger coverage, and improved readability.",
-    details:
-      "Through carefully planned revisions, we update outdated information, improve page structure, and align existing content with current business priorities and audience needs.",
+      "Keep your website content relevant as your business and customer needs evolve. We review existing pages, update outdated information, improve readability, and refine content structure around your current business and SEO priorities.",
     features: [
       "Existing website content review",
       "Content restructuring and rewriting",
@@ -117,278 +107,520 @@ const services = [
       "Readability and editorial improvements",
     ],
     image:
-      "https://images.pexels.com/photos/18467639/pexels-photo-18467639.jpeg?auto=compress&cs=tinysrgb&w=1600&q=90",
+      "https://images.pexels.com/photos/18467639/pexels-photo-18467639.jpeg?auto=compress&cs=tinysrgb&w=1400",
     alt: "Written documents and professional editorial materials on a desk",
   },
 ];
 
 const ContentWritingServices = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+
   const reducedMotion = useReducedMotion();
+  const sectionId = useId();
 
   const activeService = services[activeIndex];
+  const panelId = `${sectionId}-service-details`;
+
+  const getTransition = (delay = 0) => ({
+    duration: reducedMotion ? 0 : 0.65,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
 
   return (
     <section
       id="content-writing-services"
-      className="overflow-hidden bg-[#02040A] py-16 sm:py-20 lg:py-24"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-14 sm:py-16 lg:py-20
+        border-b border-[#E5E5E5]
+      "
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
+        {/* =====================================
+            COMPACT EDITORIAL HEADER
+        ===================================== */}
+
         <motion.div
           initial={
-            reducedMotion ? false : { opacity: 0, y: 20 }
+            reducedMotion
+              ? false
+              : { opacity: 0, y: 22 }
           }
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-12 max-w-3xl text-center lg:mb-16"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={getTransition()}
+          className="
+            grid grid-cols-1 lg:grid-cols-12
+            gap-5 lg:gap-12
+            items-end
+          "
         >
-          <span className="text-xs font-medium uppercase tracking-[0.16em] text-blue-400">
-            Our Content Writing Expertise
-          </span>
 
-          <h2 className="mt-4 text-[32px] font-semibold leading-[1.15] tracking-tight text-white sm:text-[42px] lg:text-[48px]">
-            The Right Content.
+          {/* LEFT HEADING */}
 
-            <span className="block text-blue-500">
-              For Every Business Objective.
-            </span>
-          </h2>
+          <div className="lg:col-span-7 min-w-0">
 
-          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.85] text-slate-400">
-            From search-optimized articles to conversion-focused
-            website copy, we create content that serves a clear
-            purpose. Explore our writing services and discover
-            how the right messaging can support your business.
-          </p>
-        </motion.div>
+            <div className="flex items-center gap-3 mb-5">
 
-        <div className="grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 xl:gap-20">
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
 
-          {/* Service navigation */}
-          <motion.div
-            initial={
-              reducedMotion ? false : { opacity: 0, x: -20 }
-            }
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:sticky lg:top-28"
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <span className="text-xs font-medium uppercase tracking-widest text-slate-500">
-                Explore Our Services
-              </span>
-
-              <span className="text-xs text-slate-500">
-                01 — 06
-              </span>
-            </div>
-
-            <div
-              className="border-t border-white/10"
-              aria-label="Content writing services"
-            >
-              {services.map((service, index) => {
-                const isActive = activeIndex === index;
-
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-pressed={isActive}
-                    aria-controls="writing-service-details"
-                    className={`group relative flex w-full items-center gap-4 border-b border-white/10 px-4 py-5 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 sm:px-5 sm:py-6 ${
-                      isActive
-                        ? "bg-[#0D1523]"
-                        : "hover:bg-white/[0.03]"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="writing-active-indicator"
-                        className="absolute bottom-0 left-0 top-0 w-[2px] bg-blue-500"
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : {
-                                type: "spring",
-                                stiffness: 350,
-                                damping: 32,
-                              }
-                        }
-                      />
-                    )}
-
-                    <span
-                      className={`shrink-0 font-mono text-xs transition-colors ${
-                        isActive
-                          ? "text-blue-400"
-                          : "text-slate-600"
-                      }`}
-                    >
-                      {service.id}
-                    </span>
-
-                    <span
-                      className={`flex-1 text-[15px] font-medium leading-relaxed transition-colors sm:text-[17px] ${
-                        isActive
-                          ? "text-white"
-                          : "text-slate-400 group-hover:text-white"
-                      }`}
-                    >
-                      {service.name}
-                    </span>
-
-                    <ArrowUpRight
-                      size={19}
-                      strokeWidth={1.6}
-                      className={`shrink-0 transition-all duration-300 ${
-                        isActive
-                          ? "text-blue-400"
-                          : "text-slate-600 group-hover:text-white"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-8">
-              <p className="text-sm leading-relaxed text-slate-400">
-                Need a combination of writing services?
-                We can develop a content plan around your
-                specific business requirements.
+              <p className="
+                text-xs sm:text-sm
+                font-semibold uppercase
+                tracking-[0.16em]
+                text-[#287A58]
+              ">
+                OUR CONTENT WRITING EXPERTISE
               </p>
 
-              <a
-                href="/#contact"
-                className="group mt-4 inline-flex items-center gap-3 text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
-              >
-                Discuss your content requirements
-
-                <ArrowRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </a>
             </div>
-          </motion.div>
 
-          {/* Selected service details */}
-          <div
-            id="writing-service-details"
-            className="min-w-0"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.article
-                key={activeService.id}
-                initial={
-                  reducedMotion
-                    ? false
-                    : { opacity: 0, y: 12 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                exit={{
-                  opacity: 0,
-                  y: reducedMotion ? 0 : -8,
-                }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.3,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+            <h2
+              style={headingFont}
+              className="
+                font-medium
+                text-[36px]
+                sm:text-[46px]
+                lg:text-[50px]
+                xl:text-[54px]
+                leading-[1.15]
+                tracking-[-0.035em]
+                text-[#151515]
+              "
+            >
+              The Right Content.
+
+              <span className="block mt-1 text-[#287A58]">
+                For Every Business Objective.
+              </span>
+            </h2>
+
+          </div>
+
+          {/* RIGHT INTRODUCTION */}
+
+          <p className="
+            lg:col-span-5
+            text-[16px] sm:text-[17px]
+            lg:text-[18px]
+            text-[#666666]
+            leading-[1.8]
+            lg:pb-1
+          ">
+            From search-optimized articles to persuasive
+            website copy, we create purposeful content that
+            connects with your audience, communicates your
+            expertise, and supports your business goals.
+          </p>
+
+        </motion.div>
+
+        {/* =====================================
+            HORIZONTAL SERVICE NAVIGATION
+        ===================================== */}
+
+        <motion.div
+          initial={
+            reducedMotion
+              ? false
+              : { opacity: 0, y: 18 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={getTransition(0.1)}
+          role="group"
+          aria-label="Explore content writing services"
+          className="
+            mt-9 sm:mt-11
+            grid grid-cols-2
+            sm:grid-cols-3
+            lg:grid-cols-6
+            border-t border-[#E5E5E5]
+          "
+        >
+
+          {services.map((service, index) => {
+            const isActive = activeIndex === index;
+
+            return (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-pressed={isActive}
+                aria-controls={panelId}
+                className={`
+                  group relative
+                  min-w-0
+                  flex flex-col items-start
+                  gap-2
+                  px-3 sm:px-4
+                  py-4 sm:py-5
+                  text-left
+                  border-b border-[#E5E5E5]
+                  cursor-pointer
+                  transition-colors duration-300
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-inset
+                  focus-visible:ring-[#287A58]
+                  ${
+                    isActive
+                      ? "bg-[#E9FBF3]"
+                      : "bg-white hover:bg-[#F5FAF7]"
+                  }
+                `}
               >
 
-                {/* Service image */}
-                <div className="group relative overflow-hidden rounded-md bg-[#0A1019]">
+                {/* SERVICE NUMBER */}
+
+                <span
+                  style={headingFont}
+                  className={`
+                    text-[21px]
+                    font-medium
+                    tabular-nums
+                    ${
+                      isActive
+                        ? "text-[#287A58]"
+                        : "text-[#999999]"
+                    }
+                  `}
+                >
+                  {service.id}
+                </span>
+
+                {/* SERVICE NAME */}
+
+                <span className={`
+                  text-[14px]
+                  sm:text-[15px]
+                  xl:text-[16px]
+                  font-medium leading-[1.5]
+                  transition-colors duration-300
+                  ${
+                    isActive
+                      ? "text-[#287A58]"
+                      : "text-[#444444] group-hover:text-[#287A58]"
+                  }
+                `}>
+                  {service.name}
+                </span>
+
+                {/* ACTIVE UNDERLINE */}
+
+                {isActive && (
+                  <motion.span
+                    layoutId={`${sectionId}-writing-indicator`}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 350,
+                            damping: 32,
+                          }
+                    }
+                    className="
+                      absolute bottom-0 left-0
+                      w-full h-[3px]
+                      bg-[#287A58]
+                    "
+                  />
+                )}
+
+              </button>
+            );
+          })}
+
+        </motion.div>
+
+        {/* =====================================
+            ACTIVE SERVICE SHOWCASE
+        ===================================== */}
+
+        <div
+          id={panelId}
+          aria-live="polite"
+          className="mt-8 sm:mt-10 min-w-0"
+        >
+
+          <AnimatePresence mode="wait" initial={false}>
+
+            <motion.article
+              key={activeService.id}
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : 12,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              exit={{
+                opacity: 0,
+                y: reducedMotion ? 0 : -8,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.3,
+                ease: smoothEase,
+              }}
+              className="
+                grid grid-cols-1 lg:grid-cols-12
+                gap-7 lg:gap-12 xl:gap-14
+                items-center
+              "
+            >
+
+              {/* =====================================
+                  LEFT SIDE — SERVICE IMAGE
+              ===================================== */}
+
+              <div className="lg:col-span-5 min-w-0">
+
+                <div className="
+                  group relative
+                  w-full
+                  h-[250px]
+                  sm:h-[320px]
+                  lg:h-[350px]
+                  xl:h-[370px]
+                  rounded-[18px]
+                  overflow-hidden
+                  bg-[#F2F5F3]
+                ">
+
                   <img
                     src={activeService.image}
                     alt={activeService.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-[240px] w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035] sm:h-[300px] lg:h-[340px]"
+                    referrerPolicy="no-referrer"
+                    className="
+                      absolute inset-0
+                      w-full h-full
+                      object-cover object-center
+                      transition-transform duration-700
+                      ease-out
+                      group-hover:scale-105
+                      motion-reduce:transform-none
+                      motion-reduce:transition-none
+                    "
                   />
 
-                  <div className="pointer-events-none absolute inset-0 bg-black/10" />
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="text-xs text-slate-400">
-                    RankApex Content Writing
+                {/* IMAGE CAPTION — BELOW IMAGE */}
+
+                <div className="
+                  mt-4 pb-3
+                  flex items-center justify-between
+                  gap-4
+                  border-b border-[#E5E5E5]
+                ">
+
+                  <span className="
+                    text-xs sm:text-sm
+                    font-medium text-[#666666]
+                  ">
+                    Content Writing Services
                   </span>
 
-                  <span className="font-mono text-xs text-blue-400">
+                  <span className="
+                    text-sm font-medium
+                    text-[#287A58]
+                    tabular-nums shrink-0
+                  ">
                     {activeService.id} / 06
                   </span>
+
                 </div>
 
-                {/* Service information */}
-                <div className="mt-7">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-400">
+              </div>
+
+              {/* =====================================
+                  RIGHT SIDE — SERVICE INFORMATION
+              ===================================== */}
+
+              <div className="lg:col-span-7 min-w-0">
+
+                {/* SERVICE CATEGORY */}
+
+                <div className="flex items-center gap-3">
+
+                  <span className="w-7 h-[2px] bg-[#A3F7D2] shrink-0" />
+
+                  <p className="
+                    text-xs sm:text-sm
+                    font-semibold uppercase
+                    tracking-[0.13em]
+                    text-[#287A58]
+                  ">
                     {activeService.name}
-                  </span>
-
-                  <h3 className="mt-3 text-[28px] font-semibold leading-[1.2] tracking-tight text-white sm:text-[36px]">
-                    {activeService.title}
-                  </h3>
-
-                  <p className="mt-5 text-[15px] leading-[1.85] text-slate-300">
-                    {activeService.description}
                   </p>
 
-                  <p className="mt-4 text-[15px] leading-[1.85] text-slate-400">
-                    {activeService.details}
-                  </p>
                 </div>
 
-                {/* Service deliverables */}
-                <div className="mt-7 border-t border-white/10 pt-6">
-                  <h4 className="text-sm font-semibold text-white">
-                    What's included
+                {/* SERVICE TITLE */}
+
+                <h3
+                  style={headingFont}
+                  className="
+                    mt-4
+                    font-medium
+                    text-[30px]
+                    sm:text-[36px]
+                    lg:text-[38px]
+                    xl:text-[42px]
+                    leading-[1.2]
+                    tracking-[-0.025em]
+                    text-[#151515]
+                  "
+                >
+                  {activeService.title}
+                </h3>
+
+                {/* SERVICE DESCRIPTION */}
+
+                <p className="
+                  mt-4
+                  text-[16px] sm:text-[17px]
+                  text-[#666666]
+                  leading-[1.8]
+                ">
+                  {activeService.description}
+                </p>
+
+                {/* =====================================
+                    SERVICE DELIVERABLES
+                ===================================== */}
+
+                <div className="
+                  mt-6 pt-5
+                  border-t border-[#E5E5E5]
+                ">
+
+                  <h4
+                    style={headingFont}
+                    className="
+                      text-[23px] sm:text-[25px]
+                      font-medium
+                      text-[#151515]
+                    "
+                  >
+                    What's Included.
                   </h4>
 
-                  <div className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                  <ul className="
+                    mt-4
+                    grid grid-cols-1 sm:grid-cols-2
+                    gap-x-6 gap-y-3.5
+                  ">
+
                     {activeService.features.map(
                       (feature, index) => (
-                        <motion.div
+                        <motion.li
                           key={feature}
                           initial={
                             reducedMotion
                               ? false
-                              : { opacity: 0, y: 5 }
+                              : { opacity: 0, y: 6 }
                           }
-                          animate={{ opacity: 1, y: 0 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                          }}
                           transition={{
-                            duration: 0.3,
-                            delay: reducedMotion
-                              ? 0
-                              : index * 0.06,
+                            duration: reducedMotion ? 0 : 0.3,
+                            delay: reducedMotion ? 0 : index * 0.06,
                           }}
                           className="flex items-start gap-3"
                         >
+
                           <Check
-                            size={17}
-                            strokeWidth={1.8}
-                            className="mt-0.5 shrink-0 text-blue-400"
+                            aria-hidden="true"
+                            strokeWidth={2}
+                            className="
+                              w-5 h-5
+                              mt-0.5 shrink-0
+                              text-[#287A58]
+                            "
                           />
 
-                          <span className="text-[14px] leading-relaxed text-slate-300">
+                          <span className="
+                            text-[15px] sm:text-[16px]
+                            text-[#444444]
+                            leading-[1.65]
+                          ">
                             {feature}
                           </span>
-                        </motion.div>
+
+                        </motion.li>
                       )
                     )}
-                  </div>
+
+                  </ul>
+
                 </div>
 
-              </motion.article>
-            </AnimatePresence>
-          </div>
+                {/* =====================================
+                    CONTACT BUTTON
+                ===================================== */}
+
+                <motion.a
+                  href="/#contact"
+                  whileHover={{
+                    y: reducedMotion ? 0 : -3,
+                  }}
+                  whileTap={{
+                    scale: reducedMotion ? 1 : 0.98,
+                  }}
+                  className="
+                    group inline-flex
+                    items-center justify-center
+                    gap-3
+                    mt-7 px-6 py-3.5
+                    rounded-xl
+                    bg-[#A3F7D2]
+                    hover:bg-[#82E8BC]
+                    text-[#151515]
+                    text-sm sm:text-base
+                    font-semibold
+                    transition-colors duration-300
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                    focus-visible:ring-offset-4
+                  "
+                >
+
+                  <span>Discuss Your Content</span>
+
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={1.8}
+                    className="
+                      w-5 h-5 shrink-0
+                      transition-transform duration-300
+                      group-hover:translate-x-1
+                      motion-reduce:transform-none
+                    "
+                  />
+
+                </motion.a>
+
+              </div>
+
+            </motion.article>
+
+          </AnimatePresence>
 
         </div>
+
       </div>
     </section>
   );

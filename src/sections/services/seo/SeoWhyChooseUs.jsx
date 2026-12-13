@@ -1,215 +1,406 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Compass, Wrench, PenTool, LineChart, CheckCircle2, ArrowRight } from "lucide-react";
+
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Compass,
+  Wrench,
+  PenTool,
+  LineChart,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
 const reasons = [
   {
     number: "01",
-    title: "Strategic SEO Approach",
+    title: "A Strategy Built for Your Business",
     summary:
-      "Your roadmap reflects your services, margins, and local competition—using real search intent and data to prioritize what drives revenue.",
-    deepDetail:
-      "Instead of chasing broad, low-converting blog traffic, we map high-intent commercial queries directly to your core service and revenue pages first.",
+      "Every business has different goals, customers, and competitors. We develop a personalized SEO strategy based on your industry, services, and the search terms that matter most to your potential customers.",
     icon: Compass,
   },
   {
     number: "02",
-    title: "Technical Expertise",
+    title: "Strong Technical SEO Expertise",
     summary:
-      "We pinpoint crawling, indexing, and Core Web Vitals bottlenecks, then deploy clean technical fixes that unlock higher search visibility.",
-    deepDetail:
-      "From structured JSON-LD schema and canonical tags to mobile load speed under 1 second, search engines crawl and index your site without friction.",
+      "We identify and resolve technical issues that can affect your website's search performance, including slow loading speeds, indexing problems, broken links, and poor mobile usability.",
     icon: Wrench,
   },
   {
     number: "03",
-    title: "Content-Driven Strategy",
+    title: "Content That Connects With Customers",
     summary:
-      "We strengthen existing pages and uncover content gaps that answer real customer questions, build authority, and win AI citations.",
-    deepDetail:
-      "Every page is structured to rank in Google organic results while earning brand citations inside ChatGPT, Perplexity, and AI Overviews.",
+      "We create and optimize useful, relevant content that answers customer questions, communicates your expertise, and helps your business become more discoverable across search engines.",
     icon: PenTool,
   },
   {
     number: "04",
-    title: "Ongoing Optimization",
+    title: "Continuous Improvement & Reporting",
     summary:
-      "We track keyword movement, organic traffic, and booked leads every month—refining priorities as algorithms and your market evolve.",
-    deepDetail:
-      "Clear monthly reporting ties every ranking gain directly to phone calls and form enquiries, with transparent next-step recommendations.",
+      "We monitor your keyword rankings, organic traffic, and customer enquiries. Regular performance reviews help us identify new opportunities and refine your SEO strategy over time.",
     icon: LineChart,
   },
 ];
 
 const promises = [
   "No rigid long-term lock-in contracts",
-  "100% white-hat technical & editorial execution",
-  "Full ownership of your content, links & data",
+  "Ethical, white-hat SEO practices",
+  "Full ownership of your content and data",
 ];
 
 const SeoWhyChooseUs = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="why-choose-us"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-b border-[#E5E5E5]"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* LEFT COLUMN: Editorial Copy + Crisp White Promise Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -55 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-            className="w-full space-y-6"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-              WHY WORK WITH US
-            </p>
+      {/* SUBTLE MINT BACKGROUND ACCENT */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 -right-24 w-[450px] h-[450px] rounded-full bg-[#A3F7D2]/15 blur-[130px] pointer-events-none"
+      />
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em]">
-              <span className="text-[#F5F7FA]">Why Businesses Choose </span>
-              <span className="text-[#5285F5]">RankApex</span>
-              <span className="text-[#F5F7FA]"> for SEO Services</span>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-end mb-12 lg:mb-16">
+
+          {/* LEFT HEADING */}
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : -40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-7"
+          >
+
+            {/* SECTION LABEL */}
+            <div className="flex items-center gap-3 mb-5">
+
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+                WHY WORK WITH US
+              </p>
+
+            </div>
+
+            {/* MAIN HEADING */}
+            <h2
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+              }}
+              className="text-[38px] sm:text-[49px] lg:text-[58px] font-medium leading-[1.15] tracking-[-0.035em] text-[#151515]"
+            >
+              More Than Rankings.
+
+              <span className="block mt-2 text-[#287A58]">
+                An SEO Partner for Your Business Growth.
+              </span>
+
             </h2>
 
-            <p className="text-[15px] sm:text-[16.5px] font-normal text-[#A5ADBC] leading-[1.75]">
-              We bring technical site engineering, commercial content planning,
-              and ongoing analytics together in one coordinated system. Our
-              off-page SEO focuses on credible editorial mentions and digital PR
-              rather than spammy links—building durable rankings that last.
+          </motion.div>
+
+          {/* RIGHT INTRODUCTION */}
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 40,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              delay: reducedMotion ? 0 : 0.1,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5"
+          >
+
+            <p className="text-[17px] sm:text-[18px] lg:text-[19px] text-[#555555] leading-[1.85]">
+              We believe SEO should contribute to meaningful business
+              growth, not just higher rankings. Our approach brings
+              together technical expertise, relevant content, and
+              performance analysis to help your business reach the
+              right customers.
             </p>
 
-            {/* Crisp White Touch Promise Box */}
-            <div
-              style={{ marginTop: "28px", padding: "28px" }}
-              className="rounded-2xl bg-white text-[#04070F] shadow-2xl space-y-4"
-            >
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+            <p className="mt-4 text-[16px] sm:text-[17px] text-[#666666] leading-[1.8]">
+              Every recommendation has a clear purpose, and every
+              improvement is guided by your business objectives.
+            </p>
+
+          </motion.div>
+
+        </div>
+
+        {/* FOUR REASONS — CLEAN EDITORIAL GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#E5E5E5]">
+
+          {reasons.map((item, idx) => {
+            const IconComponent = item.icon;
+
+            return (
+              <motion.article
+                key={item.number}
+                initial={{
+                  opacity: reducedMotion ? 1 : 0,
+                  y: reducedMotion ? 0 : 25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.6,
+                  delay: reducedMotion ? 0 : idx * 0.08,
+                  ease: smoothEase,
+                }}
+                className={`
+                  group relative
+                  py-8 sm:py-10 lg:py-12
+                  border-b border-[#E5E5E5]
+                  hover:bg-[#F8FDF9]
+                  transition-colors duration-300
+                  ${
+                    idx % 2 === 0
+                      ? "md:pr-9 lg:pr-12"
+                      : "md:border-l md:pl-9 lg:pl-12"
+                  }
+                `}
+              >
+
+                {/* ICON AND STEP NUMBER */}
+                <div className="flex items-center justify-between gap-5 mb-6">
+
+                  {/* ICON */}
+                  <div
+                    className="
+                      w-14 h-14 sm:w-16 sm:h-16
+                      rounded-2xl
+                      bg-[#E9FBF3]
+                      text-[#287A58]
+                      flex items-center justify-center
+                      group-hover:bg-[#A3F7D2]
+                      group-hover:text-[#151515]
+                      transition-colors duration-300
+                    "
+                  >
+
+                    <IconComponent
+                      className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.7}
+                    />
+
+                  </div>
+
+                  {/* NUMBER */}
+                  <span
+                    style={{
+                      fontFamily: '"Playfair Display", Georgia, serif',
+                    }}
+                    className="text-[38px] sm:text-[46px] font-medium text-[#C6DBD0] group-hover:text-[#287A58] transition-colors duration-300"
+                  >
+                    {item.number}
+                  </span>
+
+                </div>
+
+                {/* BENEFIT TITLE */}
+                <h3
+                  style={{
+                    fontFamily: '"Playfair Display", Georgia, serif',
+                  }}
+                  className="text-[25px] sm:text-[29px] lg:text-[32px] font-medium text-[#151515] leading-[1.25] tracking-tight group-hover:text-[#287A58] transition-colors duration-300"
+                >
+                  {item.title}
+                </h3>
+
+                {/* BENEFIT DESCRIPTION */}
+                <p className="mt-4 text-[16px] sm:text-[17px] lg:text-[18px] text-[#666666] leading-[1.85] max-w-[540px]">
+                  {item.summary}
+                </p>
+
+                {/* MINT HOVER ACCENT */}
+                <div
+                  className="
+                    mt-6 w-10 h-[3px]
+                    bg-[#A3F7D2]
+                    group-hover:w-20
+                    transition-all duration-500
+                  "
+                />
+
+              </motion.article>
+            );
+          })}
+
+        </div>
+
+        {/* OUR STANDARD OF WORK */}
+        <motion.div
+          initial={{
+            opacity: reducedMotion ? 1 : 0,
+            y: reducedMotion ? 0 : 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.7,
+            ease: smoothEase,
+          }}
+          className="
+            relative overflow-hidden
+            mt-12 sm:mt-14 lg:mt-16
+            rounded-[24px]
+            bg-[#EAFBF3]
+            border border-[#D5F2E2]
+            px-6 py-8
+            sm:px-9 sm:py-10
+            lg:px-12 lg:py-12
+          "
+        >
+
+          {/* DECORATIVE BACKGROUND CIRCLE */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-24 -right-20 w-[300px] h-[300px] rounded-full border-[45px] border-[#A3F7D2]/35 pointer-events-none"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            {/* LEFT BANNER CONTENT */}
+            <div className="lg:col-span-6">
+
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58] mb-4">
                 OUR STANDARD OF WORK
               </p>
 
-              <div className="space-y-3">
+              <h3
+                style={{
+                  fontFamily: '"Playfair Display", Georgia, serif',
+                }}
+                className="text-[29px] sm:text-[36px] lg:text-[42px] font-medium leading-[1.2] text-[#151515] tracking-tight"
+              >
+                A Partnership Built on
+
+                <span className="block text-[#287A58]">
+                  Trust and Transparency.
+                </span>
+
+              </h3>
+
+              <p className="mt-4 text-[16px] sm:text-[17px] text-[#555555] leading-[1.8] max-w-lg">
+                Clear communication, responsible SEO practices,
+                and a strategy that keeps your business goals
+                at the center of everything we do.
+              </p>
+
+            </div>
+
+            {/* RIGHT BANNER CONTENT */}
+            <div className="lg:col-span-6">
+
+              {/* SERVICE COMMITMENTS */}
+              <div className="space-y-5">
+
                 {promises.map((point) => (
+
                   <div
                     key={point}
-                    className="flex items-center gap-2.5 text-sm font-semibold text-slate-800"
+                    className="flex items-start gap-3"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>{point}</span>
+
+                    <span className="w-7 h-7 rounded-full bg-[#A3F7D2] flex items-center justify-center shrink-0">
+
+                      <CheckCircle2
+                        className="w-5 h-5 text-[#287A58]"
+                        strokeWidth={2}
+                      />
+
+                    </span>
+
+                    <span className="text-[16px] sm:text-[17px] font-medium text-[#252525] leading-relaxed">
+                      {point}
+                    </span>
+
                   </div>
+
                 ))}
+
               </div>
 
-              <div className="pt-3 border-t border-slate-200">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#04070F] hover:text-blue-600 transition-colors group"
-                >
-                  <span>Book Your Free SEO Consultation</span>
-                  <ArrowRight className="w-4 h-4 text-blue-600 transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
-              </div>
+              {/* CONSULTATION BUTTON */}
+              <motion.a
+                href="#contact"
+                whileHover={{
+                  y: reducedMotion ? 0 : -3,
+                }}
+                whileTap={{
+                  scale: reducedMotion ? 1 : 0.98,
+                }}
+                className="
+                  group inline-flex items-center justify-center gap-3
+                  mt-8 px-7 py-4
+                  rounded-xl
+                  bg-[#A3F7D2]
+                  hover:bg-[#82E8BC]
+                  text-[#151515]
+                  text-sm sm:text-base
+                  font-semibold
+                  transition-colors duration-300
+                "
+              >
+
+                <span>Book Your Free SEO Consultation</span>
+
+                <ArrowRight className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+
+              </motion.a>
+
             </div>
-          </motion.div>
 
-          {/* RIGHT COLUMN: 4 Interactive Expandable Content Pillars */}
-          <div className="w-full space-y-4">
-            {reasons.map((item, idx) => {
-              const IconComponent = item.icon;
-              const isActive = idx === activeIndex;
-
-              return (
-                <motion.div
-                  key={item.number}
-                  initial={{ opacity: 0, x: 55 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: idx * 0.08,
-                    ease: smoothEase,
-                  }}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  style={{ padding: "24px 26px" }}
-                  className={`relative rounded-2xl border cursor-pointer overflow-hidden transition-colors duration-250 ${
-                    isActive
-                      ? "bg-[#081229] border-blue-500 shadow-[0_12px_35px_rgba(37,99,235,0.18)]"
-                      : "bg-[#060A15] border-white/12 hover:border-blue-500/40"
-                  }`}
-                >
-                  {/* Animated Gliding Left Active Bar */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="why-choose-active-bar"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"
-                    />
-                  )}
-
-                  <div className="flex items-start gap-4">
-                    {/* Icon Badge */}
-                    <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                        isActive
-                          ? "bg-blue-600 text-white"
-                          : "bg-white/5 border border-white/10 text-blue-400"
-                      }`}
-                    >
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-lg font-semibold text-white tracking-tight">
-                          {item.title}
-                        </h3>
-                        <span
-                          className={`text-xs font-bold tracking-widest ${
-                            isActive ? "text-blue-400" : "text-slate-500"
-                          }`}
-                        >
-                          {item.number}
-                        </span>
-                      </div>
-
-                      <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                        {item.summary}
-                      </p>
-
-                      {/* Smooth Expanding Deeper SEO Detail */}
-                      <AnimatePresence initial={false}>
-                        {isActive && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.28, ease: smoothEase }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mt-3 pt-3 border-t border-white/10 text-xs sm:text-[13px] text-blue-200 leading-relaxed">
-                              {item.deepDetail}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
           </div>
-        </div>
+
+        </motion.div>
+
       </div>
+
     </section>
   );
 };

@@ -5,762 +5,317 @@ import {
   Search,
   Target,
   Wallet,
+  ChartNoAxesCombined,
   TrendingUp,
   ArrowRight,
   ArrowDown,
-  ChartNoAxesCombined,
 } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const stages = [
   {
     number: "01",
-    label: "Search Intent",
+    label: "SEARCH INTENT",
     icon: Search,
-    title: "Capture High-Intent Searches",
+    title: "Capture High-Intent Searches.",
     description:
-      "Reach potential customers at the moment they are actively searching for your products or services. We identify relevant keywords and search patterns to attract traffic with genuine commercial intent.",
+      "Reach potential customers actively searching for your products or services through relevant keywords and carefully researched search intent.",
+    benefit: "Relevant & Qualified Traffic",
   },
   {
     number: "02",
-    label: "Ad Relevance",
+    label: "AD RELEVANCE",
     icon: Target,
-    title: "Build Relevant Campaigns",
+    title: "Build Relevant Campaigns.",
     description:
-      "Connect carefully selected keywords with compelling ad copy and relevant landing pages. Our campaigns are structured around customer needs, helping create a more consistent and effective advertising experience.",
+      "Connect carefully selected keywords with compelling ad copy and relevant landing pages to create a consistent advertising experience.",
+    benefit: "More Relevant Advertising",
   },
   {
     number: "03",
-    label: "Budget Control",
+    label: "BUDGET CONTROL",
     icon: Wallet,
-    title: "Make Better Use of Ad Spend",
+    title: "Make Better Use of Ad Spend.",
     description:
-      "Manage advertising budgets through strategic bidding, negative keywords, audience refinement, and ongoing performance reviews. We focus on reducing unnecessary spend and prioritizing valuable traffic.",
+      "Manage your advertising budget through strategic bidding, negative keywords, audience refinement, and continuous campaign optimization.",
+    benefit: "Improved Budget Efficiency",
   },
   {
     number: "04",
-    label: "Conversion Tracking",
+    label: "CONVERSION TRACKING",
     icon: ChartNoAxesCombined,
-    title: "Measure Meaningful Conversions",
+    title: "Measure Meaningful Conversions.",
     description:
-      "Track phone calls, contact forms, purchases, and other important customer actions. Accurate conversion data helps us evaluate campaign performance and identify opportunities for further optimization.",
+      "Track enquiries, phone calls, purchases, and other valuable customer actions to evaluate performance and identify growth opportunities.",
+    benefit: "Measurable Business Results",
   },
 ];
-
-const ease = [0.22, 1, 0.36, 1];
 
 const GoogleAdsFlowchart = () => {
   const reducedMotion = useReducedMotion();
 
+  const getTransition = (delay = 0, duration = 0.65) => ({
+    duration: reducedMotion ? 0 : duration,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
+
   return (
     <section
       id="google-ads-flowchart"
-      className="ppc-flow-section"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20 border-b border-[#E5E5E5]"
     >
-      <div className="ppc-flow-container">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
+        {/* SECTION HEADER */}
+
         <motion.div
           initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 22 }
+            reducedMotion ? false : { opacity: 0, y: 22 }
           }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease }}
-          className="ppc-flow-heading"
+          transition={getTransition()}
+          className="max-w-[900px] mx-auto text-center"
         >
-          <span className="ppc-flow-eyebrow">
-            Google Ads & PPC Management Services
-          </span>
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
 
-          <h2>
-            Turn Search Intent Into
-            <span>Real Business Opportunities.</span>
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#287A58]">
+              OUR PAID ADVERTISING APPROACH
+            </p>
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+          </div>
+
+          <h2
+            style={headingFont}
+            className="font-medium text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.15] tracking-[-0.035em] text-[#151515]"
+          >
+            From Customer Searches
+
+            <span className="block mt-1 text-[#287A58]">
+              To Real Business Opportunities.
+            </span>
           </h2>
 
-          <p>
-            Paid search is about reaching the right people,
-            not simply generating more clicks. At RankApex,
-            we build targeted advertising campaigns around
-            search intent, audience insights, relevant messaging,
-            and conversion tracking. Our approach helps businesses
-            attract qualified traffic, manage advertising costs,
-            and turn marketing investment into measurable
-            opportunities.
+          <p className="max-w-[780px] mx-auto mt-5 text-[16px] sm:text-[17px] lg:text-[18px] text-[#666666] leading-[1.8]">
+            Effective paid advertising is about more than
+            generating clicks. We build campaigns around
+            customer intent, relevant messaging, strategic
+            spending, and meaningful conversions to help
+            businesses get more value from their advertising.
           </p>
         </motion.div>
 
-        {/* Campaign flowchart */}
-        <div className="ppc-flow-chart">
+        {/* FOUR-STAGE CAMPAIGN FLOW */}
 
-          <div className="ppc-flow-chart-heading">
-            <span>From search to conversion</span>
-            <span>Campaign framework</span>
-          </div>
+        <div className="mt-10 sm:mt-12 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 items-stretch">
 
-          <div className="ppc-flow-grid">
+          {stages.map((stage, index) => {
+            const Icon = stage.icon;
 
-            {stages.map((stage, index) => {
-              const Icon = stage.icon;
+            return (
+              <motion.article
+                key={stage.number}
+                initial={
+                  reducedMotion
+                    ? false
+                    : { opacity: 0, y: 22 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={getTransition(index * 0.1)}
+                className="group relative min-w-0 flex flex-col h-full"
+              >
 
-              return (
-                <motion.article
-                  key={stage.number}
-                  initial={
-                    reducedMotion
-                      ? false
-                      : { opacity: 0, y: 20 }
-                  }
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: reducedMotion ? 0 : index * 0.12,
-                    ease,
-                  }}
-                  className="ppc-flow-stage"
-                >
+                {/* CONNECTED ICON AREA */}
 
-                  {/* Top flowchart label */}
-                  <div className="ppc-stage-label">
-                    {stage.label}
-                  </div>
+                <div className="relative flex items-center h-[82px]">
 
-                  {/* Connected chart node */}
-                  <div className="ppc-node-area">
+                  {/* MAIN ICON */}
 
-                    <motion.div
-                      whileHover={
-                        reducedMotion ? {} : { scale: 1.08 }
-                      }
-                      transition={{ duration: 0.25 }}
-                      className="ppc-stage-node"
-                    >
-                      <div className="ppc-node-inner">
-                        <Icon
-                          size={28}
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </motion.div>
-
-                    {/* Horizontal connector */}
-                    {index !== stages.length - 1 && (
-                      <div
-                        className="ppc-stage-connector"
-                        aria-hidden="true"
-                      >
-                        <motion.div
-                          initial={{
-                            scaleX: reducedMotion ? 1 : 0,
-                          }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: reducedMotion ? 0 : 0.9,
-                            delay: reducedMotion
-                              ? 0
-                              : 0.25 + index * 0.2,
-                          }}
-                          className="ppc-connector-line"
-                        />
-
-                        <ArrowRight
-                          size={16}
-                          strokeWidth={1.5}
-                          className="ppc-connector-arrow"
-                        />
-
-                        {!reducedMotion && (
-                          <motion.span
-                            initial={{ left: "0%", opacity: 0 }}
-                            animate={{
-                              left: ["0%", "100%"],
-                              opacity: [0, 1, 1, 0],
-                            }}
-                            transition={{
-                              duration: 2.5,
-                              delay: index * 0.65,
-                              repeat: Infinity,
-                              repeatDelay: 1.5,
-                              ease: "linear",
-                            }}
-                            className="ppc-connector-signal"
-                          />
-                        )}
-                      </div>
-                    )}
-
-                  </div>
-
-                  {/* Vertical connection to content */}
-                  <div
-                    className="ppc-node-stem"
-                    aria-hidden="true"
-                  />
-
-                  {/* Stage information */}
-                  <div className="ppc-stage-card">
-
-                    <span className="ppc-stage-number">
-                      STEP {stage.number}
-                    </span>
-
-                    <h3>{stage.title}</h3>
-
-                    <p>{stage.description}</p>
-
-                    <div
-                      className="ppc-card-bottom-line"
+                  <motion.div
+                    whileHover={{
+                      scale: reducedMotion ? 1 : 1.05,
+                    }}
+                    transition={{ duration: 0.25 }}
+                    className="relative z-10 w-[76px] h-[76px] lg:w-[82px] lg:h-[82px] shrink-0 rounded-full bg-[#E9FBF3] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#A3F7D2]"
+                  >
+                    <Icon
                       aria-hidden="true"
+                      strokeWidth={1.5}
+                      className="w-9 h-9 lg:w-10 lg:h-10 text-[#287A58]"
                     />
+                  </motion.div>
 
-                  </div>
+                  {/* DESKTOP CONNECTING LINE */}
 
-                  {/* Mobile connector */}
                   {index !== stages.length - 1 && (
                     <div
-                      className="ppc-mobile-connector"
                       aria-hidden="true"
+                      className="hidden lg:flex absolute left-[94px] right-[-20px] top-1/2 -translate-y-1/2 items-center gap-1"
                     >
-                      <ArrowDown
-                        size={21}
-                        strokeWidth={1.5}
+                      <motion.div
+                        initial={{
+                          scaleX: reducedMotion ? 1 : 0,
+                        }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true }}
+                        transition={getTransition(
+                          0.2 + index * 0.12,
+                          0.8
+                        )}
+                        className="flex-1 border-t-2 border-dashed border-[#9DDDC0] origin-left"
+                      />
+
+                      <ArrowRight
+                        size={19}
+                        strokeWidth={1.6}
+                        className="text-[#287A58] shrink-0"
                       />
                     </div>
                   )}
 
-                </motion.article>
-              );
-            })}
+                </div>
 
-          </div>
+                {/* STEP LABEL */}
+
+                <div className="mt-6 flex items-center gap-3">
+
+                  <span
+                    style={headingFont}
+                    className="text-[23px] font-medium text-[#287A58] tabular-nums"
+                  >
+                    {stage.number}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className="w-4 h-px bg-[#A3F7D2]"
+                  />
+
+                  <p className="text-[11px] sm:text-xs font-semibold tracking-[0.1em] text-[#287A58]">
+                    {stage.label}
+                  </p>
+
+                </div>
+
+                {/* STAGE HEADING */}
+
+                <h3
+                  style={headingFont}
+                  className="mt-3 text-[26px] sm:text-[27px] lg:text-[26px] xl:text-[29px] font-medium leading-[1.3] tracking-tight text-[#151515] lg:min-h-[3.9em] transition-colors duration-300 group-hover:text-[#287A58]"
+                >
+                  {stage.title}
+                </h3>
+
+                {/* STAGE DESCRIPTION */}
+
+                <p className="mt-3 text-[16px] text-[#666666] leading-[1.8] flex-1">
+                  {stage.description}
+                </p>
+
+                {/* BUSINESS BENEFIT */}
+
+                <div className="relative mt-5 pt-4 border-t border-[#E5E5E5]">
+
+                  <p className="text-[14px] font-medium text-[#287A58] leading-relaxed">
+                    {stage.benefit}
+                  </p>
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-[-1px] left-0 h-[2px] w-full bg-[#A3F7D2] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 motion-reduce:transition-none"
+                  />
+
+                </div>
+
+                {/* MOBILE CONNECTOR */}
+
+                {index !== stages.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="flex sm:hidden items-center justify-center pt-5 text-[#287A58]"
+                  >
+                    <ArrowDown size={22} strokeWidth={1.5} />
+                  </div>
+                )}
+
+              </motion.article>
+            );
+          })}
 
         </div>
 
-        {/* Final campaign outcome */}
+        {/* COMPACT CAMPAIGN OUTCOME */}
+
         <motion.div
           initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 18 }
+            reducedMotion ? false : { opacity: 0, y: 18 }
           }
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, ease }}
-          className="ppc-flow-outcome"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={getTransition()}
+          className="mt-10 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-6 border-t border-[#E5E5E5] pt-7 sm:pt-8"
         >
 
-          <div className="ppc-outcome-icon">
+          {/* OUTCOME ICON */}
+
+          <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-[#E9FBF3] flex items-center justify-center">
             <TrendingUp
-              size={27}
-              strokeWidth={1.7}
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="w-8 h-8 text-[#287A58]"
             />
           </div>
 
-          <div className="ppc-outcome-content">
-            <h3>
+          {/* OUTCOME CONTENT */}
+
+          <div className="flex-1 min-w-0">
+
+            <h3
+              style={headingFont}
+              className="text-[26px] sm:text-[29px] lg:text-[30px] font-medium leading-[1.3] tracking-tight text-[#151515]"
+            >
               Smarter Advertising. Measurable Performance.
             </h3>
 
-            <p>
-              Every campaign is built around attracting the
-              right audience, improving budget efficiency,
-              and generating valuable business opportunities.
+            <p className="mt-2 text-[15px] sm:text-[16px] text-[#666666] leading-[1.75] max-w-[720px]">
+              Attract the right audience, improve budget efficiency,
+              and turn advertising activity into meaningful
+              business opportunities.
             </p>
+
           </div>
 
-          <div className="ppc-outcome-link">
-            <a href="/#contact">
-              Discuss Your Campaign
-              <ArrowRight size={17} strokeWidth={1.8} />
-            </a>
-          </div>
+          {/* CONTACT BUTTON */}
+
+          <motion.a
+            href="/#contact"
+            whileHover={{ y: reducedMotion ? 0 : -3 }}
+            whileTap={{ scale: reducedMotion ? 1 : 0.98 }}
+            className="group inline-flex items-center justify-center gap-3 shrink-0 px-6 py-4 rounded-xl bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm sm:text-base font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#287A58] focus-visible:ring-offset-4"
+          >
+            Discuss Your Campaign
+
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={1.8}
+              className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
+            />
+
+          </motion.a>
 
         </motion.div>
 
       </div>
-
-      <style>{`
-        .ppc-flow-section {
-          position: relative;
-          overflow: hidden;
-          background: #02040A;
-          padding: 90px 0;
-        }
-
-        .ppc-flow-container {
-          width: 100%;
-          max-width: 1280px;
-          margin: 0 auto;
-          padding: 0 32px;
-          box-sizing: border-box;
-        }
-
-        .ppc-flow-heading {
-          max-width: 820px;
-          margin: 0 auto 60px;
-          text-align: center;
-        }
-
-        .ppc-flow-eyebrow {
-          display: inline-block;
-          color: #5084E8;
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 1.6px;
-          text-transform: uppercase;
-        }
-
-        .ppc-flow-heading h2 {
-          margin: 17px 0 0;
-          color: #FFFFFF;
-          font-size: clamp(30px, 3.5vw, 48px);
-          font-weight: 600;
-          line-height: 1.18;
-          letter-spacing: -1.2px;
-        }
-
-        .ppc-flow-heading h2 span {
-          display: block;
-          color: #5084E8;
-        }
-
-        .ppc-flow-heading p {
-          max-width: 720px;
-          margin: 22px auto 0;
-          color: #9CA7B8;
-          font-size: 15px;
-          line-height: 1.85;
-        }
-
-        /* Flowchart */
-
-        .ppc-flow-chart {
-          padding: 28px 25px 30px;
-          border: 1px solid rgba(255, 255, 255, 0.09);
-          border-radius: 14px;
-          background: #060A12;
-        }
-
-        .ppc-flow-chart-heading {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          padding-bottom: 22px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .ppc-flow-chart-heading span:first-child {
-          color: #E2E8F0;
-          font-size: 13px;
-          font-weight: 500;
-        }
-
-        .ppc-flow-chart-heading span:last-child {
-          color: #64748B;
-          font-size: 11px;
-          letter-spacing: 0.7px;
-          text-transform: uppercase;
-        }
-
-        .ppc-flow-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 20px;
-          margin-top: 32px;
-          align-items: stretch;
-        }
-
-        .ppc-flow-stage {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          min-width: 0;
-        }
-
-        .ppc-stage-label {
-          margin-bottom: 18px;
-          color: #94A3B8;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.7px;
-          text-align: center;
-          text-transform: uppercase;
-        }
-
-        /* Circular chart nodes */
-
-        .ppc-node-area {
-          position: relative;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 100%;
-          height: 86px;
-        }
-
-        .ppc-stage-node {
-          position: relative;
-          z-index: 2;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 86px;
-          height: 86px;
-          border: 1px solid #294263;
-          border-radius: 50%;
-          background: #0A101B;
-        }
-
-        .ppc-node-inner {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 66px;
-          height: 66px;
-          border: 1px solid rgba(80, 132, 232, 0.35);
-          border-radius: 50%;
-          background: #101D32;
-          color: #6095F5;
-        }
-
-        /* Animated horizontal connections */
-
-        .ppc-stage-connector {
-          position: absolute;
-          z-index: 1;
-          left: calc(50% + 43px);
-          top: 50%;
-          width: calc(100% + 20px - 86px);
-          height: 1px;
-          background: #25364E;
-        }
-
-        .ppc-connector-line {
-          position: absolute;
-          inset: 0;
-          height: 1px;
-          background: #5084E8;
-          transform-origin: left;
-          opacity: 0.65;
-        }
-
-        .ppc-connector-arrow {
-          position: absolute;
-          right: -2px;
-          top: -7.5px;
-          color: #5084E8;
-        }
-
-        .ppc-connector-signal {
-          position: absolute;
-          top: -2px;
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #93B9FF;
-        }
-
-        /* Vertical node connections */
-
-        .ppc-node-stem {
-          width: 1px;
-          height: 30px;
-          background: #294263;
-        }
-
-        /* Information cards */
-
-        .ppc-stage-card {
-          position: relative;
-          flex: 1;
-          width: 100%;
-          min-height: 235px;
-          padding: 24px 20px;
-          box-sizing: border-box;
-          border: 1px solid #202B3B;
-          border-radius: 9px;
-          background: #0A0F19;
-          transition:
-            border-color 0.3s ease,
-            background-color 0.3s ease;
-        }
-
-        .ppc-stage-card:hover {
-          border-color: #4168A3;
-          background: #0C1422;
-        }
-
-        .ppc-stage-number {
-          color: #608FE3;
-          font-size: 10px;
-          font-weight: 600;
-          letter-spacing: 1.3px;
-        }
-
-        .ppc-stage-card h3 {
-          margin: 15px 0 0;
-          color: #F1F5F9;
-          font-size: 19px;
-          font-weight: 600;
-          line-height: 1.4;
-          letter-spacing: -0.3px;
-        }
-
-        .ppc-stage-card p {
-          margin: 13px 0 0;
-          color: #94A3B8;
-          font-size: 13.5px;
-          line-height: 1.8;
-        }
-
-        .ppc-card-bottom-line {
-          position: absolute;
-          bottom: 0;
-          left: 20px;
-          right: 20px;
-          height: 2px;
-          background: #5084E8;
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform 0.35s ease;
-        }
-
-        .ppc-stage-card:hover .ppc-card-bottom-line {
-          transform: scaleX(1);
-        }
-
-        .ppc-mobile-connector {
-          display: none;
-        }
-
-        /* Final outcome */
-
-        .ppc-flow-outcome {
-          display: flex;
-          align-items: center;
-          gap: 22px;
-          margin-top: 24px;
-          padding: 28px;
-          border: 1px solid #24364F;
-          border-radius: 10px;
-          background: #09111E;
-        }
-
-        .ppc-outcome-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          width: 56px;
-          height: 56px;
-          border: 1px solid #294568;
-          border-radius: 10px;
-          background: #101E33;
-          color: #6095F5;
-        }
-
-        .ppc-outcome-content {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .ppc-outcome-content h3 {
-          margin: 0;
-          color: #FFFFFF;
-          font-size: 20px;
-          font-weight: 600;
-          line-height: 1.4;
-          letter-spacing: -0.3px;
-        }
-
-        .ppc-outcome-content p {
-          margin: 8px 0 0;
-          color: #94A3B8;
-          font-size: 13px;
-          line-height: 1.7;
-        }
-
-        .ppc-outcome-link a {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          padding: 13px 18px;
-          border: 1px solid #35517A;
-          border-radius: 6px;
-          color: #E2E8F0;
-          font-size: 13px;
-          font-weight: 500;
-          white-space: nowrap;
-          text-decoration: none;
-          transition:
-            background-color 0.25s ease,
-            border-color 0.25s ease;
-        }
-
-        .ppc-outcome-link a:hover {
-          border-color: #5084E8;
-          background: #14243C;
-        }
-
-        .ppc-outcome-link a:focus-visible {
-          outline: 2px solid #60A5FA;
-          outline-offset: 4px;
-        }
-
-        /* Large screens */
-
-        @media (min-width: 1440px) {
-          .ppc-flow-container {
-            max-width: 1440px;
-            padding: 0 40px;
-          }
-
-          .ppc-stage-card {
-            padding: 27px 24px;
-          }
-
-          .ppc-stage-card h3 {
-            font-size: 21px;
-          }
-
-          .ppc-stage-card p {
-            font-size: 14px;
-          }
-        }
-
-        /* Tablet */
-
-        @media (max-width: 1050px) {
-          .ppc-flow-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 35px 22px;
-          }
-
-          .ppc-stage-connector {
-            display: none;
-          }
-
-          .ppc-stage-card {
-            min-height: 200px;
-          }
-
-          .ppc-flow-outcome {
-            flex-wrap: wrap;
-          }
-
-          .ppc-outcome-link {
-            margin-left: 78px;
-          }
-        }
-
-        /* Mobile */
-
-        @media (max-width: 640px) {
-          .ppc-flow-section {
-            padding: 65px 0;
-          }
-
-          .ppc-flow-container {
-            padding: 0 20px;
-          }
-
-          .ppc-flow-heading {
-            margin-bottom: 35px;
-          }
-
-          .ppc-flow-heading h2 {
-            font-size: 32px;
-            letter-spacing: -0.8px;
-          }
-
-          .ppc-flow-heading p {
-            font-size: 14px;
-          }
-
-          .ppc-flow-chart {
-            padding: 20px 15px;
-          }
-
-          .ppc-flow-chart-heading span:last-child {
-            display: none;
-          }
-
-          .ppc-flow-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0;
-            margin-top: 28px;
-          }
-
-          .ppc-stage-card {
-            min-height: 0;
-            padding: 23px 20px;
-          }
-
-          .ppc-stage-node {
-            width: 76px;
-            height: 76px;
-          }
-
-          .ppc-node-inner {
-            width: 58px;
-            height: 58px;
-          }
-
-          .ppc-node-area {
-            height: 76px;
-          }
-
-          .ppc-node-stem {
-            height: 23px;
-          }
-
-          .ppc-mobile-connector {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 55px;
-            color: #5084E8;
-          }
-
-          .ppc-flow-outcome {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 16px;
-            padding: 22px;
-          }
-
-          .ppc-outcome-content h3 {
-            font-size: 19px;
-          }
-
-          .ppc-outcome-link {
-            width: 100%;
-            margin-left: 0;
-            margin-top: 5px;
-          }
-
-          .ppc-outcome-link a {
-            display: flex;
-            white-space: normal;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .ppc-flow-section *,
-          .ppc-flow-section *::before,
-          .ppc-flow-section *::after {
-            transition: none !important;
-          }
-        }
-      `}</style>
-
     </section>
   );
 };

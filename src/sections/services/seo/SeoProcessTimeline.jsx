@@ -1,6 +1,12 @@
+
 import React from "react";
-import { motion } from "framer-motion";
-import { Search, Target, SlidersHorizontal, TrendingUp } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Search,
+  Target,
+  SlidersHorizontal,
+  TrendingUp,
+} from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
@@ -9,7 +15,7 @@ const processSteps = [
     step: "01",
     title: "Research & Analyze",
     description:
-      "We audit your website, competitors, and current search rankings to build a clear, data-driven baseline.",
+      "We review your website, analyze your competitors, and research the keywords your potential customers use to discover businesses like yours.",
     icon: Search,
     enterX: -45,
   },
@@ -17,7 +23,7 @@ const processSteps = [
     step: "02",
     title: "Plan & Prioritize",
     description:
-      "Our SEO strategists map custom roadmaps around your core services—prioritizing the fixes that move revenue fastest.",
+      "We develop a customized SEO strategy based on your business goals, target audience, and the most valuable opportunities for organic growth.",
     icon: Target,
     enterX: -20,
   },
@@ -25,7 +31,7 @@ const processSteps = [
     step: "03",
     title: "Optimize & Implement",
     description:
-      "We upgrade on-page copy, internal links, schema markup, indexing, and Core Web Vitals speed across key pages.",
+      "We improve your website speed, technical structure, service pages, internal links, and content to strengthen your search visibility.",
     icon: SlidersHorizontal,
     enterX: 20,
   },
@@ -33,107 +39,251 @@ const processSteps = [
     step: "04",
     title: "Measure & Improve",
     description:
-      "We track organic traffic, calls, and qualified enquiries every month—continuously refining what delivers ROI.",
+      "We monitor keyword rankings, organic traffic, and qualified enquiries to measure progress and continuously improve your SEO strategy.",
     icon: TrendingUp,
     enterX: 45,
   },
 ];
 
 const SeoProcessTimeline = () => {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="seo-process"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-b border-[#E5E5E5]"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Centered Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: smoothEase }}
-          className="text-center max-w-2xl mx-auto"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-            OUR SEO PROCESS
-          </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-            A Clear <span className="text-[#5285F5]">SEO Process</span> Built{" "}
-            <br className="hidden sm:block" />
-            Around Measurable Growth
+      {/* SUBTLE MINT BACKGROUND ACCENT */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 right-0 w-[450px] h-[450px] rounded-full bg-[#A3F7D2]/15 blur-[130px] pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* CENTERED SECTION HEADER */}
+        <motion.div
+          initial={{
+            opacity: reducedMotion ? 1 : 0,
+            y: reducedMotion ? 0 : 25,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.25,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.7,
+            ease: smoothEase,
+          }}
+          className="text-center max-w-[850px] mx-auto"
+        >
+
+          {/* SECTION LABEL */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+
+            <span className="w-8 h-[3px] bg-[#A3F7D2]" />
+
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+              OUR SEO PROCESS
+            </p>
+
+            <span className="w-8 h-[3px] bg-[#A3F7D2]" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+          <h2
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+            }}
+            className="text-[38px] sm:text-[48px] lg:text-[58px] font-medium leading-[1.15] tracking-[-0.035em] text-[#151515]"
+          >
+
+            A Clear SEO Process
+
+            <span className="block mt-1 text-[#287A58]">
+              Built Around Your Growth.
+            </span>
+
           </h2>
 
-          <p className="mt-4 text-[14.5px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.72]">
-            We combine research, technical SEO, content improvements, and
-            ongoing analysis. Each stage has one clear purpose: find your
-            baseline, prioritize winning opportunities, execute cleanly, and
-            measure real business impact.
+          {/* SECTION DESCRIPTION */}
+          <p className="mt-6 max-w-[750px] mx-auto text-[16px] sm:text-[18px] lg:text-[19px] text-[#555555] leading-[1.85]">
+            Successful SEO starts with understanding your business.
+            From website research and keyword planning to technical
+            improvements and performance tracking, we follow a clear
+            process designed to improve your search visibility and
+            support long-term business growth.
           </p>
+
         </motion.div>
 
-        {/* 4-Step Connected Process Grid */}
-        <div style={{ marginTop: "64px" }} className="relative">
-          {/* Animated Connecting Horizontal Line (Desktop) */}
+        {/* FOUR STEP CONNECTED TIMELINE */}
+        <div className="relative mt-14 sm:mt-16 lg:mt-20">
+
+          {/* DESKTOP CONNECTING LINE */}
           <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: smoothEase }}
-            style={{
-              top: "36px",
-              left: "12%",
-              right: "12%",
-              height: "1px",
-              transformOrigin: "left",
+            initial={{
+              scaleX: reducedMotion ? 1 : 0,
             }}
-            className="hidden lg:block absolute bg-gradient-to-r from-blue-600/30 via-blue-500/70 to-blue-600/30 z-0"
+            whileInView={{
+              scaleX: 1,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 1,
+              delay: reducedMotion ? 0 : 0.15,
+              ease: smoothEase,
+            }}
+            className="
+              hidden lg:block
+              absolute
+              top-[46px]
+              left-[12.5%]
+              right-[12.5%]
+              h-[2px]
+              bg-[#A3F7D2]
+              origin-left
+              z-0
+            "
           />
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* PROCESS STEPS GRID */}
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12 lg:gap-8">
+
             {processSteps.map((item, idx) => {
               const IconComponent = item.icon;
 
               return (
-                <motion.div
+                <motion.article
                   key={item.step}
-                  initial={{ opacity: 0, x: item.enterX }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    x: reducedMotion ? 0 : item.enterX,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.25,
+                  }}
                   transition={{
-                    duration: 0.6,
-                    delay: idx * 0.08,
+                    duration: reducedMotion ? 0 : 0.65,
+                    delay: reducedMotion ? 0 : idx * 0.1,
                     ease: smoothEase,
                   }}
                   className="group flex flex-col items-center text-center"
                 >
-                  {/* Circular Icon Badge with Step Number */}
-                  <div className="relative mb-6">
+
+                  {/* CIRCULAR ICON SHOWCASE */}
+                  <div className="relative mb-7">
+
+                    {/* MAIN ICON CIRCLE */}
                     <div
-                      style={{ width: "72px", height: "72px" }}
-                      className="rounded-full bg-[#081022] group-hover:bg-white border-2 border-blue-500/60 group-hover:border-white text-blue-400 group-hover:text-blue-600 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.65)] transition-all duration-300 group-hover:scale-105"
+                      className="
+                        w-[84px] h-[84px]
+                        sm:w-[92px] sm:h-[92px]
+                        rounded-full
+                        bg-[#EAFBF3]
+                        border-[5px] border-white
+                        ring-1 ring-[#C9F0DC]
+                        text-[#287A58]
+                        flex items-center justify-center
+                        shadow-[0_10px_30px_rgba(40,122,88,0.07)]
+                        group-hover:bg-[#A3F7D2]
+                        group-hover:text-[#151515]
+                        group-hover:ring-[#A3F7D2]
+                        transition-colors duration-300
+                      "
                     >
-                      <IconComponent className="w-6 h-6" />
+
+                      <IconComponent
+                        className="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110"
+                        strokeWidth={1.7}
+                      />
+
                     </div>
 
-                    <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center border-2 border-[#02040A]">
+                    {/* STEP NUMBER BADGE */}
+                    <span
+                      className="
+                        absolute -top-1 -right-1
+                        w-8 h-8
+                        rounded-full
+                        bg-[#151515]
+                        text-[#A3F7D2]
+                        text-xs font-bold
+                        flex items-center justify-center
+                        border-[3px] border-white
+                        shadow-sm
+                      "
+                    >
                       {item.step}
                     </span>
+
                   </div>
 
-                  {/* Step Title & Copy */}
-                  <h3 className="text-lg font-semibold text-white tracking-tight group-hover:text-[#5285F5] transition-colors">
+                  {/* STEP LABEL */}
+                  <p className="mb-3 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#287A58]">
+                    STEP {item.step}
+                  </p>
+
+                  {/* STEP TITLE */}
+                  <h3
+                    style={{
+                      fontFamily: '"Playfair Display", Georgia, serif',
+                    }}
+                    className="
+                      text-[22px]
+                      sm:text-[24px]
+                      font-medium
+                      text-[#151515]
+                      leading-[1.3]
+                      tracking-tight
+                      group-hover:text-[#287A58]
+                      transition-colors duration-300
+                    "
+                  >
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-[#A5ADBC] leading-relaxed max-w-[260px]">
+                  {/* STEP DESCRIPTION */}
+                  <p className="mt-4 text-[15px] sm:text-[16px] lg:text-[17px] text-[#666666] leading-[1.8] max-w-[290px]">
                     {item.description}
                   </p>
-                </motion.div>
+
+                  {/* BOTTOM MINT ACCENT */}
+                  <div
+                    className="
+                      mt-6
+                      w-10 h-[2px]
+                      bg-[#A3F7D2]
+                      group-hover:w-20
+                      transition-all duration-500
+                    "
+                  />
+
+                </motion.article>
               );
             })}
+
           </div>
+
         </div>
+
       </div>
     </section>
   );

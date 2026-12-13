@@ -3,7 +3,6 @@ import WebHostingHero from "../../sections/services/webHosting/WebHostingHero";
 import WebHostingFeatures from "../../sections/services/webHosting/WebHostingFeatures";
 import WebHostingDetails from "../../sections/services/webHosting/WebHostingDetails"; // Naya import
 import WebHostingFaq from "../../sections/services/webHosting/WebHostingFaq";
-import ProcessSection from "../../sections/ProcessSection";
 
 const WebHosting = () => {
   return (
@@ -11,7 +10,7 @@ const WebHosting = () => {
       <WebHostingHero />
       <WebHostingFeatures />
       <WebHostingDetails /> {/* Naya section yahan add ho gaya */}
-      <ProcessSection />
+      
       <WebHostingFaq />
     </div>
   );

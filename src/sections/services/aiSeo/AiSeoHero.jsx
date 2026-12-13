@@ -1,6 +1,7 @@
+
 import React from "react";
-import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, ArrowRight, BrainCircuit } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const smoothEase = [0.22, 1, 0.36, 1];
@@ -9,211 +10,339 @@ const aiHighlights = [
   { label: "Improve Visibility in AI Search", fromX: -36 },
   { label: "Build Topical Authority", fromX: 36 },
   { label: "Strengthen Traditional SEO", fromX: -36 },
-  { label: "Create Clear, AI-Friendly Content", fromX: 36 },
+  { label: "Create AI-Friendly Content", fromX: 36 },
 ];
 
 const AiSeoHero = () => {
   const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       style={{
         paddingTop: "136px",
-        paddingBottom: "88px",
+        paddingBottom: "100px",
         minHeight: "86vh",
       }}
-      className="relative flex items-center overflow-hidden bg-[#02040A] border-b border-white/10"
+      className="relative flex items-center overflow-hidden bg-white border-b border-[#e5e5e5]"
     >
-      {/* Subtle Bottom Dark-Blue Ambient Horizon */}
+      {/* SUBTLE MINT BACKGROUND GLOW */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-[radial-gradient(ellipse_75%_65%_at_65%_100%,rgba(22,78,196,0.24),rgba(10,32,90,0.08)_55%,transparent_80%)]"
+        className="absolute -top-20 right-0 w-[550px] h-[550px] rounded-full bg-[#A3F7D2]/20 blur-[130px] pointer-events-none"
+      />
+
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 w-[400px] h-[350px] rounded-full bg-[#A3F7D2]/10 blur-[110px] pointer-events-none"
       />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
-          {/* LEFT COLUMN: Silky Side-Sliding Cascade */}
-          <div className="w-full space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.12] tracking-[-0.03em]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+          {/* LEFT CONTENT */}
+          <div className="lg:col-span-7 w-full">
+
+            {/* EYEBROW */}
+            <motion.div
+              initial={{ opacity: 0, x: -35 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.7,
+                ease: smoothEase,
+              }}
+              className="flex items-center gap-3 mb-6"
+            >
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+              <p className="text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+                AI SEARCH & GENERATIVE SEO
+              </p>
+            </motion.div>
+
+            {/* MAIN HEADING */}
+            <h1 className="font-serif text-[40px] sm:text-[52px] lg:text-[61px] xl:text-[67px] font-medium leading-[1.12] tracking-[-0.035em] text-[#151515]">
+
               <motion.span
-                initial={{ opacity: 0, x: -75 }}
+                initial={{
+                  opacity: reducedMotion ? 1 : 0,
+                  x: reducedMotion ? 0 : -65,
+                }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, ease: smoothEase }}
-                className="block text-[#F5F7FA]"
+                transition={{
+                  duration: reducedMotion ? 0 : 0.85,
+                  ease: smoothEase,
+                }}
+                className="block"
               >
-                AI SEO Agency for{" "}
-                <span className="text-[#5285F5]">Search</span>
+                AI SEO That Makes
               </motion.span>
+
               <motion.span
-                initial={{ opacity: 0, x: 75 }}
+                initial={{
+                  opacity: reducedMotion ? 1 : 0,
+                  x: reducedMotion ? 0 : 65,
+                }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }}
-                className="block text-[#5285F5] mt-1.5"
+                transition={{
+                  duration: reducedMotion ? 0 : 0.85,
+                  delay: reducedMotion ? 0 : 0.12,
+                  ease: smoothEase,
+                }}
+                className="block mt-1"
               >
-                & Generative Engine Optimization
+                Your Business
+                <span className="text-[#287A58]"> Easier to Find.</span>
               </motion.span>
+
+              <motion.span
+                initial={{
+                  opacity: reducedMotion ? 1 : 0,
+                  y: reducedMotion ? 0 : 20,
+                }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.8,
+                  delay: reducedMotion ? 0 : 0.22,
+                  ease: smoothEase,
+                }}
+                className="block text-[#287A58] mt-1"
+              >
+                Across Search & AI.
+              </motion.span>
+
             </h1>
 
+            {/* MAIN DESCRIPTION */}
             <motion.p
-              initial={{ opacity: 0, x: -45 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: smoothEase }}
-              className="text-[15px] sm:text-[16.5px] font-normal text-[#A5ADBC] max-w-xl leading-[1.72]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.75,
+                delay: 0.3,
+                ease: smoothEase,
+              }}
+              className="mt-7 max-w-[660px] text-[17px] sm:text-[18px] text-[#555555] leading-[1.85]"
             >
-              RankApex is an AI SEO agency combining traditional search
-              optimization, authoritative content, and Generative Engine
-              Optimization (GEO) to strengthen how Google and AI-powered search
-              platforms understand and recommend your business.
+              Search is evolving beyond traditional Google results.
+              Our AI SEO services combine technical SEO, authoritative
+              content, entity optimization, and Generative Engine
+              Optimization (GEO) to help search engines and AI-powered
+              platforms better understand your business, expertise,
+              and services.
             </motion.p>
 
-            {/* 2x2 Blue Checkmarks */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl pt-1">
+            {/* SUPPORTING DESCRIPTION */}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.75,
+                delay: 0.4,
+                ease: smoothEase,
+              }}
+              className="mt-4 max-w-[620px] text-[15px] sm:text-[16px] text-[#777777] leading-[1.8]"
+            >
+              Build a stronger digital presence across organic search,
+              Google AI Overviews, and conversational search experiences
+              with a strategy designed around your audience.
+            </motion.p>
+
+            {/* KEY HIGHLIGHTS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4 max-w-[620px] mt-8">
+
               {aiHighlights.map((item, idx) => (
                 <motion.div
                   key={item.label}
-                  initial={{ opacity: 0, x: item.fromX }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{
+                    opacity: 0,
+                    x: reducedMotion ? 0 : item.fromX,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    x: 0,
+                  }}
                   transition={{
-                    duration: 0.65,
-                    delay: 0.28 + idx * 0.07,
+                    duration: reducedMotion ? 0 : 0.65,
+                    delay: reducedMotion ? 0 : 0.45 + idx * 0.08,
                     ease: smoothEase,
                   }}
-                  className="flex items-center gap-2.5"
+                  className="flex items-center gap-3"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                  <span className="text-sm font-medium text-slate-200">
+                  <CheckCircle2 className="w-5 h-5 text-[#287A58] shrink-0" />
+
+                  <span className="text-[15px] sm:text-[16px] font-medium text-[#333333]">
                     {item.label}
                   </span>
                 </motion.div>
               ))}
+
             </div>
 
-            {/* Action Buttons */}
-            <div
-              style={{ paddingTop: "12px" }}
-              className="flex flex-wrap items-center gap-4"
-            >
+            {/* CTA BUTTONS */}
+            <div className="flex flex-wrap items-center gap-4 mt-9">
+
               <motion.button
                 type="button"
-                initial={{ opacity: 0, x: -35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.48, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.65,
+                  delay: 0.7,
+                  ease: smoothEase,
+                }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   navigate("/services/seo");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
                 }}
-                className="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm sm:text-[15px] font-bold uppercase tracking-wide transition-colors duration-200 cursor-pointer"
               >
                 Explore Our SEO Services
+
+                <ArrowRight className="w-5 h-5" />
               </motion.button>
 
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, x: 35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.52, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.65,
+                  delay: 0.78,
+                  ease: smoothEase,
+                }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-lg border border-white/30 text-white hover:bg-white hover:text-[#04070F] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-lg border border-[#D8E6DE] bg-white hover:bg-[#F0FBF5] text-[#151515] text-sm sm:text-[15px] font-bold uppercase tracking-wide transition-colors duration-200"
               >
                 Start Your Project
+
+                <ArrowRight className="w-5 h-5 text-[#287A58]" />
               </motion.a>
+
             </div>
+
           </div>
 
-          {/* RIGHT COLUMN: Layered Modern AI Visual Showcase */}
-          <div className="w-full relative flex items-center justify-center">
-            <div
-              className="relative w-full"
-              style={{ maxWidth: "460px", padding: "20px" }}
+          {/* RIGHT IMAGE SHOWCASE */}
+          <div className="lg:col-span-5 relative w-full">
+
+            <motion.div
+              initial={{
+                opacity: 0,
+                x: reducedMotion ? 0 : 55,
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.9,
+                delay: 0.15,
+                ease: smoothEase,
+              }}
+              className="relative w-full max-w-[510px] mx-auto"
             >
-              {/* Top-Left Blue Circle */}
-              <motion.div
-                initial={{ opacity: 0, x: -40, y: -30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [-5, 5, -5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.15, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "124px",
-                  height: "124px",
-                  top: "-4px",
-                  left: "-4px",
-                  background:
-                    "linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
 
-              {/* Bottom-Right Blue Circle */}
-              <motion.div
-                initial={{ opacity: 0, x: 40, y: 30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [5, -5, 5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.2, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "136px",
-                  height: "136px",
-                  bottom: "-6px",
-                  right: "-4px",
-                  background:
-                    "linear-gradient(315deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
+              {/* DECORATIVE MINT SHAPES */}
+              <div className="absolute -top-5 -left-5 w-28 h-28 rounded-full bg-[#A3F7D2] opacity-80 z-0" />
 
-              {/* Crisp White Outline Frame */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }}
-                style={{
-                  position: "absolute",
-                  inset: "10px 18px",
-                  border: "1px solid rgba(255, 255, 255, 0.28)",
-                  borderRadius: "16px",
-                  zIndex: 10,
-                }}
-              />
+              <div className="absolute -bottom-5 -right-5 w-32 h-32 rounded-full bg-[#A3F7D2] opacity-80 z-0" />
 
-              {/* Modern AI & Search Visual sliding from Right */}
-              <motion.div
-                initial={{ opacity: 0, x: 90 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.12, ease: smoothEase }}
-                whileHover={{ scale: 1.02 }}
-                style={{ position: "relative", zIndex: 20 }}
-                className="rounded-xl overflow-hidden shadow-[0_25px_55px_rgba(0,0,0,0.75)] border border-white/15 bg-[#0A101D] group"
+              {/* IMAGE CARD */}
+              <div
+                tabIndex={0}
+                className="relative z-10 group overflow-hidden rounded-2xl border border-[#DCEBE2] bg-[#101814] shadow-[0_25px_55px_rgba(0,0,0,0.13)] outline-none"
               >
+
+                {/* AI IMAGE */}
                 <img
-                  src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=950"
-                  alt="AI SEO and Generative Engine Optimization"
+                  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85"
+                  alt="Artificial intelligence and neural network technology representing AI search optimization"
+                  loading="eager"
                   referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "295px", objectFit: "cover" }}
-                  className="transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="w-full h-[360px] sm:h-[420px] lg:h-[490px] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-              </motion.div>
-            </div>
+
+                {/* IMAGE OVERLAY */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101814]/90 via-[#101814]/10 to-[#101814]/10 group-hover:from-[#101814]/95 transition-all duration-500" />
+
+                {/* TOP LABEL */}
+                <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-3">
+
+                  <span className="px-4 py-3 rounded-lg bg-white/95 backdrop-blur-sm text-[#151515] text-xs sm:text-sm font-bold tracking-wider">
+                    AI SEARCH VISIBILITY
+                  </span>
+
+                  <div className="w-12 h-12 rounded-full bg-[#A3F7D2] text-[#151515] flex items-center justify-center shrink-0 shadow-lg">
+                    <BrainCircuit className="w-6 h-6" />
+                  </div>
+
+                </div>
+
+                {/* BOTTOM CONTENT - TITLE ALWAYS VISIBLE */}
+                <div
+                  className="
+                    absolute bottom-0 left-0 right-0
+                    p-6 sm:p-7
+                    bg-gradient-to-t from-[#101814] via-[#101814]/95 to-[#101814]/65
+                    translate-y-0
+                    md:translate-y-[calc(100%-180px)]
+                    md:group-hover:translate-y-0
+                    md:group-focus-within:translate-y-0
+                    transition-transform duration-500 ease-out
+                  "
+                >
+
+                  <p className="text-[#A3F7D2] text-xs sm:text-sm font-bold tracking-[0.17em] mb-3">
+                    INTELLIGENT SEARCH / 01
+                  </p>
+
+                  <h3 className="font-serif text-[27px] sm:text-[32px] lg:text-[35px] font-medium text-white leading-tight">
+                    Make Your Expertise Visible Across AI Search.
+                  </h3>
+
+                  {/* DESCRIPTION - REVEALS ON HOVER */}
+                  <div
+                    className="
+                      overflow-hidden
+                      opacity-100 max-h-32 translate-y-0 mt-3
+                      md:opacity-0 md:max-h-0 md:translate-y-4 md:mt-0
+                      md:group-hover:opacity-100
+                      md:group-hover:max-h-32
+                      md:group-hover:translate-y-0
+                      md:group-hover:mt-3
+                      md:group-focus-within:opacity-100
+                      md:group-focus-within:max-h-32
+                      md:group-focus-within:translate-y-0
+                      md:group-focus-within:mt-3
+                      transition-all duration-500 ease-out
+                    "
+                  >
+                    <p className="text-[14px] sm:text-[15px] text-white/85 leading-[1.75]">
+                      Combine meaningful content, strong website
+                      structure, and topical authority to help AI
+                      systems better understand your brand and expertise.
+                    </p>
+                  </div>
+
+                  {/* MINT ACCENT LINE */}
+                  <div className="mt-4 w-12 h-[3px] bg-[#A3F7D2] transition-all duration-500 md:group-hover:w-20" />
+
+                </div>
+
+              </div>
+
+            </motion.div>
+
           </div>
+
         </div>
       </div>
     </section>

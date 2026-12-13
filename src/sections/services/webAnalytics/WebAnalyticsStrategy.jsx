@@ -1,309 +1,644 @@
+
 import React, { useEffect, useState } from "react";
 import {
   motion,
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Pause,
+  Play,
+} from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const slides = [
   {
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
-    alt: "Website analytics and performance dashboard",
-    label: "Real-Time Performance Dashboards",
+      "https://images.pexels.com/photos/7947954/pexels-photo-7947954.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Digital display showing multiple performance graphs and analytics charts",
+    label: "PERFORMANCE DASHBOARDS",
+    title: "Understand Your Website Performance.",
+    description:
+      "Monitor important website metrics, traffic patterns, and customer engagement through clear and accessible reporting.",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-    alt: "Digital marketing and website traffic analysis",
-    label: "Traffic & Campaign Attribution",
+      "https://images.pexels.com/photos/6476250/pexels-photo-6476250.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Digital marketing analytics and audience data displayed on a tablet",
+    label: "TRAFFIC & CAMPAIGN ATTRIBUTION",
+    title: "Discover Where Your Customers Come From.",
+    description:
+      "Understand which marketing channels contribute to website visits, customer enquiries, and valuable business opportunities.",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=85",
-    alt: "Business performance analysis and reporting",
-    label: "Conversion & Growth Reporting",
+      "https://images.pexels.com/photos/20142114/pexels-photo-20142114.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "Business performance analysis using a digital tablet and financial reports",
+    label: "CONVERSION & GROWTH REPORTING",
+    title: "Measure What Matters to Your Business.",
+    description:
+      "Connect customer actions with meaningful business goals and identify opportunities to improve your marketing performance.",
   },
+];
+
+const analyticsBenefits = [
+  "Understand your website traffic and customer behavior",
+  "Identify which marketing channels generate leads",
+  "Measure conversions and campaign performance",
+  "Make informed decisions using reliable analytics",
 ];
 
 const WebAnalyticsStrategy = () => {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  const reducedMotion = useReducedMotion();
+  const activeSlide = slides[current];
+
+  const isPlaying =
+    autoPlay && !hovered && !focused && !reducedMotion;
 
   const nextSlide = () => {
     setCurrent((prev) => (prev + 1) % slides.length);
   };
 
   const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setCurrent(
+      (prev) => (prev - 1 + slides.length) % slides.length
+    );
   };
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (!isPlaying) return;
 
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
     }, 4500);
 
-    return () => clearInterval(timer);
-  }, [current, paused, reduceMotion]);
+    return () => clearTimeout(timer);
+  }, [current, isPlaying]);
 
   return (
     <section
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-28"
-      style={{ backgroundColor: "#02040A" }}
+      id="web-analytics-strategy"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-20 sm:py-24 lg:py-28
+        border-b border-[#E5E5E5]
+      "
     >
-      {/* Subtle background ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded-full blur-3xl"
-        style={{
-          width: "520px",
-          height: "520px",
-          background:
-            "radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(2, 4, 10, 0) 70%)",
-        }}
-      />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          {/* Left Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-center">
+
+          {/* LEFT SIDE — EDITORIAL CONTENT */}
+
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+            initial={
+              reducedMotion
+                ? false
+                : { opacity: 0, x: -35 }
+            }
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5 min-w-0"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-                Web Analytics Services
-              </span>
+
+            {/* SECTION LABEL */}
+
+            <div className="flex items-center gap-3 mb-6">
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.17em] text-[#287A58]">
+                WEB ANALYTICS SERVICES
+              </p>
             </div>
 
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px] lg:leading-[1.12]">
+            {/* MAIN HEADING */}
+
+            <h2
+              style={headingFont}
+              className="
+                font-medium
+                text-[38px]
+                sm:text-[48px]
+                lg:text-[52px]
+                xl:text-[56px]
+                leading-[1.15]
+                tracking-[-0.035em]
+                text-[#151515]
+              "
+            >
               Turn Website Activity
-              <span className="block bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-400 bg-clip-text text-transparent">
-                Into Useful Business
-              </span>
-              <span className="block bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-400 bg-clip-text text-transparent">
-                Insights.
+
+              <span className="block mt-1 text-[#287A58]">
+                Into Meaningful Business Insights.
               </span>
             </h2>
 
-            <p className="mt-6 text-base leading-relaxed text-slate-400">
-              RankApex provides professional web analytics and consulting
-              services to help businesses understand website traffic, improve
-              data accuracy, and turn raw data into actionable insights.
+            {/* PRIMARY DESCRIPTION */}
+
+            <p className="mt-6 text-[17px] sm:text-[18px] lg:text-[19px] text-[#555555] leading-[1.85]">
+              Understanding your website goes beyond knowing
+              how many people visit it. You need to know where
+              your visitors come from, what they are looking for,
+              how they interact with your content, and which
+              actions contribute to your business goals.
             </p>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Our analytics specialists use Google Analytics 4, Google Tag
-              Manager, and advanced reporting tools to analyze customer
-              behavior, review historical data, and measure the effectiveness of
-              your marketing campaigns. We identify opportunities to improve
-              search engine performance, track meaningful conversions, and
-              support long-term business growth.
+            {/* SECONDARY DESCRIPTION */}
+
+            <p className="mt-4 text-[16px] sm:text-[17px] text-[#666666] leading-[1.85]">
+              Our web analytics specialists use Google Analytics 4,
+              Google Tag Manager, and advanced reporting tools
+              to transform website activity into meaningful
+              insights. We help you identify performance gaps,
+              understand customer behavior, and evaluate your
+              marketing investment.
             </p>
 
-            {/* Subtle tool tags */}
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {["Google Analytics 4", "Tag Manager", "Conversion Tracking"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300"
-                  >
-                    {item}
+            {/* BUSINESS BENEFITS */}
+
+            <ul className="mt-7 space-y-4">
+
+              {analyticsBenefits.map((benefit) => (
+                <li
+                  key={benefit}
+                  className="flex items-start gap-3"
+                >
+                  <Check
+                    aria-hidden="true"
+                    strokeWidth={2}
+                    className="w-5 h-5 mt-0.5 shrink-0 text-[#287A58]"
+                  />
+
+                  <span className="text-[15px] sm:text-[16px] text-[#444444] leading-[1.7]">
+                    {benefit}
                   </span>
-                )
-              )}
+                </li>
+              ))}
+
+            </ul>
+
+            {/* TOOLS & TECHNOLOGIES */}
+
+            <div className="mt-7 pt-6 border-t border-[#E5E5E5]">
+
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#287A58]">
+                TOOLS & TECHNOLOGIES
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
+
+                {[
+                  "Google Analytics 4",
+                  "Tag Manager",
+                  "Conversion Tracking",
+                ].map((item, index) => (
+
+                  <React.Fragment key={item}>
+
+                    <span className="text-[14px] sm:text-[15px] font-medium text-[#555555]">
+                      {item}
+                    </span>
+
+                    {index !== 2 && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[#65C99F]"
+                      />
+                    )}
+
+                  </React.Fragment>
+
+                ))}
+
+              </div>
             </div>
+
           </motion.div>
 
-          {/* Right Laptop Slider */}
+          {/* RIGHT SIDE — LAPTOP IMAGE SLIDER */}
+
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, x: 24 }}
+            initial={
+              reducedMotion
+                ? false
+                : { opacity: 0, x: 35 }
+            }
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocusCapture={() => setPaused(true)}
+            transition={{
+              duration: reducedMotion ? 0 : 0.8,
+              ease: smoothEase,
+            }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocusCapture={() => setFocused(true)}
             onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setPaused(false);
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget
+                )
+              ) {
+                setFocused(false);
               }
             }}
-            className="relative mx-auto w-full max-w-2xl lg:col-span-7"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Web analytics reporting examples"
+            className="lg:col-span-7 relative w-full min-w-0"
           >
-            <div className="relative px-4 sm:px-12">
-              {/* Previous Button */}
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label="Previous image"
-                className="absolute left-0 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-900/80 text-slate-300 backdrop-blur-md transition-all hover:border-blue-500/50 hover:bg-blue-500/20 hover:text-white sm:h-10 sm:w-10"
+
+            {/* SLIDER TOP LABEL */}
+
+            <div className="flex items-center justify-between gap-4 mb-7">
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#287A58]">
+                ANALYTICS IN ACTION
+              </p>
+
+              <span className="text-sm font-medium text-[#777777] tabular-nums shrink-0">
+                {String(current + 1).padStart(2, "0")}
+                {" / "}
+                {String(slides.length).padStart(2, "0")}
+              </span>
+
+            </div>
+
+            {/* SILVER LAPTOP MOCKUP */}
+
+            <div className="relative w-full mx-auto max-w-[700px]">
+
+              {/* LAPTOP SCREEN OUTER FRAME */}
+
+              <div
+                className="
+                  relative mx-auto
+                  w-[94%]
+                  rounded-t-[15px]
+                  sm:rounded-t-[22px]
+                  bg-[#202522]
+                  border border-[#363C38]
+                  px-2 pb-2 pt-3
+                  sm:px-3 sm:pb-3 sm:pt-5
+                  shadow-[0_12px_35px_rgba(0,0,0,0.10)]
+                "
               >
-                <ChevronLeft size={20} strokeWidth={1.8} />
-              </button>
 
-              {/* Laptop Mockup */}
-              <div className="relative mx-auto w-full max-w-xl">
-                {/* Glow behind laptop */}
-                <div
+                {/* WEBCAM */}
+
+                <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-3xl opacity-40 blur-2xl"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.35), transparent 70%)",
-                  }}
+                  className="
+                    absolute top-1 sm:top-2 left-1/2
+                    -translate-x-1/2
+                    w-[5px] h-[5px]
+                    rounded-full bg-[#626B65]
+                  "
                 />
 
-                {/* Screen Outer Lid */}
+                {/* LAPTOP DISPLAY — 16:10 RATIO */}
+
                 <div
-                  className="relative mx-auto rounded-t-2xl border p-2.5 pb-3 pt-4 sm:p-3.5 sm:pb-4 sm:pt-5"
-                  style={{
-                    width: "92%",
-                    backgroundColor: "#14161b",
-                    borderColor: "#353942",
-                    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
-                  }}
+                  className="
+                    relative
+                    w-full aspect-[16/10]
+                    overflow-hidden
+                    rounded-[4px]
+                    bg-[#E9EEEB]
+                  "
                 >
-                  {/* Webcam */}
-                  <span
-                    className="absolute left-1/2 top-1.5 -translate-x-1/2 rounded-full"
-                    style={{
-                      width: "6px",
-                      height: "6px",
-                      backgroundColor: "#2e333d",
-                      boxShadow: "inset 0 0 2px rgba(59,130,246,0.6)",
-                    }}
-                  />
 
-                  {/* Screen Display (16:10 guaranteed ratio) */}
-                  <div
-                    className="relative w-full overflow-hidden rounded"
-                    style={{ backgroundColor: "#0B1019" }}
-                  >
-                    {/* Aspect ratio spacer: 10 / 16 = 62.5% */}
-                    <div className="w-full" style={{ paddingTop: "62.5%" }} />
+                  <AnimatePresence initial={false} mode="sync">
 
-                    <AnimatePresence initial={false} mode="sync">
-                      <motion.img
-                        key={current}
-                        src={slides[current].image}
-                        alt={slides[current].alt}
-                        initial={{ opacity: reduceMotion ? 1 : 0, scale: 1.02 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: reduceMotion ? 0 : 0.55 }}
-                        draggable={false}
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                    </AnimatePresence>
-
-                    {/* Subtle dark gradient + slide caption badge */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-3 sm:p-4">
-                      <span className="inline-block rounded-md border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-sm sm:text-xs">
-                        {slides[current].label}
-                      </span>
-                    </div>
-
-                    {/* Screen Glass Reflection */}
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 45%)",
+                    <motion.img
+                      key={activeSlide.image}
+                      src={activeSlide.image}
+                      alt={activeSlide.alt}
+                      initial={{
+                        opacity: reducedMotion ? 1 : 0,
+                        scale: reducedMotion ? 1 : 1.03,
                       }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{
+                        duration: reducedMotion ? 0 : 0.65,
+                        ease: smoothEase,
+                      }}
+                      loading="lazy"
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className="
+                        absolute inset-0
+                        w-full h-full
+                        object-cover object-center
+                      "
                     />
-                  </div>
+
+                  </AnimatePresence>
+
                 </div>
 
-                {/* Laptop Hinge / Keyboard Lip */}
-                <div
-                  className="relative w-full rounded-t-sm"
-                  style={{
-                    height: "11px",
-                    background:
-                      "linear-gradient(180deg, #d1d5db 0%, #9ca3af 50%, #6b7280 100%)",
-                  }}
-                >
-                  {/* Opening Notch */}
-                  <div
-                    className="absolute left-1/2 top-0 -translate-x-1/2 rounded-b-md"
-                    style={{
-                      width: "16%",
-                      height: "5px",
-                      backgroundColor: "#6b7280",
-                    }}
-                  />
-                </div>
-
-                {/* Bottom Chassis */}
-                <div
-                  className="mx-auto w-full rounded-b-full"
-                  style={{
-                    height: "8px",
-                    background:
-                      "linear-gradient(180deg, #717680 0%, #272a30 100%)",
-                  }}
-                />
-
-                {/* Ground Shadow */}
-                <div
-                  className="mx-auto mt-1 rounded-full blur-md"
-                  style={{
-                    width: "84%",
-                    height: "14px",
-                    backgroundColor: "rgba(0, 0, 0, 0.7)",
-                  }}
-                />
               </div>
 
-              {/* Next Button */}
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next image"
-                className="absolute right-0 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-slate-900/80 text-slate-300 backdrop-blur-md transition-all hover:border-blue-500/50 hover:bg-blue-500/20 hover:text-white sm:h-10 sm:w-10"
+              {/* LAPTOP KEYBOARD EDGE */}
+
+              <div
+                aria-hidden="true"
+                className="relative w-full h-[10px] sm:h-[13px] rounded-t-sm"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #E5E7E6 0%, #B8BFBB 100%)",
+                }}
               >
-                <ChevronRight size={20} strokeWidth={1.8} />
-              </button>
-            </div>
 
-            {/* Slider Indicators */}
-            <div className="mt-6 flex items-center justify-center gap-2">
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.image}
-                  type="button"
-                  onClick={() => setCurrent(index)}
-                  aria-label={`Show slide ${index + 1}`}
-                  aria-pressed={current === index}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    current === index
-                      ? "w-7 bg-blue-500 shadow-sm shadow-blue-500/50"
-                      : "w-2 bg-slate-700 hover:bg-slate-500"
-                  }`}
+                <div
+                  className="
+                    absolute left-1/2 top-0
+                    -translate-x-1/2
+                    w-[17%]
+                    h-[4px] sm:h-[5px]
+                    rounded-b-md
+                    bg-[#929A95]
+                  "
                 />
-              ))}
+
+              </div>
+
+              {/* LAPTOP BOTTOM CHASSIS */}
+
+              <div
+                aria-hidden="true"
+                className="w-full h-[7px] sm:h-[9px] rounded-b-[100%]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #A1AAA4 0%, #D4D9D6 100%)",
+                }}
+              />
+
+              {/* SOFT GROUND SHADOW */}
+
+              <div
+                aria-hidden="true"
+                className="
+                  mx-auto mt-2
+                  w-[85%] h-[10px]
+                  rounded-full
+                  bg-black/10 blur-md
+                "
+              />
+
             </div>
 
-            <button
-              type="button"
-              onClick={() => setPaused((prev) => !prev)}
-              className="sr-only focus:not-sr-only mx-auto mt-2 block text-xs text-slate-400"
+            {/* SLIDE DESCRIPTION */}
+
+            <div
+              aria-live={isPlaying ? "off" : "polite"}
+              className="
+                mt-8
+                min-h-[200px]
+                sm:min-h-[175px]
+                lg:min-h-[205px]
+                xl:min-h-[180px]
+              "
             >
-              {paused ? "Play slideshow" : "Pause slideshow"}
-            </button>
+
+              <AnimatePresence mode="wait" initial={false}>
+
+                <motion.div
+                  key={activeSlide.label}
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    y: reducedMotion ? 0 : 10,
+                  }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{
+                    opacity: 0,
+                    y: reducedMotion ? 0 : -8,
+                  }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.25,
+                    ease: smoothEase,
+                  }}
+                >
+
+                  {/* CATEGORY */}
+
+                  <div className="flex items-center gap-3">
+
+                    <span className="w-7 h-[2px] bg-[#A3F7D2] shrink-0" />
+
+                    <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.13em] text-[#287A58]">
+                      {activeSlide.label}
+                    </p>
+
+                  </div>
+
+                  {/* SLIDE HEADING */}
+
+                  <h3
+                    style={headingFont}
+                    className="
+                      mt-3
+                      font-medium
+                      text-[27px]
+                      sm:text-[32px]
+                      lg:text-[34px]
+                      leading-[1.25]
+                      tracking-tight
+                      text-[#151515]
+                    "
+                  >
+                    {activeSlide.title}
+                  </h3>
+
+                  {/* SLIDE DESCRIPTION */}
+
+                  <p className="mt-3 text-[16px] sm:text-[17px] text-[#666666] leading-[1.8]">
+                    {activeSlide.description}
+                  </p>
+
+                </motion.div>
+
+              </AnimatePresence>
+
+            </div>
+
+            {/* SLIDER CONTROLS */}
+
+            <div className="mt-5 pt-5 border-t border-[#E5E5E5] flex items-center justify-between gap-4">
+
+              {/* PAGINATION DOTS */}
+
+              <div className="flex items-center gap-2">
+
+                {slides.map((slide, index) => (
+
+                  <button
+                    key={slide.image}
+                    type="button"
+                    onClick={() => setCurrent(index)}
+                    aria-label={`Show slide ${index + 1}`}
+                    aria-current={
+                      current === index ? "true" : undefined
+                    }
+                    className="
+                      h-8 px-1
+                      flex items-center justify-center
+                      rounded
+                      cursor-pointer
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-[#287A58]
+                    "
+                  >
+
+                    <span
+                      className={`
+                        block h-2 rounded-full
+                        transition-all duration-300
+                        ${
+                          current === index
+                            ? "w-9 bg-[#287A58]"
+                            : "w-2 bg-[#D5D5D5] hover:bg-[#A3F7D2]"
+                        }
+                      `}
+                    />
+
+                  </button>
+
+                ))}
+
+              </div>
+
+              {/* NAVIGATION BUTTONS */}
+
+              <div className="flex items-center gap-2 sm:gap-3">
+
+                {/* PLAY / PAUSE */}
+
+                {!reducedMotion && (
+
+                  <button
+                    type="button"
+                    onClick={() => setAutoPlay((prev) => !prev)}
+                    aria-label={
+                      autoPlay
+                        ? "Pause slideshow"
+                        : "Enable automatic slideshow"
+                    }
+                    className="
+                      w-10 h-10
+                      flex items-center justify-center
+                      rounded-full
+                      text-[#287A58]
+                      hover:bg-[#E9FBF3]
+                      transition-colors duration-300
+                      cursor-pointer
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-[#287A58]
+                    "
+                  >
+
+                    {autoPlay ? (
+                      <Pause size={17} strokeWidth={1.8} />
+                    ) : (
+                      <Play size={17} strokeWidth={1.8} />
+                    )}
+
+                  </button>
+
+                )}
+
+                {/* PREVIOUS BUTTON */}
+
+                <motion.button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous analytics slide"
+                  whileTap={{
+                    scale: reducedMotion ? 1 : 0.95,
+                  }}
+                  className="
+                    w-11 h-11 sm:w-12 sm:h-12
+                    rounded-full
+                    border border-[#E5E5E5]
+                    bg-white
+                    text-[#287A58]
+                    hover:bg-[#E9FBF3]
+                    hover:border-[#A3F7D2]
+                    flex items-center justify-center
+                    transition-colors duration-300
+                    cursor-pointer
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                  "
+                >
+                  <ChevronLeft size={20} strokeWidth={1.8} />
+                </motion.button>
+
+                {/* NEXT BUTTON */}
+
+                <motion.button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next analytics slide"
+                  whileTap={{
+                    scale: reducedMotion ? 1 : 0.95,
+                  }}
+                  className="
+                    w-11 h-11 sm:w-12 sm:h-12
+                    rounded-full
+                    bg-[#A3F7D2]
+                    border border-[#A3F7D2]
+                    text-[#151515]
+                    hover:bg-[#82E8BC]
+                    hover:border-[#82E8BC]
+                    flex items-center justify-center
+                    transition-colors duration-300
+                    cursor-pointer
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                  "
+                >
+                  <ChevronRight size={20} strokeWidth={1.8} />
+                </motion.button>
+
+              </div>
+
+            </div>
+
           </motion.div>
+
         </div>
+
       </div>
+
     </section>
   );
 };

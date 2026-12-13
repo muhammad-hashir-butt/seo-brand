@@ -1,44 +1,64 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import {
+  Search,
+  Target,
+  FilePenLine,
+  Wallet,
+  ChartNoAxesCombined,
+  Settings2,
+  ArrowRight,
+} from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const managementServices = [
   {
     number: "01",
+    icon: Search,
     title: "Campaign Research & Planning",
     description:
-      "We begin by understanding your business, target market, competitors, and advertising objectives. This helps us develop a campaign structure that aligns with customer demand and your available marketing budget.",
+      "We analyze your business, competitors, target audience, and advertising goals to develop a campaign strategy aligned with your budget.",
   },
   {
     number: "02",
+    icon: Target,
     title: "Keyword & Audience Strategy",
     description:
-      "We identify commercially relevant keywords, analyze search intent, refine audience targeting, and manage negative keywords to help your advertisements reach the right potential customers.",
+      "Identify commercially relevant keywords, refine audience targeting, and manage negative keywords to reach potential customers.",
   },
   {
     number: "03",
-    title: "Ad Copy & Landing Page Alignment",
+    icon: FilePenLine,
+    title: "Ad Copy & Landing Pages",
     description:
-      "We develop compelling ad headlines and descriptions that communicate your business value. Landing page recommendations help maintain consistency between the advertisement and the customer's website experience.",
+      "Create compelling advertisements and align landing page messaging to deliver a consistent, relevant customer experience.",
   },
   {
     number: "04",
+    icon: Wallet,
     title: "Budget & Bid Management",
     description:
-      "We allocate advertising budgets according to campaign objectives, keyword opportunities, and performance data. Ongoing bidding adjustments help prioritize valuable traffic and reduce unnecessary expenditure.",
+      "Allocate advertising budgets strategically and refine bidding decisions to prioritize valuable traffic and reduce unnecessary spending.",
   },
   {
     number: "05",
+    icon: ChartNoAxesCombined,
     title: "Conversion Tracking & Reporting",
     description:
-      "We configure and monitor relevant conversion actions, including phone calls, form submissions, appointment bookings, and online purchases. Clear reporting helps you understand how your advertising investment is performing.",
+      "Measure enquiries, phone calls, bookings, and purchases through meaningful conversion tracking and transparent performance reports.",
   },
   {
     number: "06",
+    icon: Settings2,
     title: "Continuous Campaign Optimization",
     description:
-      "We regularly evaluate search terms, ad performance, audience behavior, and conversion data. Through ongoing testing and refinement, we identify opportunities to improve campaign efficiency and support sustainable business growth.",
+      "Regularly review campaign performance, search terms, and conversion data to identify opportunities for further improvement.",
   },
 ];
 
@@ -47,196 +67,276 @@ const performanceMetrics = [
     name: "CPC",
     title: "Cost Per Click",
     description:
-      "The average amount spent for each advertisement click.",
+      "Understand the average amount you spend for each advertisement click.",
   },
   {
     name: "CTR",
     title: "Click-Through Rate",
     description:
-      "The percentage of ad impressions that result in clicks.",
+      "Measure how often people click your ads after seeing them.",
   },
   {
     name: "CPA",
     title: "Cost Per Acquisition",
     description:
-      "The average advertising cost of generating a defined conversion.",
+      "Evaluate the average advertising cost of generating a defined conversion.",
   },
   {
     name: "ROAS",
     title: "Return on Ad Spend",
     description:
-      "Revenue attributed to advertising compared with campaign spend.",
+      "Compare revenue attributed to your advertising with campaign spending.",
   },
 ];
-
-const ease = [0.22, 1, 0.36, 1];
 
 const GoogleAdsStrategy = () => {
   const reducedMotion = useReducedMotion();
 
+  const getTransition = (delay = 0, duration = 0.65) => ({
+    duration: reducedMotion ? 0 : duration,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
+
   return (
     <section
       id="google-ads-strategy"
-      className="ppc-strategy"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20 border-b border-[#E5E5E5]"
     >
-      <div className="ppc-strategy-container">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
-        <div className="ppc-strategy-layout">
+        {/* MAIN STRATEGY LAYOUT */}
 
-          {/* Left introductory content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
+
+          {/* LEFT SIDE — STRATEGY INTRODUCTION */}
+
           <motion.div
             initial={
               reducedMotion
                 ? false
-                : { opacity: 0, x: -24 }
+                : { opacity: 0, x: -30 }
             }
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease }}
-            className="ppc-strategy-intro"
+            transition={getTransition()}
+            className="lg:col-span-4 min-w-0"
           >
-            <div className="ppc-strategy-eyebrow">
-              <span />
-              Our Approach to PPC
+            {/* SECTION LABEL */}
+
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#287A58]">
+                OUR APPROACH TO PPC
+              </p>
             </div>
 
-            <h2 className="ppc-strategy-heading">
-              More Than Just
-              <br />
-              Managing Ads.
-              <span>Managing Your Growth.</span>
+            {/* MAIN HEADING */}
+
+            <h2
+              style={headingFont}
+              className="font-medium text-[36px] sm:text-[46px] lg:text-[46px] xl:text-[52px] leading-[1.15] tracking-[-0.035em] text-[#151515]"
+            >
+              More Than Just Managing Ads.
+
+              <span className="block mt-2 text-[#287A58]">
+                Managing Your Growth.
+              </span>
             </h2>
 
-            <p className="ppc-strategy-lead">
-              Successful paid advertising is not simply about
-              increasing website traffic. It is about reaching
-              the right audience, understanding customer intent,
-              and connecting every advertising decision with
-              meaningful business objectives.
+            {/* INTRODUCTION */}
+
+            <p className="mt-5 text-[17px] sm:text-[18px] text-[#555555] leading-[1.8]">
+              Successful advertising is about reaching the
+              right people, understanding customer intent,
+              and connecting your advertising investment
+              with meaningful business objectives.
             </p>
 
-            <p className="ppc-strategy-description">
-              At RankApex, we provide comprehensive Google Ads
-              and PPC management services designed around your
-              business requirements. From developing your initial
-              campaign strategy to managing keywords, budgets,
-              bidding, and conversion tracking, we focus on
-              creating a more accountable and efficient
-              advertising experience.
+            <p className="mt-4 text-[16px] sm:text-[17px] text-[#666666] leading-[1.8]">
+              From campaign planning and keyword research
+              to budget management and conversion tracking,
+              we manage the important elements of your
+              Google Ads campaigns with a focus on efficiency
+              and measurable performance.
             </p>
 
-            <p className="ppc-strategy-description">
-              Whether your goal is generating qualified leads,
-              increasing online sales, promoting local services,
-              or expanding brand visibility, our approach brings
-              together strategic planning and ongoing performance
-              analysis to support your marketing objectives.
-            </p>
+            {/* EDITORIAL HIGHLIGHT */}
 
-            <div className="ppc-strategy-note">
-              <h3>
-                Better decisions begin with better data.
+            <div className="mt-6 border-l-[3px] border-[#A3F7D2] pl-5 py-1">
+
+              <h3
+                style={headingFont}
+                className="text-[23px] sm:text-[25px] font-medium text-[#287A58] leading-[1.35]"
+              >
+                Better Decisions Begin With Better Data.
               </h3>
 
-              <p>
-                Understand where your advertising budget goes,
-                which campaigns contribute to conversions,
-                and where opportunities for improvement exist.
+              <p className="mt-2 text-[15px] sm:text-[16px] text-[#666666] leading-[1.75]">
+                Understand where your budget goes and which
+                campaigns contribute to your business goals.
               </p>
 
-              <a
-                href="/#contact"
-                className="ppc-strategy-link"
-              >
-                Discuss Your Advertising Goals
-
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={1.7}
-                />
-              </a>
             </div>
+
+            {/* CONTACT BUTTON */}
+
+            <motion.a
+              href="/#contact"
+              whileHover={{ y: reducedMotion ? 0 : -3 }}
+              whileTap={{ scale: reducedMotion ? 1 : 0.98 }}
+              className="group mt-7 inline-flex items-center justify-center gap-3 rounded-xl bg-[#A3F7D2] hover:bg-[#82E8BC] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#151515] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#287A58] focus-visible:ring-offset-4"
+            >
+              Discuss Your Advertising Goals
+
+              <ArrowRight
+                aria-hidden="true"
+                strokeWidth={1.8}
+                className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
+              />
+            </motion.a>
 
           </motion.div>
 
-          {/* Right service information */}
-          <div className="ppc-strategy-details">
+          {/* RIGHT SIDE — SIX MANAGEMENT SERVICES */}
 
-            <div className="ppc-strategy-list-header">
-              <span>What We Manage</span>
-              <span>01 — 06</span>
+          <div className="lg:col-span-8 min-w-0">
+
+            {/* SERVICE GRID HEADER */}
+
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#287A58]">
+                WHAT WE MANAGE
+              </p>
+
+              <span className="text-[13px] font-medium tabular-nums text-[#777777]">
+                01 — 06
+              </span>
+
             </div>
 
-            {managementServices.map((service, index) => (
-              <motion.article
-                key={service.number}
-                initial={
-                  reducedMotion
-                    ? false
-                    : { opacity: 0, y: 18 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.55,
-                  delay: reducedMotion ? 0 : index * 0.07,
-                  ease,
-                }}
-                className="ppc-strategy-item"
-              >
+            {/* COMPACT 2 × 3 GRID */}
 
-                <span className="ppc-strategy-number">
-                  {service.number}.
-                </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 lg:gap-x-9 items-stretch">
 
-                <div className="ppc-strategy-item-content">
+              {managementServices.map((service, index) => {
+                const Icon = service.icon;
 
-                  <h3>{service.title}</h3>
+                return (
+                  <motion.article
+                    key={service.number}
+                    initial={
+                      reducedMotion
+                        ? false
+                        : { opacity: 0, y: 18 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={getTransition(index * 0.07)}
+                    className="group relative min-w-0 h-full flex flex-col py-5 sm:py-6 border-b border-[#E5E5E5]"
+                  >
 
-                  <p>{service.description}</p>
+                    {/* ICON & NUMBER */}
 
-                </div>
+                    <div className="flex items-center justify-between gap-4 mb-4">
 
-                <ArrowUpRight
-                  size={19}
-                  strokeWidth={1.5}
-                  className="ppc-strategy-item-arrow"
-                  aria-hidden="true"
-                />
+                      <div className="w-12 h-12 rounded-xl bg-[#E9FBF3] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#A3F7D2]">
 
-              </motion.article>
-            ))}
+                        <Icon
+                          aria-hidden="true"
+                          strokeWidth={1.6}
+                          className="w-6 h-6 text-[#287A58]"
+                        />
+
+                      </div>
+
+                      <span
+                        style={headingFont}
+                        className="text-[25px] font-medium tabular-nums text-[#287A58]"
+                      >
+                        {service.number}
+                      </span>
+
+                    </div>
+
+                    {/* SERVICE HEADING */}
+
+                    <h3
+                      style={headingFont}
+                      className="font-medium text-[23px] sm:text-[24px] xl:text-[26px] leading-[1.3] tracking-tight text-[#151515] sm:min-h-[2.6em] transition-colors duration-300 group-hover:text-[#287A58]"
+                    >
+                      {service.title}
+                    </h3>
+
+                    {/* SERVICE DESCRIPTION */}
+
+                    <p className="mt-2 text-[15px] sm:text-[16px] text-[#666666] leading-[1.75]">
+                      {service.description}
+                    </p>
+
+                    {/* HOVER ACCENT LINE */}
+
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-[#A3F7D2] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 motion-reduce:transition-none"
+                    />
+
+                  </motion.article>
+                );
+              })}
+
+            </div>
 
           </div>
+
         </div>
 
-        {/* Important PPC performance metrics */}
+        {/* PERFORMANCE MEASUREMENT STRIP */}
+
         <motion.div
           initial={
             reducedMotion
               ? false
-              : { opacity: 0, y: 22 }
+              : { opacity: 0, y: 20 }
           }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease }}
-          className="ppc-strategy-metrics"
+          transition={getTransition()}
+          className="mt-10 sm:mt-12 rounded-[18px] bg-[#E9FBF3] px-5 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9"
         >
 
-          <div className="ppc-metrics-heading">
-            <div>
-              <span>PERFORMANCE MEASUREMENT</span>
+          {/* METRICS HEADER */}
 
-              <h3>Understanding the Metrics That Matter.</h3>
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-6 border-b border-[#C6E7D7]">
+
+            <div className="min-w-0">
+
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#287A58]">
+                PERFORMANCE MEASUREMENT
+              </p>
+
+              <h3
+                style={headingFont}
+                className="mt-2 text-[28px] sm:text-[34px] lg:text-[38px] font-medium leading-[1.25] tracking-tight text-[#151515]"
+              >
+                Understanding the Metrics That Matter.
+              </h3>
+
             </div>
 
-            <p>
-              Clear measurement helps us evaluate your
-              campaigns and make informed optimization decisions.
+            <p className="lg:max-w-[330px] text-[15px] sm:text-[16px] text-[#555555] leading-[1.75]">
+              Clear measurement helps us evaluate campaign
+              performance and make informed advertising decisions.
             </p>
+
           </div>
 
-          <div className="ppc-metrics-grid">
+          {/* FOUR KEY PERFORMANCE METRICS */}
+
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-y-7">
 
             {performanceMetrics.map((metric, index) => (
               <motion.article
@@ -248,21 +348,46 @@ const GoogleAdsStrategy = () => {
                 }
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: reducedMotion ? 0 : index * 0.1,
-                  ease,
-                }}
-                className="ppc-metric"
+                transition={getTransition(index * 0.08, 0.5)}
+                className={`
+                  group min-w-0
+                  ${
+                    index % 2 === 0
+                      ? "pr-4 sm:pr-6"
+                      : "pl-4 sm:pl-6 border-l border-[#C6E7D7]"
+                  }
+                  ${
+                    index === 2
+                      ? "lg:border-l lg:border-[#C6E7D7] lg:pl-6"
+                      : ""
+                  }
+                  ${index !== 3 ? "lg:pr-6" : ""}
+                `}
               >
 
-                <span className="ppc-metric-name">
+                {/* METRIC ABBREVIATION */}
+
+                <span
+                  style={headingFont}
+                  className="block text-[36px] sm:text-[42px] lg:text-[46px] font-medium leading-none tracking-tight text-[#287A58] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none"
+                >
                   {metric.name}
                 </span>
 
-                <h4>{metric.title}</h4>
+                {/* METRIC FULL NAME */}
 
-                <p>{metric.description}</p>
+                <h4
+                  style={headingFont}
+                  className="mt-3 text-[19px] sm:text-[21px] lg:text-[23px] font-medium text-[#151515] leading-[1.35]"
+                >
+                  {metric.title}
+                </h4>
+
+                {/* METRIC DESCRIPTION */}
+
+                <p className="mt-2 text-[14px] sm:text-[15px] text-[#555555] leading-[1.7]">
+                  {metric.description}
+                </p>
 
               </motion.article>
             ))}
@@ -272,480 +397,6 @@ const GoogleAdsStrategy = () => {
         </motion.div>
 
       </div>
-
-      <style>{`
-        .ppc-strategy {
-          position: relative;
-          overflow: hidden;
-          padding: 95px 0;
-          background: #02040A;
-          color: #FFFFFF;
-        }
-
-        .ppc-strategy * {
-          box-sizing: border-box;
-        }
-
-        .ppc-strategy-container {
-          width: 100%;
-          max-width: 1280px;
-          margin: 0 auto;
-          padding: 0 32px;
-        }
-
-        .ppc-strategy-layout {
-          display: grid;
-          grid-template-columns:
-            minmax(0, 0.9fr)
-            minmax(0, 1.1fr);
-          align-items: start;
-          gap: 80px;
-        }
-
-        /* Introduction */
-
-        .ppc-strategy-intro {
-          min-width: 0;
-          padding-top: 8px;
-        }
-
-        .ppc-strategy-eyebrow {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          color: #5084E8;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-        }
-
-        .ppc-strategy-eyebrow > span {
-          width: 28px;
-          height: 1px;
-          background: #5084E8;
-        }
-
-        .ppc-strategy-heading {
-          margin: 22px 0 0;
-          color: #FFFFFF;
-          font-size: clamp(32px, 3.5vw, 48px);
-          font-weight: 600;
-          line-height: 1.17;
-          letter-spacing: -1.4px;
-        }
-
-        .ppc-strategy-heading > span {
-          display: block;
-          margin-top: 6px;
-          color: #5084E8;
-        }
-
-        .ppc-strategy-lead {
-          margin: 25px 0 0;
-          color: #CBD5E1;
-          font-size: 16px;
-          line-height: 1.85;
-        }
-
-        .ppc-strategy-description {
-          margin: 19px 0 0;
-          color: #94A3B8;
-          font-size: 15px;
-          line-height: 1.85;
-        }
-
-        /* Supporting information */
-
-        .ppc-strategy-note {
-          margin-top: 32px;
-          padding: 25px 0 0 20px;
-          border-left: 2px solid #5084E8;
-        }
-
-        .ppc-strategy-note h3 {
-          color: #F1F5F9;
-          font-size: 20px;
-          line-height: 1.4;
-          font-weight: 600;
-          margin: 0;
-        }
-
-        .ppc-strategy-note p {
-          color: #94A3B8;
-          font-size: 14px;
-          line-height: 1.8;
-          margin: 13px 0 0;
-        }
-
-        .ppc-strategy-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 12px;
-          color: #6095F5;
-          font-size: 14px;
-          font-weight: 500;
-          text-decoration: none;
-          margin-top: 20px;
-          transition: color 0.25s ease;
-        }
-
-        .ppc-strategy-link svg {
-          flex-shrink: 0;
-          transition: transform 0.25s ease;
-        }
-
-        .ppc-strategy-link:hover {
-          color: #93B9FF;
-        }
-
-        .ppc-strategy-link:hover svg {
-          transform: translate(3px, -3px);
-        }
-
-        .ppc-strategy-link:focus-visible {
-          outline: 2px solid #6095F5;
-          outline-offset: 5px;
-        }
-
-        /* Right service information */
-
-        .ppc-strategy-details {
-          min-width: 0;
-        }
-
-        .ppc-strategy-list-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 15px;
-          padding: 0 0 17px;
-          border-bottom: 1px solid #28313E;
-          color: #64748B;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 1px;
-          text-transform: uppercase;
-        }
-
-        .ppc-strategy-item {
-          position: relative;
-          display: grid;
-          grid-template-columns: 34px minmax(0, 1fr) 20px;
-          align-items: start;
-          gap: 18px;
-          padding: 23px 10px 23px 0;
-          border-bottom: 1px solid #222B38;
-          transition: background-color 0.3s ease;
-        }
-
-        .ppc-strategy-item:hover {
-          background: rgba(80, 132, 232, 0.035);
-        }
-
-        .ppc-strategy-number {
-          color: #5084E8;
-          font-size: 15px;
-          font-weight: 500;
-          line-height: 1.5;
-          padding-top: 1px;
-        }
-
-        .ppc-strategy-item-content {
-          min-width: 0;
-        }
-
-        .ppc-strategy-item-content h3 {
-          color: #F1F5F9;
-          font-size: 19px;
-          font-weight: 600;
-          letter-spacing: -0.3px;
-          line-height: 1.45;
-          margin: 0;
-          transition: color 0.25s ease;
-        }
-
-        .ppc-strategy-item-content p {
-          color: #94A3B8;
-          font-size: 14px;
-          line-height: 1.8;
-          margin: 10px 0 0;
-        }
-
-        .ppc-strategy-item-arrow {
-          color: #475569;
-          margin-top: 4px;
-          transition:
-            color 0.25s ease,
-            transform 0.25s ease;
-        }
-
-        .ppc-strategy-item:hover h3 {
-          color: #93B9FF;
-        }
-
-        .ppc-strategy-item:hover
-        .ppc-strategy-item-arrow {
-          color: #6095F5;
-          transform: translate(2px, -2px);
-        }
-
-        /* Metrics section */
-
-        .ppc-strategy-metrics {
-          margin-top: 70px;
-          padding: 32px;
-          border: 1px solid #263142;
-          border-radius: 10px;
-          background: #080D16;
-        }
-
-        .ppc-metrics-heading {
-          display: flex;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 30px;
-          padding-bottom: 26px;
-          border-bottom: 1px solid #263142;
-        }
-
-        .ppc-metrics-heading > div > span {
-          color: #5084E8;
-          font-size: 10px;
-          font-weight: 600;
-          letter-spacing: 1.3px;
-        }
-
-        .ppc-metrics-heading h3 {
-          color: #FFFFFF;
-          font-size: 24px;
-          font-weight: 600;
-          letter-spacing: -0.5px;
-          line-height: 1.35;
-          margin: 12px 0 0;
-        }
-
-        .ppc-metrics-heading > p {
-          max-width: 350px;
-          color: #94A3B8;
-          font-size: 13px;
-          line-height: 1.75;
-          margin: 0;
-        }
-
-        .ppc-metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          margin-top: 28px;
-        }
-
-        .ppc-metric {
-          min-width: 0;
-          padding: 4px 24px;
-          border-left: 1px solid #263142;
-        }
-
-        .ppc-metric:first-child {
-          border-left: none;
-          padding-left: 0;
-        }
-
-        .ppc-metric:last-child {
-          padding-right: 0;
-        }
-
-        .ppc-metric-name {
-          display: inline-block;
-          color: #5084E8;
-          font-size: 38px;
-          font-weight: 600;
-          letter-spacing: -1.5px;
-          line-height: 1.2;
-          transition: color 0.25s ease;
-        }
-
-        .ppc-metric:hover .ppc-metric-name {
-          color: #93B9FF;
-        }
-
-        .ppc-metric h4 {
-          margin: 13px 0 0;
-          color: #E2E8F0;
-          font-size: 15px;
-          font-weight: 600;
-          line-height: 1.5;
-        }
-
-        .ppc-metric p {
-          color: #94A3B8;
-          font-size: 13px;
-          line-height: 1.75;
-          margin: 9px 0 0;
-        }
-
-        /* Large desktop */
-
-        @media (min-width: 1440px) {
-          .ppc-strategy-container {
-            max-width: 1440px;
-            padding: 0 40px;
-          }
-
-          .ppc-strategy-layout {
-            gap: 95px;
-          }
-
-          .ppc-strategy-heading {
-            font-size: 52px;
-          }
-
-          .ppc-strategy-item-content h3 {
-            font-size: 21px;
-          }
-
-          .ppc-strategy-item-content p {
-            font-size: 15px;
-          }
-        }
-
-        /* Tablet */
-
-        @media (max-width: 1050px) {
-          .ppc-strategy-layout {
-            gap: 40px;
-          }
-
-          .ppc-strategy-item {
-            grid-template-columns:
-              25px minmax(0, 1fr) 17px;
-            gap: 12px;
-          }
-
-          .ppc-strategy-item-content h3 {
-            font-size: 17px;
-          }
-
-          .ppc-metric {
-            padding: 4px 16px;
-          }
-
-          .ppc-metric-name {
-            font-size: 32px;
-          }
-        }
-
-        @media (max-width: 850px) {
-          .ppc-strategy {
-            padding: 65px 0;
-          }
-
-          .ppc-strategy-container {
-            padding: 0 24px;
-          }
-
-          .ppc-strategy-layout {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 45px;
-          }
-
-          .ppc-strategy-intro {
-            max-width: 700px;
-          }
-
-          .ppc-strategy-metrics {
-            margin-top: 45px;
-            padding: 26px;
-          }
-
-          .ppc-metrics-heading {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 14px;
-          }
-
-          .ppc-metrics-heading > p {
-            max-width: 100%;
-          }
-
-          .ppc-metrics-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 26px 0;
-          }
-
-          .ppc-metric:nth-child(3) {
-            border-left: none;
-            padding-left: 0;
-          }
-        }
-
-        /* Mobile */
-
-        @media (max-width: 480px) {
-          .ppc-strategy-container {
-            padding: 0 20px;
-          }
-
-          .ppc-strategy-heading {
-            font-size: 34px;
-            letter-spacing: -0.8px;
-          }
-
-          .ppc-strategy-lead,
-          .ppc-strategy-description {
-            font-size: 14px;
-          }
-
-          .ppc-strategy-item {
-            grid-template-columns: 24px minmax(0, 1fr);
-            padding: 22px 0;
-          }
-
-          .ppc-strategy-item-arrow {
-            display: none;
-          }
-
-          .ppc-strategy-note h3 {
-            font-size: 18px;
-          }
-
-          .ppc-strategy-metrics {
-            padding: 20px;
-          }
-
-          .ppc-metrics-heading h3 {
-            font-size: 21px;
-          }
-
-          .ppc-metrics-grid {
-            gap: 24px 0;
-          }
-
-          .ppc-metric {
-            padding: 0 12px;
-          }
-
-          .ppc-metric-name {
-            font-size: 30px;
-          }
-
-          .ppc-metric h4 {
-            font-size: 13px;
-          }
-
-          .ppc-metric p {
-            font-size: 12px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .ppc-strategy *,
-          .ppc-strategy *::before,
-          .ppc-strategy *::after {
-            transition: none !important;
-          }
-        }
-      `}</style>
-
     </section>
   );
 };

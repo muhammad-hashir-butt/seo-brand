@@ -1,271 +1,562 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  Sliders,
+  Search,
   MousePointerClick,
-  GitBranch,
-  BarChart2,
+  CheckCircle2,
+  BarChart3,
+  ArrowRight,
   Check,
 } from "lucide-react";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
-const analyticsTabs = [
+const analyticsJourney = [
   {
-    id: "setup",
-    num: "01",
-    tabLabel: "Analytics Setup",
-    title: "Analytics Setup & Configuration",
+    number: "01",
+    stage: "DISCOVERY",
+    title: "Where Do Your Visitors Come From?",
+    service: "Analytics Setup & Configuration",
     description:
-      "We configure Google Analytics 4 and Google Tag Manager cleanly around your business goals—fixing duplicate firing, filtering internal traffic, and ensuring accurate baseline reporting.",
-    deliverables: [
-      "Clean GA4 & Google Tag Manager architecture",
-      "Cross-domain & subdomain session stitching",
-      "Bot filtering & internal IP exclusions",
+      "Understand how people discover your business. We configure your analytics to identify whether visitors arrive through Google Search, paid advertisements, social media, or other marketing channels.",
+    points: [
+      "Google Analytics 4 & Tag Manager",
+      "Traffic source and campaign tracking",
+      "Cross-domain tracking and data filtering",
     ],
-    icon: Sliders,
-    panelTag: "GA4 DIAGNOSTIC STATUS",
-    panelTitle: "Tracking Infrastructure Health",
-    rows: [
-      { label: "GA4 Property & Data Stream", status: "Verified", percent: 100 },
-      { label: "Google Tag Manager Container", status: "Active", percent: 100 },
-      { label: "Google Search Console Sync", status: "Connected", percent: 100 },
-    ],
+    icon: Search,
   },
   {
-    id: "events",
-    num: "02",
-    tabLabel: "Event Tracking",
-    title: "Event & Conversion Tracking",
+    number: "02",
+    stage: "ENGAGEMENT",
+    title: "What Do Visitors Do on Your Website?",
+    service: "Visitor Behavior & Journey Analysis",
     description:
-      "We track the exact actions that generate revenue—including phone call clicks, consultation form submissions, calendar bookings, and eCommerce purchases.",
-    deliverables: [
-      "Click-to-call & lead form conversion events",
-      "Call tracking integration with keyword source",
-      "Qualified lead value & goal attribution",
+      "Discover which pages attract attention, how visitors interact with your content, and where they leave your website. We identify opportunities to improve engagement and simplify the customer journey.",
+    points: [
+      "Page engagement and visitor behavior",
+      "Scroll depth and button click tracking",
+      "Mobile and desktop journey analysis",
     ],
     icon: MousePointerClick,
-    panelTag: "CONVERSION FUNNEL",
-    panelTitle: "Monthly Organic Funnel Flow",
-    rows: [
-      { label: "Organic Search Visits", status: "14,200", percent: 100 },
-      { label: "High-Intent Service Views", status: "4,850", percent: 68 },
-      { label: "Booked Calls & Forms", status: "312 Leads", percent: 38 },
-    ],
   },
   {
-    id: "journey",
-    num: "03",
-    tabLabel: "Visitor Journey",
-    title: "Visitor Behavior & Journey Analysis",
+    number: "03",
+    stage: "CONVERSION",
+    title: "Are Visitors Turning Into Customers?",
+    service: "Event & Conversion Tracking",
     description:
-      "We analyze landing page engagement, scroll depth, and drop-off points so you know which pages convert visitors and where friction is costing you enquiries.",
-    deliverables: [
-      "Landing page engagement & exit diagnostics",
-      "Scroll depth & CTA click heat insights",
-      "Mobile vs desktop conversion gap review",
+      "Website traffic is valuable when it supports your business goals. We track meaningful customer actions, including phone calls, enquiry forms, appointment bookings, and online purchases.",
+    points: [
+      "Phone call and form submission tracking",
+      "Appointment and purchase measurement",
+      "Lead source and conversion attribution",
     ],
-    icon: GitBranch,
-    panelTag: "PAGE ENGAGEMENT",
-    panelTitle: "Top Converting Landing Paths",
-    rows: [
-      { label: "/services/seo (Avg. 4m 12s)", status: "5.8% Conv.", percent: 88 },
-      { label: "/services/local-seo (Avg. 3m 48s)", status: "6.4% Conv.", percent: 94 },
-      { label: "/our-work (Avg. 3m 15s)", status: "4.2% Conv.", percent: 72 },
-    ],
+    icon: CheckCircle2,
   },
   {
-    id: "reporting",
-    num: "04",
-    tabLabel: "ROI Reporting",
-    title: "Reporting & Marketing Insights",
+    number: "04",
+    stage: "REPORTING",
+    title: "Which Marketing Channels Work Best?",
+    service: "Reporting & Marketing Insights",
     description:
-      "We turn scattered analytics metrics into clear executive dashboards—connecting SEO, AI Search, and PPC directly to pipeline growth so decisions are backed by data.",
-    deliverables: [
-      "Channel-by-channel ROI & pipeline breakdown",
-      "Automated monthly live Looker Studio reports",
-      "Clear next-month optimization priorities",
+      "We turn your website data into clear, actionable reports. Understand which marketing channels contribute to leads and revenue, where improvements are needed, and how to prioritize your marketing investment.",
+    points: [
+      "Custom Looker Studio dashboards",
+      "Channel performance and ROI reporting",
+      "Data-driven optimization recommendations",
     ],
-    icon: BarChart2,
-    panelTag: "CHANNEL ATTRIBUTION",
-    panelTitle: "Attributed Qualified Lead Share",
-    rows: [
-      { label: "Organic Search & SEO", status: "62% Leads", percent: 62 },
-      { label: "Google Maps & Local SEO", status: "24% Leads", percent: 24 },
-      { label: "Google Ads & Direct", status: "14% Leads", percent: 14 },
-    ],
+    icon: BarChart3,
   },
 ];
 
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
+
 const WebAnalyticsConsole = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const current = analyticsTabs[activeTab];
+  const reducedMotion = useReducedMotion();
+
+  const reveal = {
+    hidden: {
+      opacity: reducedMotion ? 1 : 0,
+      y: reducedMotion ? 0 : 22,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+    },
+  };
+
+  const getTransition = (delay = 0) => ({
+    duration: reducedMotion ? 0 : 0.7,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="web-analytics-services"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-20 sm:py-24 lg:py-28
+        border-b border-[#E5E5E5]
+      "
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Centered Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: smoothEase }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-            OUR WEB ANALYTICS SERVICES
-          </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-            Understand <span className="text-[#5285F5]">Your Visitors</span> and{" "}
-            <br className="hidden sm:block" />
-            Measure What Matters
+        {/* SECTION HEADER */}
+        <motion.div
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={getTransition()}
+          className="max-w-[900px] mx-auto text-center"
+        >
+
+          {/* SECTION LABEL */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.17em] text-[#287A58]">
+              OUR WEB ANALYTICS SERVICES
+            </p>
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+          <h2
+            style={headingFont}
+            className="
+              font-medium
+              text-[38px]
+              sm:text-[48px]
+              lg:text-[58px]
+              leading-[1.15]
+              tracking-[-0.035em]
+              text-[#151515]
+            "
+          >
+
+            From the First Click
+
+            <span className="block mt-1 text-[#287A58]">
+
+              to the Final Conversion.
+
+            </span>
+
           </h2>
 
-          <p className="mt-4 text-[14.5px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.72]">
-            Website data becomes valuable when it answers real business
-            questions. Our analytics specialists track traffic, behavior, and
-            conversions—turning raw numbers into clear decisions.
+          {/* SECTION DESCRIPTION */}
+          <p
+            className="
+              mt-6 max-w-[820px] mx-auto
+              text-[17px] sm:text-[18px] lg:text-[19px]
+              text-[#555555] leading-[1.85]
+            "
+          >
+
+            Every customer follows a journey before making
+            a purchase or contacting your business. Our web
+            analytics services help you understand that journey,
+            measure important customer actions, and make
+            better marketing decisions based on meaningful data.
+
           </p>
+
         </motion.div>
 
-        {/* 4 Interactive Horizontal Selector Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: smoothEase }}
-          style={{ marginTop: "48px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto"
-        >
-          {analyticsTabs.map((tab, idx) => {
-            const IconComponent = tab.icon;
-            const isActive = idx === activeTab;
+        {/* =====================================
+            FOUR-STAGE CUSTOMER JOURNEY
+        ===================================== */}
 
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(idx)}
-                style={{ padding: "14px 16px" }}
-                className={`relative rounded-xl border text-left transition-colors cursor-pointer flex items-center gap-3 overflow-hidden ${
-                  isActive
-                    ? "border-blue-500 text-white"
-                    : "bg-[#070B16] border-white/12 text-slate-400 hover:text-white hover:border-white/25"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="analytics-console-tab"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 bg-blue-600 z-0"
+        <div className="mt-12 sm:mt-16 lg:mt-20">
+
+          {/* JOURNEY INTRODUCTION */}
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={getTransition()}
+            className="flex items-center gap-4 mb-9"
+          >
+
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#287A58] shrink-0">
+
+              UNDERSTANDING THE CUSTOMER JOURNEY
+
+            </p>
+
+            <span className="flex-1 h-px bg-[#E5E5E5]" />
+
+          </motion.div>
+
+          {/* OPEN FOUR-COLUMN LAYOUT */}
+          <div
+            className="
+              grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
+              gap-x-8 gap-y-12
+              items-stretch
+            "
+          >
+
+            {analyticsJourney.map((item, idx) => {
+              const IconComponent = item.icon;
+
+              return (
+                <motion.article
+                  key={item.number}
+                  variants={reveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={getTransition(idx * 0.08)}
+                  className="
+                    group relative min-w-0
+                    flex flex-col
+                    border-b border-[#E5E5E5]
+                    pb-7
+                  "
+                >
+
+                  {/* =====================================
+                      JOURNEY ICON & CONNECTING LINE
+                  ===================================== */}
+
+                  <div className="relative flex items-center gap-4 mb-6">
+
+                    {/* STAGE ICON */}
+                    <div
+                      className="
+                        relative z-10
+                        w-[76px] h-[76px]
+                        rounded-full
+                        bg-[#E9FBF3]
+                        flex items-center justify-center
+                        shrink-0
+                        transition-colors duration-300
+                        group-hover:bg-[#A3F7D2]
+                      "
+                    >
+
+                      <IconComponent
+                        aria-hidden="true"
+                        strokeWidth={1.5}
+                        className="
+                          w-9 h-9
+                          text-[#287A58]
+                          transition-transform duration-300
+                          group-hover:scale-110
+                          motion-reduce:transform-none
+                        "
+                      />
+
+                    </div>
+
+                    {/* DESKTOP CONNECTING LINE */}
+                    {idx !== analyticsJourney.length - 1 && (
+
+                      <div
+                        aria-hidden="true"
+                        className="
+                          hidden lg:flex
+                          absolute left-[92px] right-[-16px]
+                          items-center
+                        "
+                      >
+
+                        <motion.span
+                          initial={{
+                            scaleX: reducedMotion ? 1 : 0,
+                          }}
+                          whileInView={{
+                            scaleX: 1,
+                          }}
+                          viewport={{ once: true }}
+                          transition={getTransition(0.2 + idx * 0.1)}
+                          className="
+                            flex-1
+                            border-t-2 border-dashed
+                            border-[#A3F7D2]
+                            origin-left
+                          "
+                        />
+
+                        <ArrowRight
+                          strokeWidth={1.5}
+                          className="w-5 h-5 text-[#287A58] shrink-0"
+                        />
+
+                      </div>
+
+                    )}
+
+                  </div>
+
+                  {/* STAGE NUMBER & LABEL */}
+                  <div className="flex items-center gap-3 mb-4">
+
+                    <span
+                      style={headingFont}
+                      className="
+                        text-[27px]
+                        font-medium
+                        text-[#287A58]
+                        leading-none
+                        tabular-nums
+                      "
+                    >
+
+                      {item.number}
+
+                    </span>
+
+                    <span
+                      className="
+                        text-xs sm:text-[13px]
+                        font-semibold
+                        uppercase tracking-[0.13em]
+                        text-[#287A58]
+                      "
+                    >
+
+                      {item.stage}
+
+                    </span>
+
+                  </div>
+
+                  {/* CLIENT-FRIENDLY QUESTION */}
+                  <h3
+                    style={headingFont}
+                    className="
+                      text-[27px]
+                      sm:text-[29px]
+                      lg:text-[28px]
+                      xl:text-[30px]
+                      font-medium
+                      text-[#151515]
+                      leading-[1.3]
+                      tracking-tight
+                      lg:min-h-[120px]
+                    "
+                  >
+
+                    {item.title}
+
+                  </h3>
+
+                  {/* EXPLANATION */}
+                  <p
+                    className="
+                      mt-4
+                      text-[16px]
+                      sm:text-[17px]
+                      text-[#666666]
+                      leading-[1.8]
+                      flex-1
+                    "
+                  >
+
+                    {item.description}
+
+                  </p>
+
+                  {/* =====================================
+                      ACTUAL SERVICE DELIVERABLES
+                  ===================================== */}
+
+                  <div className="mt-7 pt-6 border-t border-[#E5E5E5]">
+
+                    <p
+                      className="
+                        text-[13px]
+                        sm:text-[14px]
+                        font-semibold
+                        text-[#287A58]
+                        leading-[1.5]
+                        lg:min-h-[42px]
+                      "
+                    >
+
+                      {item.service}
+
+                    </p>
+
+                    <ul className="mt-4 space-y-3.5">
+
+                      {item.points.map((point) => (
+
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5"
+                        >
+
+                          <Check
+                            aria-hidden="true"
+                            strokeWidth={2}
+                            className="
+                              w-[18px] h-[18px]
+                              mt-0.5 shrink-0
+                              text-[#287A58]
+                            "
+                          />
+
+                          <span
+                            className="
+                              text-[14px]
+                              sm:text-[15px]
+                              text-[#444444]
+                              leading-[1.65]
+                            "
+                          >
+
+                            {point}
+
+                          </span>
+
+                        </li>
+
+                      ))}
+
+                    </ul>
+
+                  </div>
+
+                  {/* SIMPLE HOVER ACCENT */}
+                  <span
+                    aria-hidden="true"
+                    className="
+                      absolute bottom-[-1px] left-0
+                      w-full h-[2px]
+                      bg-[#A3F7D2]
+                      scale-x-0 origin-left
+                      group-hover:scale-x-100
+                      transition-transform duration-500
+                      motion-reduce:transition-none
+                    "
                   />
-                )}
-                <IconComponent className="relative z-10 w-4 h-4 shrink-0" />
-                <div className="relative z-10 min-w-0">
-                  <span className="block text-[10px] font-bold opacity-75">
-                    {tab.num}
-                  </span>
-                  <span className="block text-xs sm:text-sm font-semibold truncate">
-                    {tab.tabLabel}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </motion.div>
 
-        {/* Unified Interactive Dual-Panel Console */}
+                </motion.article>
+              );
+            })}
+
+          </div>
+
+        </div>
+
+        {/* =====================================
+            REAL CUSTOMER JOURNEY EXAMPLE
+        ===================================== */}
+
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: smoothEase }}
-          style={{ marginTop: "28px", padding: "32px" }}
-          className="rounded-3xl bg-[#070B16] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+          transition={getTransition()}
+          className="mt-10 sm:mt-12 lg:mt-14"
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: smoothEase }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center"
-            >
-              {/* LEFT SIDE: Detailed Explanation & Deliverables */}
-              <div className="space-y-5">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#5285F5]">
-                  Stage {current.num}
+
+          <p
+            className="
+              text-center
+              text-xs sm:text-sm
+              font-semibold uppercase tracking-[0.15em]
+              text-[#287A58]
+            "
+          >
+
+            A SIMPLE EXAMPLE OF WHAT WE TRACK
+
+          </p>
+
+          {/* SIMPLE CONNECTED CUSTOMER ACTIONS */}
+          <div
+            className="
+              mt-6
+              flex flex-col sm:flex-row
+              flex-wrap
+              items-center justify-center
+              gap-3 sm:gap-5 lg:gap-7
+            "
+          >
+
+            {[
+              "Google Search",
+              "Website Visit",
+              "Enquiry Form",
+              "Lead Report",
+            ].map((step, idx, steps) => (
+
+              <React.Fragment key={step}>
+
+                <span
+                  style={headingFont}
+                  className="
+                    text-[22px]
+                    sm:text-[24px]
+                    lg:text-[27px]
+                    font-medium
+                    leading-relaxed
+                    text-[#151515]
+                  "
+                >
+
+                  {step}
+
                 </span>
 
-                <h3 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-                  {current.title}
-                </h3>
+                {idx !== steps.length - 1 && (
 
-                <p className="text-sm sm:text-base text-[#A5ADBC] leading-relaxed">
-                  {current.description}
-                </p>
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={1.6}
+                    className="
+                      w-5 h-5
+                      text-[#287A58]
+                      rotate-90 sm:rotate-0
+                    "
+                  />
 
-                <ul className="pt-2 space-y-3">
-                  {current.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm font-medium text-slate-200"
-                    >
-                      <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                )}
 
-              {/* RIGHT SIDE: Crisp White Live Metrics View */}
-              <div
-                style={{ padding: "28px" }}
-                className="rounded-2xl bg-white text-[#04070F] shadow-xl space-y-5"
-              >
-                <div className="border-b border-slate-200 pb-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-blue-600">
-                    {current.panelTag}
-                  </p>
-                  <h4 className="mt-1 text-lg font-bold text-[#04070F]">
-                    {current.panelTitle}
-                  </h4>
-                </div>
+              </React.Fragment>
 
-                <div className="space-y-4">
-                  {current.rows.map((row, rIdx) => (
-                    <div key={row.label} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs sm:text-sm font-semibold">
-                        <span className="text-slate-700">{row.label}</span>
-                        <span className="text-blue-600 tabular-nums">
-                          {row.status}
-                        </span>
-                      </div>
+            ))}
 
-                      <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${row.percent}%` }}
-                          transition={{
-                            duration: 0.7,
-                            delay: rIdx * 0.08,
-                            ease: smoothEase,
-                          }}
-                          className="h-full rounded-full bg-blue-600"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          </div>
+
+          <p
+            className="
+              mt-5
+              max-w-[750px] mx-auto
+              text-center
+              text-[16px] sm:text-[17px]
+              text-[#666666]
+              leading-[1.8]
+            "
+          >
+
+            Connect customer actions with their marketing
+            sources to understand which campaigns contribute
+            to meaningful business opportunities.
+
+          </p>
+
         </motion.div>
+
       </div>
     </section>
   );

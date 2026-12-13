@@ -1,220 +1,561 @@
+
 import React from "react";
-import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
 const analyticsHighlights = [
-  { label: "GA4 & Tag Manager Setup", fromX: -36 },
-  { label: "Call & Form Attribution", fromX: 36 },
-  { label: "Custom ROI Dashboards", fromX: -36 },
-  { label: "Conversion Funnel Tracking", fromX: 36 },
+  {
+    label: "GA4 & Tag Manager Setup",
+    fromX: -36,
+  },
+  {
+    label: "Call & Form Attribution",
+    fromX: 36,
+  },
+  {
+    label: "Custom ROI Dashboards",
+    fromX: -36,
+  },
+  {
+    label: "Conversion Funnel Tracking",
+    fromX: 36,
+  },
 ];
 
 const WebAnalyticsHero = () => {
   const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
+
+  const headingFont = {
+    fontFamily: '"Playfair Display", Georgia, serif',
+  };
 
   return (
     <section
       style={{
-        paddingTop: "144px",
-        paddingBottom: "88px",
-        minHeight: "86vh",
+        fontFamily: '"Inter", sans-serif',
       }}
-      className="relative flex items-center overflow-hidden bg-[#02040A] border-b border-white/10"
+      className="
+        relative flex items-center overflow-hidden
+        bg-white
+        pt-[120px] sm:pt-[136px] lg:pt-[144px]
+        pb-16 sm:pb-20 lg:pb-[88px]
+        lg:min-h-[86vh]
+        border-b border-[#E5E5E5]
+      "
     >
-      {/* Subtle Bottom Dark-Blue Ambient Horizon */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-[radial-gradient(ellipse_75%_65%_at_65%_100%,rgba(22,78,196,0.22),rgba(10,32,90,0.08)_55%,transparent_80%)]"
-      />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
-          {/* LEFT COLUMN */}
-          <div className="w-full space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.12] tracking-[-0.03em]">
-              <motion.span
-                initial={{ opacity: 0, x: -75 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, ease: smoothEase }}
-                className="block text-[#F5F7FA]"
-              >
-                <span className="text-[#5285F5]">Web Analytics</span> &
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, x: 75 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }}
-                className="block text-[#F5F7FA] mt-1.5"
-              >
-                Conversion Tracking
-              </motion.span>
-            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, x: -45 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: smoothEase }}
-              className="text-[15px] sm:text-[16.5px] font-normal text-[#A5ADBC] max-w-xl leading-[1.72]"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          {/* =====================================
+              LEFT COLUMN — HERO CONTENT
+          ===================================== */}
+
+          <div className="lg:col-span-7 w-full min-w-0 space-y-6">
+
+            {/* SECTION LABEL */}
+            <motion.div
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                x: reducedMotion ? 0 : -35,
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.7,
+                ease: smoothEase,
+              }}
+              className="flex items-center gap-3"
             >
-              Stop guessing which marketing channels actually bring you leads.
-              Our web analytics services configure clean GA4 tracking, call and
-              form attribution, and clear live dashboards so every dollar of
-              SEO and ad spend is accounted for.
+
+              <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+              <p
+                className="
+                  text-xs sm:text-sm
+                  font-semibold uppercase
+                  tracking-[0.17em]
+                  text-[#287A58]
+                "
+              >
+
+                WEB ANALYTICS & PERFORMANCE MEASUREMENT
+
+              </p>
+
+            </motion.div>
+
+            {/* MAIN HEADING */}
+            <motion.h1
+              style={headingFont}
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : 25,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.8,
+                ease: smoothEase,
+              }}
+              className="
+                font-medium
+                text-[40px]
+                sm:text-[52px]
+                lg:text-[58px]
+                xl:text-[62px]
+                leading-[1.13]
+                tracking-[-0.035em]
+                text-[#151515]
+              "
+            >
+
+              Web Analytics &
+
+              <span className="block mt-1 text-[#287A58]">
+
+                Conversion Tracking.
+
+              </span>
+
+            </motion.h1>
+
+            {/* HERO DESCRIPTION */}
+            <motion.p
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : 20,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.75,
+                delay: reducedMotion ? 0 : 0.15,
+                ease: smoothEase,
+              }}
+              className="
+                max-w-[620px]
+                text-[17px]
+                sm:text-[18px]
+                lg:text-[19px]
+                font-normal
+                text-[#626262]
+                leading-[1.85]
+              "
+            >
+
+              Understand where your customers come from,
+              how they interact with your website, and which
+              marketing channels generate valuable leads.
+              Our web analytics services combine Google
+              Analytics 4, conversion tracking, and custom
+              performance dashboards to help you make
+              informed decisions and measure the impact
+              of your marketing investment.
+
             </motion.p>
 
-            {/* 2x2 Blue Checkmarks */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl pt-1">
+            {/* =====================================
+                WEB ANALYTICS SERVICE HIGHLIGHTS
+            ===================================== */}
+
+            <div
+              className="
+                grid grid-cols-1 sm:grid-cols-2
+                gap-x-6 gap-y-4
+                py-6
+                border-y border-[#E5E5E5]
+                max-w-[620px]
+              "
+            >
+
               {analyticsHighlights.map((item, idx) => (
+
                 <motion.div
                   key={item.label}
-                  initial={{ opacity: 0, x: item.fromX }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    x: reducedMotion ? 0 : item.fromX,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    x: 0,
+                  }}
                   transition={{
-                    duration: 0.65,
-                    delay: 0.28 + idx * 0.07,
+                    duration: reducedMotion ? 0 : 0.65,
+                    delay: reducedMotion
+                      ? 0
+                      : 0.25 + idx * 0.07,
                     ease: smoothEase,
                   }}
-                  className="flex items-center gap-2.5"
+                  className="flex items-start gap-3"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
-                  <span className="text-sm font-medium text-slate-200">
+
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="
+                      w-5 h-5
+                      mt-0.5 shrink-0
+                      text-[#287A58]
+                    "
+                    strokeWidth={1.9}
+                  />
+
+                  <span
+                    className="
+                      text-[15px] sm:text-[16px]
+                      font-medium
+                      text-[#444444]
+                      leading-relaxed
+                    "
+                  >
+
                     {item.label}
+
                   </span>
+
                 </motion.div>
+
               ))}
+
             </div>
 
-            {/* Action Buttons */}
-            <div
-              style={{ paddingTop: "12px" }}
-              className="flex flex-wrap items-center gap-4"
-            >
-              <motion.button
-                type="button"
-                initial={{ opacity: 0, x: -35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.48, ease: smoothEase }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  navigate("/our-work");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
-              >
-                View Our Work
-              </motion.button>
+            {/* =====================================
+                ACTION BUTTONS
+            ===================================== */}
 
+            <motion.div
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : 18,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.7,
+                delay: reducedMotion ? 0 : 0.4,
+                ease: smoothEase,
+              }}
+              className="flex flex-wrap items-center gap-4 pt-2"
+            >
+
+              {/* PRIMARY BUTTON */}
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, x: 35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.52, ease: smoothEase }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-lg border border-white/30 text-white hover:bg-white hover:text-[#04070F] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200"
+                whileHover={{
+                  y: reducedMotion ? 0 : -3,
+                }}
+                whileTap={{
+                  scale: reducedMotion ? 1 : 0.98,
+                }}
+                className="
+                  group inline-flex
+                  items-center justify-center
+                  gap-3 px-7 py-4
+                  rounded-xl
+                  bg-[#A3F7D2]
+                  hover:bg-[#82E8BC]
+                  text-[#151515]
+                  text-sm sm:text-base
+                  font-semibold
+                  transition-colors duration-300
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#287A58]
+                  focus-visible:ring-offset-4
+                "
               >
-                Start Your Project
-              </motion.a>
-            </div>
-          </div>
 
-          {/* RIGHT COLUMN: Layered Web Analytics Showcase */}
-          <div className="w-full relative flex items-center justify-center">
-            <div
-              className="relative w-full"
-              style={{ maxWidth: "460px", padding: "20px" }}
-            >
-              {/* Top-Left Blue Circle */}
-              <motion.div
-                initial={{ opacity: 0, x: -40, y: -30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [-5, 5, -5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.15, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.15, ease: smoothEase },
-                  y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "124px",
-                  height: "124px",
-                  top: "-4px",
-                  left: "-4px",
-                  background:
-                    "linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
+                <span>Start Your Project</span>
 
-              {/* Bottom-Right Blue Circle */}
-              <motion.div
-                initial={{ opacity: 0, x: 40, y: 30, scale: 0.85 }}
-                animate={{
-                  opacity: 0.9,
-                  x: 0,
-                  y: [5, -5, 5],
-                  scale: 1,
-                }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.2, ease: smoothEase },
-                  x: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  scale: { duration: 0.85, delay: 0.2, ease: smoothEase },
-                  y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                }}
-                style={{
-                  width: "136px",
-                  height: "136px",
-                  bottom: "-6px",
-                  right: "-4px",
-                  background:
-                    "linear-gradient(315deg, #60A5FA 0%, #1D4ED8 100%)",
-                }}
-                className="absolute rounded-full z-0"
-              />
-
-              {/* Crisp White Outline Frame */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }}
-                style={{
-                  position: "absolute",
-                  inset: "10px 18px",
-                  border: "1px solid rgba(255, 255, 255, 0.28)",
-                  borderRadius: "16px",
-                  zIndex: 10,
-                }}
-              />
-
-              {/* Web Analytics Reporting Visual */}
-              <motion.div
-                initial={{ opacity: 0, x: 90 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.12, ease: smoothEase }}
-                whileHover={{ scale: 1.02 }}
-                style={{ position: "relative", zIndex: 20 }}
-                className="rounded-xl overflow-hidden shadow-[0_25px_55px_rgba(0,0,0,0.75)] border border-white/15 bg-[#0A101D] group"
-              >
-                <img
-                  src="https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg?auto=compress&cs=tinysrgb&w=950"
-                  alt="Web Analytics and Conversion Tracking Dashboard"
-                  referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "295px", objectFit: "cover" }}
-                  className="transition-transform duration-500 ease-out group-hover:scale-105"
+                <ArrowRight
+                  aria-hidden="true"
+                  className="
+                    w-5 h-5 shrink-0
+                    transition-transform duration-300
+                    group-hover:translate-x-1
+                    motion-reduce:transform-none
+                  "
                 />
-              </motion.div>
-            </div>
+
+              </motion.a>
+
+              {/* SECONDARY BUTTON */}
+              <motion.button
+                type="button"
+                whileHover={{
+                  y: reducedMotion ? 0 : -3,
+                }}
+                whileTap={{
+                  scale: reducedMotion ? 1 : 0.98,
+                }}
+                onClick={() => {
+                  navigate("/our-work");
+
+                  window.scrollTo({
+                    top: 0,
+                    behavior: reducedMotion
+                      ? "auto"
+                      : "smooth",
+                  });
+                }}
+                className="
+                  group inline-flex
+                  items-center justify-center
+                  gap-3 px-7 py-4
+                  rounded-xl
+                  border border-[#DCDCDC]
+                  bg-white
+                  hover:bg-[#F3FCF7]
+                  hover:border-[#A3F7D2]
+                  text-[#252525]
+                  text-sm sm:text-base
+                  font-semibold
+                  transition-colors duration-300
+                  cursor-pointer
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#287A58]
+                  focus-visible:ring-offset-4
+                "
+              >
+
+                <span>View Our Work</span>
+
+                <ArrowRight
+                  aria-hidden="true"
+                  className="
+                    w-4 h-4 shrink-0
+                    transition-transform duration-300
+                    group-hover:translate-x-1
+                    motion-reduce:transform-none
+                  "
+                />
+
+              </motion.button>
+
+            </motion.div>
+
           </div>
+
+          {/* =====================================
+              RIGHT COLUMN — ANALYTICS IMAGE
+          ===================================== */}
+
+          <motion.div
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 50,
+            }}
+            animate={{
+              opacity: 1,
+              x: 0,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.85,
+              delay: reducedMotion ? 0 : 0.15,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5 w-full min-w-0"
+          >
+
+            <div className="relative max-w-[510px] mx-auto">
+
+              {/* =====================================
+                  MAIN IMAGE SHOWCASE
+              ===================================== */}
+
+              <div
+                tabIndex={0}
+                className="
+                  group relative isolate
+                  w-full
+                  min-h-[420px]
+                  sm:min-h-[470px]
+                  lg:min-h-[510px]
+                  flex flex-col justify-end
+                  overflow-hidden
+                  rounded-[22px]
+                  bg-[#17231D]
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#287A58]
+                  focus-visible:ring-offset-4
+                "
+              >
+
+                {/* NEW WEB ANALYTICS IMAGE */}
+                <img
+                  src="https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                  alt="Laptop displaying website analytics, performance graphs, and real-time data reporting"
+                  loading="eager"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
+                  className="
+                    absolute inset-0
+                    w-full h-full
+                    object-cover object-center
+                    transition-transform duration-700
+                    ease-out
+                    group-hover:scale-105
+                    motion-reduce:transition-none
+                    motion-reduce:transform-none
+                  "
+                />
+
+                {/* IMAGE GRADIENT */}
+                <div
+                  aria-hidden="true"
+                  className="
+                    absolute inset-0
+                    bg-gradient-to-t
+                    from-[#101914]/90
+                    via-[#101914]/5
+                    to-transparent
+                    pointer-events-none
+                  "
+                />
+
+                {/* =====================================
+                    BOTTOM IMAGE CONTENT
+                ===================================== */}
+
+                <div
+                  className="
+                    relative z-10
+                    mt-auto
+                    px-6 pt-16 pb-7
+                    sm:px-8 sm:pt-20 sm:pb-8
+                    bg-gradient-to-t
+                    from-[#101914]/95
+                    via-[#101914]/75
+                    to-transparent
+                  "
+                >
+
+                  {/* CATEGORY — ALWAYS VISIBLE */}
+                  <p
+                    className="
+                      mb-3
+                      text-[#A3F7D2]
+                      text-xs sm:text-sm
+                      font-semibold uppercase
+                      tracking-[0.16em]
+                    "
+                  >
+
+                    WEB ANALYTICS / 01
+
+                  </p>
+
+                  {/* TITLE — ALWAYS VISIBLE */}
+                  <h2
+                    style={headingFont}
+                    className="
+                      font-medium
+                      text-[29px]
+                      sm:text-[34px]
+                      lg:text-[36px]
+                      xl:text-[38px]
+                      text-white
+                      leading-[1.2]
+                      tracking-tight
+                    "
+                  >
+
+                    Turn Website Data Into Better Business Decisions.
+
+                  </h2>
+
+                  {/* =====================================
+                      SMOOTH HOVER DESCRIPTION
+                  ===================================== */}
+
+                  <div
+                    className="
+                      grid grid-rows-[1fr]
+                      opacity-100
+
+                      lg:[@media(hover:hover)]:grid-rows-[0fr]
+                      lg:[@media(hover:hover)]:opacity-0
+
+                      lg:[@media(hover:hover)]:group-hover:grid-rows-[1fr]
+                      lg:[@media(hover:hover)]:group-hover:opacity-100
+
+                      lg:group-focus-within:grid-rows-[1fr]
+                      lg:group-focus-within:opacity-100
+
+                      transition-[grid-template-rows,opacity]
+                      duration-500 ease-out
+                      motion-reduce:transition-none
+                    "
+                  >
+
+                    <div className="min-h-0 overflow-hidden">
+
+                      <div className="pt-4">
+
+                        <p
+                          className="
+                            text-[15px]
+                            sm:text-[16px]
+                            text-white/90
+                            leading-[1.75]
+                          "
+                        >
+
+                          Track meaningful customer actions,
+                          identify your strongest marketing
+                          channels, and understand what drives
+                          conversions with clear, actionable
+                          performance insights.
+
+                        </p>
+
+                        {/* MINT ACCENT LINE */}
+                        <div
+                          aria-hidden="true"
+                          className="
+                            mt-5
+                            w-12 h-[2px]
+                            bg-[#A3F7D2]
+                            group-hover:w-20
+                            transition-all duration-500
+                            motion-reduce:transition-none
+                          "
+                        />
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </motion.div>
+
         </div>
+
       </div>
+
     </section>
   );
 };

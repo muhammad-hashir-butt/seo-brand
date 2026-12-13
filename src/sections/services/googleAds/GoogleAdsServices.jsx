@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import {
   motion,
   AnimatePresence,
@@ -13,29 +13,34 @@ import {
   TrendingUp,
   RefreshCw,
   CheckCircle2,
-  ChevronRight,
-  ArrowUpRight,
+  ArrowRight,
   ArrowDown,
+  ArrowUpRight,
   Users,
   MousePointerClick,
   Target,
+  Globe,
   Volume2,
   Maximize,
-  Globe,
-  Mail,
-  Menu,
 } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const campaigns = [
   {
     id: "01",
     icon: Search,
     name: "Google Search Ads",
-    title: "Be there when customers are looking.",
+    shortName: "Search Ads",
+    title: "Be There When Customers Are Looking.",
     description:
-      "Reach potential customers at the moment they search for your products or services. We develop targeted search campaigns using relevant keywords, persuasive ad copy, and strategic bidding to attract qualified traffic.",
+      "Reach potential customers when they actively search for your products or services. We combine relevant keywords, persuasive ad copy, and strategic bidding to attract qualified traffic.",
     details:
-      "Continuous search term analysis and negative keyword management help refine your campaigns and reduce spending on irrelevant searches.",
+      "Continuous search term analysis and negative keyword management help reduce unnecessary spending and improve campaign relevance.",
     features: [
       "High-intent keyword research",
       "Responsive search ads",
@@ -47,11 +52,12 @@ const campaigns = [
     id: "02",
     icon: Monitor,
     name: "Google Display Ads",
-    title: "Stay visible beyond the search results.",
+    shortName: "Display Ads",
+    title: "Stay Visible Beyond Search Results.",
     description:
-      "Introduce your brand to relevant audiences across websites and apps with visually engaging advertisements that communicate your business value.",
+      "Introduce your business to relevant audiences across websites and apps through visually engaging advertisements that communicate your brand value.",
     details:
-      "We combine audience research, creative development, placement management, and campaign monitoring to improve the quality of your advertising reach.",
+      "We combine audience research, creative strategy, placement management, and campaign monitoring to support more relevant advertising reach.",
     features: [
       "Audience segmentation",
       "Display creative strategy",
@@ -63,11 +69,12 @@ const campaigns = [
     id: "03",
     icon: ShoppingBag,
     name: "Google Shopping Ads",
-    title: "Bring your products closer to buyers.",
+    shortName: "Shopping Ads",
+    title: "Bring Your Products Closer to Buyers.",
     description:
-      "Showcase your products directly to shoppers searching online. Shopping campaigns display product images, prices, and store information, helping customers make informed purchase decisions.",
+      "Showcase your products directly to shoppers searching online. Product images, prices, and store information help potential customers make informed purchasing decisions.",
     details:
-      "We optimize product feeds, configure Merchant Center, and manage campaigns around product performance and measurable sales objectives.",
+      "We optimize product feeds, configure Merchant Center, and manage campaigns around product performance and sales objectives.",
     features: [
       "Merchant Center configuration",
       "Product feed optimization",
@@ -79,11 +86,12 @@ const campaigns = [
     id: "04",
     icon: Play,
     name: "YouTube Advertising",
-    title: "Make your brand part of the conversation.",
+    shortName: "YouTube Ads",
+    title: "Make Your Brand Part of the Conversation.",
     description:
       "Connect with potential customers through video advertising that introduces your products, explains your services, and communicates your brand's value.",
     details:
-      "Our YouTube campaign management focuses on suitable ad formats, audience targeting, budget allocation, and meaningful engagement measurement.",
+      "Our YouTube advertising strategy focuses on suitable video formats, audience targeting, budget allocation, and meaningful engagement measurement.",
     features: [
       "Video campaign planning",
       "Audience and demographic targeting",
@@ -95,9 +103,10 @@ const campaigns = [
     id: "05",
     icon: TrendingUp,
     name: "Performance Max",
-    title: "One strategy across multiple channels.",
+    shortName: "Performance Max",
+    title: "One Strategy Across Multiple Channels.",
     description:
-      "Performance Max connects your advertising across eligible Google channels through goal-based campaigns designed around your conversion objectives.",
+      "Reach potential customers across eligible Google advertising channels with goal-based campaigns designed around your conversion objectives.",
     details:
       "We configure creative assets, audience signals, conversion goals, and campaign settings to support coordinated advertising across Google's ecosystem.",
     features: [
@@ -111,11 +120,12 @@ const campaigns = [
     id: "06",
     icon: RefreshCw,
     name: "Remarketing Campaigns",
-    title: "Give interested customers another reason to return.",
+    shortName: "Remarketing",
+    title: "Give Interested Customers a Reason to Return.",
     description:
-      "Reconnect with eligible audiences who have previously visited your website or interacted with your business but have not yet completed a meaningful action.",
+      "Reconnect with eligible audiences who have previously visited your website or interacted with your business without completing a meaningful action.",
     details:
-      "We build audience segments and relevant advertising messages while respecting consent requirements and platform advertising policies.",
+      "We develop relevant audience segments and advertising messages while respecting consent requirements and platform advertising policies.",
     features: [
       "Remarketing audience strategy",
       "Customer journey analysis",
@@ -146,390 +156,514 @@ const products = [
   },
 ];
 
-const ease = [0.22, 1, 0.36, 1];
+/* =========================================
+   SHARED GOOGLE SEARCH COMPONENTS
+========================================= */
 
-/* Search advertising preview */
+const GoogleWord = () => (
+  <div
+    aria-label="Google"
+    className="text-center text-[34px] sm:text-[40px] font-semibold tracking-[-2px] leading-none"
+  >
+    <span className="text-[#4285F4]">G</span>
+    <span className="text-[#EA4335]">o</span>
+    <span className="text-[#FBBC05]">o</span>
+    <span className="text-[#4285F4]">g</span>
+    <span className="text-[#34A853]">l</span>
+    <span className="text-[#EA4335]">e</span>
+  </div>
+);
+
+const SearchBar = ({ text }) => (
+  <div className="flex items-center gap-3 rounded-full border border-[#DFE4E1] bg-white px-4 py-3">
+    <Search
+      size={17}
+      strokeWidth={1.7}
+      className="text-[#666666] shrink-0"
+    />
+    <span className="text-[12px] sm:text-[13px] text-[#444444]">
+      {text}
+    </span>
+  </div>
+);
+
+/* =========================================
+   01 — GOOGLE SEARCH ADS PREVIEW
+========================================= */
 
 const SearchPreview = () => (
-  <div className="ads-search-preview">
-    <div className="ads-google-word">
-      <span style={{ color: "#4285F4" }}>G</span>
-      <span style={{ color: "#EA4335" }}>o</span>
-      <span style={{ color: "#FBBC05" }}>o</span>
-      <span style={{ color: "#4285F4" }}>g</span>
-      <span style={{ color: "#34A853" }}>l</span>
-      <span style={{ color: "#EA4335" }}>e</span>
+  <div className="w-full rounded-xl bg-white p-4 sm:p-5">
+
+    <GoogleWord />
+
+    <div className="mt-5">
+      <SearchBar text="Digital marketing agency near me" />
     </div>
 
-    <div className="ads-search-input">
-      <Search size={17} />
-      <span>Digital marketing agency near me</span>
-    </div>
-
-    <div className="ads-search-tabs">
-      <span>All</span>
+    <div className="mt-4 flex flex-wrap items-center gap-5 border-b border-[#E5E5E5] pb-3 text-[11px] text-[#666666]">
+      <span className="font-semibold text-[#287A58]">All</span>
       <span>Images</span>
       <span>Videos</span>
       <span>News</span>
     </div>
 
-    <div className="ads-search-result">
-      <small>Sponsored · Example advertisement</small>
+    <div className="mt-4">
+      <p className="text-[11px] font-semibold text-[#151515]">
+        Sponsored
+      </p>
 
-      <div className="ads-search-brand">
-        <div className="ads-brand-avatar">RA</div>
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9FBF3] text-[#287A58]">
+          <Globe size={18} strokeWidth={1.7} />
+        </div>
 
         <div>
-          <strong>RankApex</strong>
-          <span>Digital Marketing Agency</span>
+          <p className="text-[12px] font-medium text-[#151515]">
+            Digital Marketing Services
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#666666]">
+            example.com/services
+          </p>
         </div>
       </div>
 
-      <h4>Digital Marketing That Drives Business Growth</h4>
+      <h4 className="mt-3 text-[17px] sm:text-[19px] font-medium leading-[1.4] text-[#1A0DAB]">
+        Digital Marketing That Supports Business Growth
+      </h4>
 
-      <p>
-        Reach the right customers with targeted advertising,
+      <p className="mt-2 text-[12px] sm:text-[13px] text-[#555555] leading-[1.7]">
+        Reach the right customers through targeted advertising,
         professional SEO, and measurable marketing strategies.
       </p>
 
-      <div className="ads-search-links">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[12px] font-medium text-[#1A0DAB]">
         <span>Our Services</span>
         <span>Our Work</span>
         <span>Contact Us</span>
       </div>
     </div>
+
   </div>
 );
 
-/* Display advertising preview */
+/* =========================================
+   02 — GOOGLE DISPLAY ADS PREVIEW
+========================================= */
 
 const DisplayPreview = () => (
-  <div className="ads-display-preview">
-    <div className="ads-browser-header">
-      <div className="ads-browser-dots">
-        <i />
-        <i />
-        <i />
+  <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
+
+    {/* Browser header */}
+    <div className="flex items-center gap-3 bg-[#EDF0EE] px-3 py-3">
+      <div className="flex gap-1">
+        <span className="h-2 w-2 rounded-full bg-[#C3CAC6]" />
+        <span className="h-2 w-2 rounded-full bg-[#C3CAC6]" />
+        <span className="h-2 w-2 rounded-full bg-[#C3CAC6]" />
       </div>
 
-      <div className="ads-browser-address">
-        <Globe size={12} />
-        example-website.com
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-md bg-white px-2 py-2">
+        <Globe size={12} className="shrink-0 text-[#777777]" />
+        <span className="truncate text-[10px] text-[#666666]">
+          example-website.com
+        </span>
       </div>
-
-      <Menu size={15} />
     </div>
 
-    <div className="ads-publisher">
-      <div className="ads-publisher-heading">
-        BUSINESS JOURNAL
-      </div>
+    {/* Publisher website */}
+    <div className="p-3 sm:p-5">
 
-      <div className="ads-publisher-nav">
+      <h4
+        style={headingFont}
+        className="text-center text-[21px] sm:text-[25px] font-medium text-[#151515]"
+      >
+        Business Journal
+      </h4>
+
+      <div className="my-3 border-y border-[#E5E5E5] py-2 text-center text-[10px] text-[#666666]">
         Business · Technology · Marketing
       </div>
 
-      <div className="ads-display-layout">
-        <div className="ads-publisher-article">
+      <div className="grid grid-cols-[1fr_0.9fr] gap-3">
+
+        {/* Website article */}
+        <div className="min-w-0">
           <img
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
-            alt="Modern commercial architecture"
+            alt="Commercial architecture in an example publisher article"
             loading="lazy"
+            className="h-[90px] sm:h-[110px] w-full rounded-md object-cover"
           />
 
-          <h4>
-            Building a stronger digital presence
-          </h4>
+          <h5
+            style={headingFont}
+            className="mt-3 text-[13px] sm:text-[15px] font-medium leading-relaxed text-[#151515]"
+          >
+            Building a Stronger Digital Presence
+          </h5>
 
-          {[100, 95, 80, 100, 65].map((width, i) => (
+          {[100, 90, 100, 70].map((width, index) => (
             <div
-              key={i}
-              className="ads-placeholder-line"
+              key={index}
               style={{ width: `${width}%` }}
+              className="mt-2 h-[4px] rounded-full bg-[#E4E8E5]"
             />
           ))}
         </div>
 
-        <div className="ads-display-banner">
-          <small>Advertisement</small>
-
-          <span className="ads-banner-brand">
-            Rank<span>Apex</span>
+        {/* Display advertisement */}
+        <div className="flex min-w-0 flex-col justify-center rounded-md bg-[#163D2C] p-3 sm:p-5">
+          <span className="text-[9px] text-white/80">
+            Advertisement
           </span>
 
-          <h4>Reach More. Grow Smarter.</h4>
+          <Target
+            size={28}
+            strokeWidth={1.4}
+            className="mt-3 text-[#A3F7D2]"
+          />
 
-          <p>
+          <h5
+            style={headingFont}
+            className="mt-3 text-[20px] sm:text-[26px] leading-[1.2] text-white"
+          >
+            Reach More.
+            <span className="block text-[#A3F7D2]">
+              Grow Smarter.
+            </span>
+          </h5>
+
+          <p className="mt-3 text-[11px] leading-relaxed text-white/80">
             Paid advertising built around your business.
           </p>
 
-          <span className="ads-banner-cta">
-            Learn More <ArrowUpRight size={12} />
+          <span className="mt-4 flex flex-wrap items-center justify-center gap-1 rounded-md bg-[#A3F7D2] px-2 py-2.5 text-[10px] font-semibold text-[#151515]">
+            Learn More
+            <ArrowUpRight size={12} />
           </span>
         </div>
+
       </div>
     </div>
   </div>
 );
 
-/* Shopping advertising preview */
+/* =========================================
+   03 — GOOGLE SHOPPING ADS PREVIEW
+========================================= */
 
-const ShoppingPreview = ({ reducedMotion }) => (
-  <div className="ads-shopping-preview">
-    <div className="ads-shopping-header">
-      <Search size={17} />
-      <span>Shop electronics and accessories</span>
-    </div>
+const ShoppingPreview = () => (
+  <div className="rounded-xl bg-white p-3 sm:p-5">
 
-    <p className="ads-shopping-sponsored">
+    <SearchBar text="Shop electronics and accessories" />
+
+    <p className="mt-5 text-[12px] font-semibold text-[#151515]">
       Sponsored products
     </p>
 
-    <div className="ads-products">
-      {products.map((product, index) => (
-        <motion.div
+    <div className="mt-3 grid grid-cols-2 min-[420px]:grid-cols-3 gap-2 sm:gap-3">
+
+      {products.map((product) => (
+        <div
           key={product.name}
-          initial={
-            reducedMotion ? false : { opacity: 0, y: 12 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.4,
-            delay: reducedMotion ? 0 : index * 0.12,
-          }}
-          className="ads-product"
+          className="group overflow-hidden rounded-lg border border-[#E5E5E5] bg-white"
         >
-          <div className="ads-product-image">
+          <div className="aspect-square overflow-hidden bg-[#F3F5F4]">
             <img
               src={product.image}
               alt={product.name}
               loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
             />
           </div>
 
-          <div className="ads-product-info">
-            <h4>{product.name}</h4>
-            <strong>{product.price}</strong>
-            <span>Example Store</span>
-            <small>Online delivery</small>
+          <div className="p-2.5 sm:p-3">
+            <h4 className="min-h-[34px] text-[11px] sm:text-[12px] font-medium leading-[1.4] text-[#1A0DAB]">
+              {product.name}
+            </h4>
+
+            <strong className="mt-2 block text-[16px] sm:text-[18px] font-semibold text-[#151515]">
+              {product.price}
+            </strong>
+
+            <p className="mt-1 text-[11px] text-[#666666]">
+              Example Store
+            </p>
+
+            <p className="mt-1 text-[10px] text-[#287A58]">
+              Online delivery
+            </p>
           </div>
-        </motion.div>
+        </div>
       ))}
+
     </div>
+
+    <p className="mt-3 text-[10px] text-[#777777]">
+      Example products and illustrative prices.
+    </p>
+
   </div>
 );
 
-/* YouTube advertising preview */
+/* =========================================
+   04 — YOUTUBE ADVERTISING PREVIEW
+========================================= */
 
 const YouTubePreview = ({ reducedMotion }) => (
-  <div className="ads-youtube-preview">
-    <div className="ads-youtube-brand">
-      <span className="ads-youtube-logo">
-        <Play size={13} fill="white" />
+  <div className="overflow-hidden rounded-xl bg-white border border-[#E5E5E5]">
+
+    <div className="flex items-center gap-2 px-4 py-3">
+      <span className="flex h-5 w-8 items-center justify-center rounded-md bg-[#FF0000]">
+        <Play size={13} fill="white" color="white" />
       </span>
-      YouTube
+
+      <span className="text-[18px] font-bold tracking-tight text-[#151515]">
+        YouTube
+      </span>
     </div>
 
-    <div className="ads-video-screen">
+    {/* Illustrative video advertisement */}
+    <div className="relative aspect-video min-h-[190px] overflow-hidden bg-[#163D2C]">
+
       <img
         src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85"
-        alt="City skyline used in an illustrative business advertisement"
+        alt="City skyline in an example video advertisement"
         loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover"
       />
 
-      <div className="ads-video-overlay">
-        <span>RANKAPEX</span>
+      <div className="absolute inset-0 bg-black/60" />
 
-        <h4>
-          Your next customer
-          <br />
-          is already online.
+      <span className="absolute left-3 top-3 rounded bg-black/60 px-2 py-1 text-[10px] text-white">
+        Sponsored · 0:15
+      </span>
+
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+
+        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#A3F7D2]">
+          DIGITAL ADVERTISING
+        </p>
+
+        <h4
+          style={headingFont}
+          className="mt-3 text-[24px] sm:text-[32px] leading-[1.2] text-white"
+        >
+          Your Next Customer
+          <span className="block">Is Already Online.</span>
         </h4>
 
-        <div className="ads-video-play">
-          <Play size={21} fill="white" />
+        <div
+          aria-hidden="true"
+          className="mt-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/15"
+        >
+          <Play size={19} fill="white" color="white" />
         </div>
+
       </div>
 
-      <div className="ads-video-sponsored">
-        Sponsored · 0:15
-      </div>
-
-      <div className="ads-video-controls">
-        <Play size={15} fill="white" />
-        <Volume2 size={16} />
-        <span>0:06 / 0:15</span>
+      {/* Decorative video controls */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-3 left-3 right-3 flex items-center gap-3 text-white"
+      >
+        <Play size={14} fill="white" />
+        <Volume2 size={15} />
+        <span className="flex-1 text-[10px]">0:06 / 0:15</span>
         <Maximize size={14} />
       </div>
 
-      <div className="ads-video-progress">
+      <div className="absolute bottom-0 h-[3px] w-full bg-white/30">
         <motion.div
-          initial={{ width: reducedMotion ? "40%" : 0 }}
+          initial={{ width: reducedMotion ? "40%" : "0%" }}
           animate={{ width: "40%" }}
-          transition={{
-            duration: reducedMotion ? 0 : 2.5,
-          }}
+          transition={{ duration: reducedMotion ? 0 : 1.5 }}
+          className="h-full bg-[#FF0000]"
         />
       </div>
+
     </div>
 
-    <div className="ads-video-details">
-      <div className="ads-brand-avatar">RA</div>
+    <div className="flex items-center gap-3 p-4">
+
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E9FBF3]">
+        <TrendingUp size={20} className="text-[#287A58]" />
+      </div>
 
       <div>
-        <strong>Discover a better way to advertise</strong>
-        <small>RankApex · Example video campaign</small>
+        <h5 className="text-[13px] font-semibold text-[#151515]">
+          Discover a Better Way to Advertise
+        </h5>
+
+        <p className="mt-1 text-[11px] text-[#777777]">
+          Example video campaign · Static preview
+        </p>
       </div>
+
     </div>
   </div>
 );
 
-/* Performance Max network */
+/* =========================================
+   05 — PERFORMANCE MAX PREVIEW
+========================================= */
 
-const PerformancePreview = ({ reducedMotion }) => {
-  const channels = [
-    { name: "Search", icon: Search, x: 50, y: 12 },
-    { name: "YouTube", icon: Play, x: 85, y: 50 },
-    { name: "Shopping", icon: ShoppingBag, x: 50, y: 88 },
-    { name: "Display", icon: Monitor, x: 15, y: 50 },
-  ];
+const performanceChannels = [
+  { name: "Google Search", icon: Search },
+  { name: "YouTube", icon: Play },
+  { name: "Shopping", icon: ShoppingBag },
+  { name: "Display", icon: Monitor },
+];
 
-  return (
-    <div className="ads-network">
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="ads-network-lines"
-        aria-hidden="true"
+const PerformancePreview = () => (
+  <div className="w-full rounded-xl bg-white px-4 py-5 sm:p-6">
+
+    {/* Main campaign objective */}
+    <div className="mx-auto flex max-w-[230px] flex-col items-center rounded-2xl bg-[#E9FBF3] px-5 py-5 text-center">
+
+      <TrendingUp
+        size={30}
+        strokeWidth={1.5}
+        className="text-[#287A58]"
+      />
+
+      <h4
+        style={headingFont}
+        className="mt-3 text-[22px] font-medium text-[#151515]"
       >
-        {channels.map((channel, index) => (
-          <motion.line
-            key={channel.name}
-            x1="50"
-            y1="50"
-            x2={channel.x}
-            y2={channel.y}
-            stroke="#5084E8"
-            strokeWidth="1.3"
-            vectorEffect="non-scaling-stroke"
-            strokeDasharray="4 4"
-            initial={{
-              pathLength: reducedMotion ? 1 : 0,
-            }}
-            animate={{ pathLength: 1 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.9,
-              delay: reducedMotion ? 0 : index * 0.12,
-            }}
-          />
-        ))}
-      </svg>
+        Performance Max
+      </h4>
 
-      {channels.map((channel, index) => {
+      <p className="mt-1 text-[12px] text-[#287A58]">
+        Unified Conversion Goals
+      </p>
+
+    </div>
+
+    {/* Connected network */}
+    <div
+      aria-hidden="true"
+      className="mx-auto h-6 w-px bg-[#86CDAA]"
+    />
+
+    <div
+      aria-hidden="true"
+      className="mx-auto h-4 w-1/2 border-x border-t border-[#86CDAA] rounded-t-lg"
+    />
+
+    {/* Advertising channels */}
+    <div className="grid grid-cols-2 gap-3">
+
+      {performanceChannels.map((channel) => {
         const Icon = channel.icon;
 
         return (
-          <motion.div
+          <div
             key={channel.name}
-            className="ads-network-position"
-            style={{
-              left: `${channel.x}%`,
-              top: `${channel.y}%`,
-            }}
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              delay: reducedMotion ? 0 : index * 0.15,
-            }}
+            className="group flex items-center justify-center gap-2 rounded-lg border border-[#E5E5E5] px-2 py-4 transition-colors hover:border-[#A3F7D2] hover:bg-[#F2FBF6]"
           >
-            <div className="ads-network-node">
-              <Icon size={21} strokeWidth={1.7} />
-              <span>{channel.name}</span>
+            <Icon
+              size={21}
+              strokeWidth={1.6}
+              className="shrink-0 text-[#287A58]"
+            />
+
+            <span className="text-[12px] sm:text-[13px] font-medium text-[#444444]">
+              {channel.name}
+            </span>
+          </div>
+        );
+      })}
+
+    </div>
+
+    <p className="mt-4 text-center text-[11px] text-[#666666] leading-relaxed">
+      Example channels within a coordinated advertising strategy.
+    </p>
+
+  </div>
+);
+
+/* =========================================
+   06 — REMARKETING JOURNEY PREVIEW
+========================================= */
+
+const remarketingSteps = [
+  {
+    icon: MousePointerClick,
+    title: "Website Visit",
+    text: "Customer explores your products or services.",
+  },
+  {
+    icon: Users,
+    title: "Eligible Audience",
+    text: "Audience developed subject to consent.",
+  },
+  {
+    icon: Monitor,
+    title: "Remarketing Advertisement",
+    text: "Relevant messaging reaches interested visitors.",
+  },
+  {
+    icon: Target,
+    title: "Return & Convert",
+    text: "Another opportunity for a meaningful action.",
+  },
+];
+
+const RemarketingPreview = () => (
+  <div className="w-full rounded-xl bg-white p-3 sm:p-5">
+
+    {remarketingSteps.map((step, index) => {
+      const Icon = step.icon;
+
+      return (
+        <React.Fragment key={step.title}>
+
+          <div className="flex items-center gap-3 rounded-lg border border-[#E5E5E5] px-3 py-3">
+
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E9FBF3]">
+              <Icon
+                size={21}
+                strokeWidth={1.6}
+                className="text-[#287A58]"
+              />
             </div>
-          </motion.div>
-        );
-      })}
 
-      <div className="ads-network-center">
-        <TrendingUp size={27} strokeWidth={1.7} />
-        <strong>Performance Max</strong>
-        <small>Conversion goals</small>
-      </div>
-    </div>
-  );
-};
+            <div className="min-w-0 flex-1">
+              <h4 className="text-[13px] sm:text-[14px] font-semibold text-[#151515]">
+                {step.title}
+              </h4>
 
-/* Remarketing customer journey */
+              <p className="mt-1 text-[11px] sm:text-[12px] text-[#666666] leading-relaxed">
+                {step.text}
+              </p>
+            </div>
 
-const RemarketingPreview = ({ reducedMotion }) => {
-  const journey = [
-    {
-      icon: MousePointerClick,
-      title: "Website Visit",
-      text: "Customer explores your services",
-    },
-    {
-      icon: Users,
-      title: "Eligible Audience",
-      text: "Audience built subject to consent",
-    },
-    {
-      icon: Monitor,
-      title: "Remarketing Ad",
-      text: "Relevant message reaches the audience",
-    },
-    {
-      icon: Target,
-      title: "Return & Convert",
-      text: "Opportunity for a meaningful action",
-    },
-  ];
-
-  return (
-    <div className="ads-remarketing">
-      {journey.map((step, index) => {
-        const Icon = step.icon;
-
-        return (
-          <React.Fragment key={step.title}>
-            <motion.div
-              initial={
-                reducedMotion
-                  ? false
-                  : { opacity: 0, x: -15 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.4,
-                delay: reducedMotion ? 0 : index * 0.13,
-              }}
-              className="ads-journey-step"
+            <span
+              style={headingFont}
+              className="shrink-0 text-[19px] font-medium text-[#287A58]"
             >
-              <div className="ads-journey-icon">
-                <Icon size={20} strokeWidth={1.7} />
-              </div>
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
-              <div>
-                <strong>{step.title}</strong>
-                <small>{step.text}</small>
-              </div>
+          </div>
 
-              <span className="ads-journey-number">
-                0{index + 1}
-              </span>
-            </motion.div>
+          {index !== remarketingSteps.length - 1 && (
+            <div className="flex h-5 items-center justify-center text-[#287A58]">
+              <ArrowDown size={15} strokeWidth={1.6} />
+            </div>
+          )}
 
-            {index < journey.length - 1 && (
-              <div className="ads-journey-arrow">
-                <ArrowDown size={17} />
-              </div>
-            )}
-          </React.Fragment>
-        );
-      })}
-    </div>
-  );
-};
+        </React.Fragment>
+      );
+    })}
+
+  </div>
+);
+
+/* =========================================
+   SHARED CAMPAIGN PREVIEW FRAME
+========================================= */
 
 const CampaignPreview = ({ campaign, reducedMotion }) => {
   const Icon = campaign.icon;
@@ -537,1187 +671,346 @@ const CampaignPreview = ({ campaign, reducedMotion }) => {
   const previews = {
     "01": <SearchPreview />,
     "02": <DisplayPreview />,
-    "03": <ShoppingPreview reducedMotion={reducedMotion} />,
+    "03": <ShoppingPreview />,
     "04": <YouTubePreview reducedMotion={reducedMotion} />,
-    "05": <PerformancePreview reducedMotion={reducedMotion} />,
-    "06": <RemarketingPreview reducedMotion={reducedMotion} />,
+    "05": <PerformancePreview />,
+    "06": <RemarketingPreview />,
   };
 
   return (
-    <div className="ads-preview-frame">
-      <div className="ads-preview-header">
-        <div>
-          <Icon size={20} strokeWidth={1.7} />
-          <span>{campaign.name}</span>
+    <div className="w-full min-w-0 overflow-hidden rounded-[18px] border border-[#DFE9E3] bg-[#F2F7F4]">
+
+      {/* Preview heading */}
+      <div className="flex items-center justify-between gap-3 border-b border-[#DFE9E3] px-4 py-4 sm:px-5">
+
+        <div className="flex min-w-0 items-center gap-3">
+
+          <Icon
+            size={20}
+            strokeWidth={1.7}
+            className="shrink-0 text-[#287A58]"
+          />
+
+          <span className="text-[13px] sm:text-[15px] font-semibold text-[#151515]">
+            {campaign.name}
+          </span>
+
         </div>
 
-        <small>Campaign Preview</small>
+        <span className="shrink-0 text-[11px] font-medium text-[#287A58] tabular-nums">
+          {campaign.id} / 06
+        </span>
+
       </div>
 
-      <div className="ads-preview-body">
-        {previews[campaign.id]}
+      {/* Active campaign mockup */}
+      <div className="flex items-center justify-center px-3 py-4 sm:p-5 lg:min-h-[370px]">
+        <div className="w-full min-w-0">
+          {previews[campaign.id]}
+        </div>
       </div>
 
-      <div className="ads-preview-footer">
-        Illustrative advertising preview
+      {/* Preview footer */}
+      <div className="flex items-center gap-2 border-t border-[#DFE9E3] px-4 py-3 sm:px-5">
+
+        <span className="h-2 w-2 shrink-0 rounded-full bg-[#287A58]" />
+
+        <p className="text-[11px] text-[#666666]">
+          Illustrative advertising preview
+        </p>
+
       </div>
     </div>
   );
 };
 
+/* =========================================
+   MAIN GOOGLE ADS SERVICES SECTION
+========================================= */
+
 const GoogleAdsServices = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+
   const reducedMotion = useReducedMotion();
+  const sectionId = useId();
+
   const campaign = campaigns[activeIndex];
+  const panelId = `${sectionId}-campaign-details`;
+
+  const getTransition = (delay = 0, duration = 0.65) => ({
+    duration: reducedMotion ? 0 : duration,
+    delay: reducedMotion ? 0 : delay,
+    ease: smoothEase,
+  });
 
   return (
     <section
       id="google-ads-services"
-      className="ads-services"
+      style={{ fontFamily: '"Inter", sans-serif' }}
+      className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20 border-b border-[#E5E5E5]"
     >
-      <div className="ads-container">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
+        <motion.div
+          initial={
+            reducedMotion ? false : { opacity: 0, y: 22 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={getTransition()}
+          className="grid grid-cols-1 lg:grid-cols-12 items-end gap-5 lg:gap-12"
+        >
+
+          <div className="lg:col-span-7">
+
+            <div className="mb-5 flex items-center gap-3">
+
+              <span className="h-[3px] w-9 shrink-0 bg-[#A3F7D2]" />
+
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#287A58]">
+                OUR GOOGLE ADS EXPERTISE
+              </p>
+
+            </div>
+
+            <h2
+              style={headingFont}
+              className="text-[36px] sm:text-[46px] lg:text-[50px] xl:text-[54px] font-medium leading-[1.15] tracking-[-0.035em] text-[#151515]"
+            >
+              The Right Advertising Strategy.
+
+              <span className="mt-1 block text-[#287A58]">
+                For Your Business.
+              </span>
+            </h2>
+
+          </div>
+
+          <p className="lg:col-span-5 text-[16px] sm:text-[17px] lg:text-[18px] leading-[1.8] text-[#666666]">
+            From capturing active searches to reconnecting
+            with interested customers, we manage Google Ads
+            campaigns around your audience, business goals,
+            and advertising budget.
+          </p>
+
+        </motion.div>
+
+        {/* =========================================
+            HORIZONTAL CAMPAIGN NAVIGATION
+        ========================================= */}
 
         <motion.div
           initial={
-            reducedMotion ? false : { opacity: 0, y: 20 }
+            reducedMotion ? false : { opacity: 0, y: 18 }
           }
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease }}
-          className="ads-section-heading"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={getTransition(0.1)}
+          role="group"
+          aria-label="Explore Google Ads campaign types"
+          className="mt-9 sm:mt-11 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-[#E5E5E5]"
         >
-          <span>OUR GOOGLE ADS EXPERTISE</span>
 
-          <h2>
-            The Right Advertising Strategy
-            <strong>For Your Business.</strong>
-          </h2>
+          {campaigns.map((item, index) => {
+            const Icon = item.icon;
+            const isActive = activeIndex === index;
 
-          <p>
-            Different customers require different approaches.
-            From capturing active searches to reconnecting with
-            interested audiences, we manage Google Ads campaigns
-            around your business goals, target market, and
-            advertising budget.
-          </p>
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={isActive}
+                aria-controls={panelId}
+                onClick={() => setActiveIndex(index)}
+                className={`
+                  group relative min-w-0
+                  flex flex-col items-center justify-center
+                  gap-3 px-3 py-5 sm:py-6
+                  text-center cursor-pointer
+                  border-b border-[#E5E5E5]
+                  transition-colors duration-300
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-inset
+                  focus-visible:ring-[#287A58]
+                  ${
+                    isActive
+                      ? "bg-[#E9FBF3] text-[#287A58]"
+                      : "bg-white text-[#555555] hover:bg-[#F3FAF6] hover:text-[#287A58]"
+                  }
+                `}
+              >
+
+                <Icon
+                  aria-hidden="true"
+                  size={27}
+                  strokeWidth={1.6}
+                  className="shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+                />
+
+                <span className="text-[13px] sm:text-[14px] xl:text-[15px] font-medium leading-[1.4]">
+                  {item.shortName}
+                </span>
+
+                {isActive && (
+                  <motion.span
+                    layoutId={`${sectionId}-active-campaign`}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 350,
+                            damping: 32,
+                          }
+                    }
+                    className="absolute bottom-0 left-0 h-[3px] w-full bg-[#287A58]"
+                  />
+                )}
+
+              </button>
+            );
+          })}
+
         </motion.div>
 
-        <div className="ads-main-layout">
+        {/* =========================================
+            ACTIVE CAMPAIGN DETAILS
+        ========================================= */}
 
-          {/* Campaign navigation */}
-          <div className="ads-navigation">
-            <div className="ads-navigation-heading">
-              Explore Campaign Types
-            </div>
+        <div
+          id={panelId}
+          aria-live="polite"
+          className="mt-8 sm:mt-10 min-w-0"
+        >
 
-            {campaigns.map((item, index) => {
-              const Icon = item.icon;
-              const isActive = activeIndex === index;
+          <AnimatePresence mode="wait" initial={false}>
 
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  aria-controls="ads-campaign-details"
-                  onClick={() => setActiveIndex(index)}
-                  className={`ads-navigation-button ${
-                    isActive ? "active" : ""
-                  }`}
+            <motion.article
+              key={campaign.id}
+              initial={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : 12,
+              }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: reducedMotion ? 1 : 0,
+                y: reducedMotion ? 0 : -8,
+              }}
+              transition={getTransition(0, 0.3)}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center"
+            >
+
+              {/* LEFT SIDE — CAMPAIGN INFORMATION */}
+
+              <div className="lg:col-span-6 min-w-0">
+
+                <div className="flex items-center gap-3">
+
+                  <span className="h-[2px] w-7 shrink-0 bg-[#A3F7D2]" />
+
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.13em] text-[#287A58]">
+                    {campaign.name}
+                  </p>
+
+                </div>
+
+                <h3
+                  style={headingFont}
+                  className="mt-4 text-[30px] sm:text-[36px] lg:text-[40px] xl:text-[44px] font-medium leading-[1.2] tracking-tight text-[#151515]"
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="ads-selected-indicator"
-                      className="ads-active-indicator"
-                      transition={
-                        reducedMotion
-                          ? { duration: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 350,
-                              damping: 30,
-                            }
-                      }
-                    />
-                  )}
+                  {campaign.title}
+                </h3>
 
-                  <Icon size={21} strokeWidth={1.7} />
+                <p className="mt-4 text-[16px] sm:text-[17px] text-[#555555] leading-[1.8]">
+                  {campaign.description}
+                </p>
 
-                  <span>{item.name}</span>
+                <p className="mt-3 text-[15px] sm:text-[16px] text-[#666666] leading-[1.8]">
+                  {campaign.details}
+                </p>
 
-                  <ChevronRight size={17} />
-                </button>
-              );
-            })}
+                {/* Campaign deliverables */}
+                <div className="mt-6 border-t border-[#E5E5E5] pt-5">
 
-            <div className="ads-contact">
-              <h3>Need a tailored PPC strategy?</h3>
+                  <h4
+                    style={headingFont}
+                    className="text-[23px] sm:text-[25px] font-medium text-[#151515]"
+                  >
+                    What's Included.
+                  </h4>
 
-              <p>
-                Let's identify the campaign types that make
-                sense for your business and advertising goals.
-              </p>
+                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3">
 
-              <a href="/#contact">
-                Discuss Your Campaign
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
+                    {campaign.features.map((feature, index) => (
+                      <motion.li
+                        key={feature}
+                        initial={
+                          reducedMotion
+                            ? false
+                            : { opacity: 0, y: 5 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={getTransition(index * 0.06, 0.3)}
+                        className="flex items-start gap-2.5"
+                      >
 
-          {/* Selected campaign */}
-          <div
-            id="ads-campaign-details"
-            className="ads-details"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.article
-                key={campaign.id}
-                initial={
-                  reducedMotion
-                    ? false
-                    : { opacity: 0, y: 10 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                exit={{
-                  opacity: 0,
-                  y: reducedMotion ? 0 : -6,
-                }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.28,
-                  ease,
-                }}
-              >
+                        <CheckCircle2
+                          aria-hidden="true"
+                          size={19}
+                          strokeWidth={1.8}
+                          className="mt-0.5 shrink-0 text-[#287A58]"
+                        />
+
+                        <span className="text-[14px] sm:text-[15px] leading-[1.65] text-[#444444]">
+                          {feature}
+                        </span>
+
+                      </motion.li>
+                    ))}
+
+                  </ul>
+                </div>
+
+                {/* Contact button */}
+                <motion.a
+                  href="/#contact"
+                  whileHover={{ y: reducedMotion ? 0 : -3 }}
+                  whileTap={{ scale: reducedMotion ? 1 : 0.98 }}
+                  className="group mt-6 inline-flex items-center justify-center gap-3 rounded-xl bg-[#A3F7D2] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#151515] transition-colors duration-300 hover:bg-[#82E8BC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#287A58] focus-visible:ring-offset-4"
+                >
+                  Discuss Your Campaign
+
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={19}
+                    strokeWidth={1.8}
+                    className="shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                  />
+
+                </motion.a>
+
+              </div>
+
+              {/* RIGHT SIDE — SERVICE-SPECIFIC PREVIEW */}
+
+              <div className="lg:col-span-6 min-w-0">
+
                 <CampaignPreview
                   campaign={campaign}
                   reducedMotion={reducedMotion}
                 />
 
-                <div className="ads-detail-label">
-                  <span>{campaign.name}</span>
-                  <span>{campaign.id} / 06</span>
-                </div>
+              </div>
 
-                <h3 className="ads-detail-title">
-                  {campaign.title}
-                </h3>
+            </motion.article>
 
-                <p className="ads-detail-text">
-                  {campaign.description}
-                </p>
+          </AnimatePresence>
 
-                <p className="ads-detail-text">
-                  {campaign.details}
-                </p>
-
-                <div className="ads-features">
-                  <h4>What's included</h4>
-
-                  <div className="ads-feature-grid">
-                    {campaign.features.map((feature) => (
-                      <div key={feature}>
-                        <CheckCircle2
-                          size={17}
-                          strokeWidth={1.7}
-                        />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.article>
-            </AnimatePresence>
-          </div>
         </div>
+
       </div>
-
-      <style>{`
-        .ads-services {
-          background: #02040A;
-          padding: 85px 0;
-          overflow: hidden;
-          color: #fff;
-        }
-
-        .ads-services * {
-          box-sizing: border-box;
-        }
-
-        .ads-container {
-          width: 100%;
-          max-width: 1440px;
-          margin: 0 auto;
-          padding: 0 36px;
-        }
-
-        .ads-section-heading {
-          max-width: 780px;
-          margin: 0 auto 55px;
-          text-align: center;
-        }
-
-        .ads-section-heading > span {
-          color: #5084E8;
-          font-size: 12px;
-          letter-spacing: 1.5px;
-          font-weight: 600;
-        }
-
-        .ads-section-heading h2 {
-          margin: 16px 0 0;
-          color: white;
-          font-size: clamp(30px, 3.5vw, 48px);
-          font-weight: 600;
-          line-height: 1.2;
-          letter-spacing: -1px;
-        }
-
-        .ads-section-heading h2 strong {
-          display: block;
-          color: #5084E8;
-          font-weight: 600;
-        }
-
-        .ads-section-heading p {
-          color: #94A3B8;
-          font-size: 15px;
-          line-height: 1.85;
-          margin: 20px auto 0;
-          max-width: 700px;
-        }
-
-        .ads-main-layout {
-          display: grid;
-          grid-template-columns: minmax(0, 0.8fr)
-                                 minmax(0, 1.2fr);
-          gap: 60px;
-          align-items: start;
-        }
-
-        .ads-navigation,
-        .ads-details {
-          min-width: 0;
-        }
-
-        .ads-navigation-heading {
-          color: #94A3B8;
-          font-size: 11px;
-          letter-spacing: 1px;
-          text-transform: uppercase;
-          padding-bottom: 18px;
-        }
-
-        .ads-navigation-button {
-          position: relative;
-          width: 100%;
-          display: flex;
-          align-items: center;
-          gap: 15px;
-          padding: 22px 18px;
-          border: 0;
-          border-bottom: 1px solid #222C3A;
-          background: transparent;
-          color: #94A3B8;
-          font-family: inherit;
-          font-size: 15px;
-          text-align: left;
-          cursor: pointer;
-          transition: background 0.25s, color 0.25s;
-        }
-
-        .ads-navigation-button:first-of-type {
-          border-top: 1px solid #222C3A;
-        }
-
-        .ads-navigation-button > span:not(.ads-active-indicator) {
-          flex: 1;
-          font-weight: 500;
-        }
-
-        .ads-navigation-button svg {
-          flex-shrink: 0;
-        }
-
-        .ads-navigation-button.active {
-          background: #101A2A;
-          color: #fff;
-        }
-
-        .ads-navigation-button.active svg {
-          color: #6095F5;
-        }
-
-        .ads-navigation-button:hover {
-          background: #0D1522;
-          color: #fff;
-        }
-
-        .ads-navigation-button:focus-visible {
-          outline: 2px solid #5084E8;
-          outline-offset: 3px;
-        }
-
-        .ads-active-indicator {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          width: 3px;
-          background: #5084E8;
-        }
-
-        .ads-contact {
-          margin-top: 32px;
-        }
-
-        .ads-contact h3 {
-          margin: 0;
-          font-size: 17px;
-          color: #fff;
-          font-weight: 600;
-        }
-
-        .ads-contact p {
-          color: #94A3B8;
-          font-size: 14px;
-          line-height: 1.8;
-          margin: 12px 0;
-        }
-
-        .ads-contact a {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          color: #6095F5;
-          font-size: 14px;
-          text-decoration: none;
-          margin-top: 8px;
-        }
-
-        /* Shared preview frame */
-
-        .ads-preview-frame {
-          overflow: hidden;
-          border: 1px solid #263142;
-          background: #0A0F18;
-          border-radius: 12px;
-        }
-
-        .ads-preview-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-          padding: 20px;
-          border-bottom: 1px solid #263142;
-        }
-
-        .ads-preview-header > div {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          color: #6095F5;
-        }
-
-        .ads-preview-header span {
-          color: #F1F5F9;
-          font-size: 14px;
-          font-weight: 600;
-        }
-
-        .ads-preview-header small {
-          color: #94A3B8;
-          font-size: 11px;
-        }
-
-        .ads-preview-body {
-          padding: 20px;
-        }
-
-        .ads-preview-footer {
-          padding: 13px 20px;
-          border-top: 1px solid #263142;
-          color: #94A3B8;
-          font-size: 11px;
-        }
-
-        /* Google Search */
-
-        .ads-search-preview {
-          background: #F8FAFC;
-          padding: 24px;
-          border-radius: 6px;
-          color: #111827;
-          min-height: 310px;
-        }
-
-        .ads-google-word {
-          font-size: 34px;
-          font-weight: 600;
-          letter-spacing: -2px;
-          text-align: center;
-          margin-bottom: 17px;
-        }
-
-        .ads-search-input,
-        .ads-shopping-header {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          border: 1px solid #D1D5DB;
-          background: white;
-          border-radius: 30px;
-          padding: 12px 16px;
-          color: #475569;
-          font-size: 12px;
-        }
-
-        .ads-search-tabs {
-          display: flex;
-          gap: 20px;
-          border-bottom: 1px solid #DCE1E8;
-          padding: 17px 0 10px;
-          color: #64748B;
-          font-size: 11px;
-        }
-
-        .ads-search-tabs span:first-child {
-          color: #2563EB;
-          font-weight: 600;
-        }
-
-        .ads-search-result {
-          padding-top: 17px;
-        }
-
-        .ads-search-result > small {
-          color: #111827;
-          font-size: 10px;
-          font-weight: 600;
-        }
-
-        .ads-search-brand {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-top: 12px;
-        }
-
-        .ads-brand-avatar {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 34px;
-          height: 34px;
-          flex-shrink: 0;
-          border-radius: 50%;
-          background: #14243C;
-          color: white;
-          font-size: 11px;
-          font-weight: 700;
-        }
-
-        .ads-search-brand strong,
-        .ads-search-brand span {
-          display: block;
-          font-size: 11px;
-        }
-
-        .ads-search-brand span {
-          margin-top: 3px;
-          color: #64748B;
-        }
-
-        .ads-search-result h4 {
-          margin: 14px 0 0;
-          color: #1A0DAB;
-          font-weight: 500;
-          font-size: 18px;
-          line-height: 1.4;
-        }
-
-        .ads-search-result p {
-          color: #475569;
-          font-size: 12px;
-          line-height: 1.7;
-          margin-top: 8px;
-        }
-
-        .ads-search-links {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 15px;
-          color: #1A0DAB;
-          font-size: 11px;
-          margin-top: 12px;
-        }
-
-        /* Display advertising */
-
-        .ads-display-preview {
-          overflow: hidden;
-          background: white;
-          border-radius: 6px;
-          color: #111827;
-        }
-
-        .ads-browser-header {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          background: #E2E8F0;
-          padding: 12px;
-          color: #64748B;
-        }
-
-        .ads-browser-dots {
-          display: flex;
-          gap: 4px;
-        }
-
-        .ads-browser-dots i {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #94A3B8;
-        }
-
-        .ads-browser-address {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex: 1;
-          gap: 7px;
-          padding: 6px;
-          border-radius: 4px;
-          background: #F8FAFC;
-          font-size: 10px;
-        }
-
-        .ads-publisher {
-          padding: 20px;
-        }
-
-        .ads-publisher-heading {
-          font-family: Georgia, serif;
-          font-size: 20px;
-          letter-spacing: 1px;
-          text-align: center;
-          font-weight: 700;
-        }
-
-        .ads-publisher-nav {
-          border-top: 1px solid #D1D5DB;
-          border-bottom: 1px solid #D1D5DB;
-          margin: 14px 0;
-          padding: 9px 0;
-          text-align: center;
-          font-size: 10px;
-          color: #64748B;
-        }
-
-        .ads-display-layout {
-          display: grid;
-          grid-template-columns: minmax(0, 1.15fr)
-                                 minmax(0, 0.85fr);
-          gap: 16px;
-        }
-
-        .ads-publisher-article img {
-          width: 100%;
-          height: 110px;
-          display: block;
-          object-fit: cover;
-        }
-
-        .ads-publisher-article h4 {
-          margin: 12px 0;
-          font-family: Georgia, serif;
-          font-size: 15px;
-          line-height: 1.4;
-        }
-
-        .ads-placeholder-line {
-          height: 4px;
-          margin-top: 8px;
-          background: #CBD5E1;
-          border-radius: 2px;
-        }
-
-        .ads-display-banner {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: 18px;
-          background: #102B55;
-          color: white;
-        }
-
-        .ads-display-banner > small {
-          color: #93B9EE;
-          font-size: 9px;
-          margin-bottom: 17px;
-        }
-
-        .ads-banner-brand {
-          font-size: 13px;
-          font-weight: 700;
-        }
-
-        .ads-banner-brand span {
-          color: #60A5FA;
-        }
-
-        .ads-display-banner h4 {
-          margin: 13px 0;
-          color: white;
-          font-size: clamp(16px, 2vw, 24px);
-          font-weight: 600;
-          line-height: 1.2;
-        }
-
-        .ads-display-banner p {
-          color: #BACBE4;
-          font-size: 11px;
-          line-height: 1.6;
-        }
-
-        .ads-banner-cta {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 5px;
-          padding: 8px;
-          background: #2563EB;
-          font-size: 10px;
-          border-radius: 3px;
-          margin-top: 16px;
-        }
-
-        /* Shopping ads */
-
-        .ads-shopping-preview {
-          background: #F8FAFC;
-          padding: 20px;
-          border-radius: 6px;
-        }
-
-        .ads-shopping-sponsored {
-          color: #111827;
-          font-size: 12px;
-          font-weight: 600;
-          margin: 20px 0 12px;
-        }
-
-        .ads-products {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 10px;
-        }
-
-        .ads-product {
-          overflow: hidden;
-          border: 1px solid #DCE1E8;
-          border-radius: 7px;
-          background: white;
-        }
-
-        .ads-product-image {
-          aspect-ratio: 1 / 1;
-          overflow: hidden;
-          background: #E2E8F0;
-        }
-
-        .ads-product-image img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform 0.5s;
-        }
-
-        .ads-product:hover img {
-          transform: scale(1.06);
-        }
-
-        .ads-product-info {
-          padding: 13px 10px;
-        }
-
-        .ads-product-info h4 {
-          min-height: 32px;
-          color: #1A0DAB;
-          font-size: 12px;
-          font-weight: 500;
-          line-height: 1.4;
-          margin: 0 0 8px;
-        }
-
-        .ads-product-info strong {
-          display: block;
-          color: #111827;
-          font-size: 17px;
-          font-weight: 600;
-        }
-
-        .ads-product-info span {
-          display: block;
-          margin-top: 7px;
-          font-size: 10px;
-          color: #475569;
-        }
-
-        .ads-product-info small {
-          display: block;
-          margin-top: 5px;
-          font-size: 9px;
-          color: #64748B;
-        }
-
-        /* YouTube preview */
-
-        .ads-youtube-preview {
-          background: #10141B;
-          border-radius: 6px;
-          overflow: hidden;
-        }
-
-        .ads-youtube-brand {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 14px;
-          font-size: 17px;
-          font-weight: 700;
-        }
-
-        .ads-youtube-logo {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 25px;
-          height: 17px;
-          background: #FF0000;
-          border-radius: 5px;
-        }
-
-        .ads-video-screen {
-          position: relative;
-          aspect-ratio: 16 / 9;
-          min-height: 180px;
-          overflow: hidden;
-        }
-
-        .ads-video-screen > img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-
-        .ads-video-overlay {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          background: rgba(0, 0, 0, 0.48);
-          text-align: center;
-          padding: 16px;
-        }
-
-        .ads-video-overlay > span {
-          font-size: 10px;
-          letter-spacing: 3px;
-        }
-
-        .ads-video-overlay h4 {
-          margin: 10px 0;
-          font-size: clamp(20px, 3vw, 34px);
-          line-height: 1.2;
-          font-weight: 600;
-          color: white;
-        }
-
-        .ads-video-play {
-          width: 44px;
-          height: 44px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          border: 1px solid rgba(255,255,255,0.5);
-          background: rgba(0,0,0,0.4);
-          border-radius: 50%;
-          margin-top: 9px;
-        }
-
-        .ads-video-sponsored {
-          position: absolute;
-          top: 10px;
-          left: 10px;
-          background: rgba(0,0,0,0.65);
-          padding: 5px 8px;
-          color: #fff;
-          font-size: 9px;
-        }
-
-        .ads-video-controls {
-          position: absolute;
-          bottom: 9px;
-          left: 12px;
-          right: 12px;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .ads-video-controls span {
-          flex: 1;
-          font-size: 10px;
-        }
-
-        .ads-video-progress {
-          position: absolute;
-          bottom: 0;
-          width: 100%;
-          height: 3px;
-          background: rgba(255,255,255,0.3);
-        }
-
-        .ads-video-progress > div {
-          height: 100%;
-          background: #FF0000;
-        }
-
-        .ads-video-details {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 16px;
-        }
-
-        .ads-video-details strong {
-          display: block;
-          font-size: 13px;
-        }
-
-        .ads-video-details small {
-          display: block;
-          margin-top: 5px;
-          font-size: 10px;
-          color: #94A3B8;
-        }
-
-        /* Performance Max network */
-
-        .ads-network {
-          position: relative;
-          height: 330px;
-          width: 100%;
-          max-width: 540px;
-          margin: 10px auto;
-        }
-
-        .ads-network-lines {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-        }
-
-        .ads-network-position {
-          position: absolute;
-          transform: translate(-50%, -50%);
-        }
-
-        .ads-network-node {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 9px;
-          width: 96px;
-          height: 72px;
-          background: #111D2E;
-          border: 1px solid #34547E;
-          border-radius: 8px;
-          color: #6095F5;
-        }
-
-        .ads-network-node span {
-          color: #CBD5E1;
-          font-size: 11px;
-        }
-
-        .ads-network-center {
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          width: 135px;
-          height: 135px;
-          border: 1px solid #5084E8;
-          border-radius: 50%;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          gap: 9px;
-          background: #14243D;
-          color: #6095F5;
-        }
-
-        .ads-network-center strong {
-          color: #fff;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        .ads-network-center small {
-          color: #94A3B8;
-          font-size: 10px;
-        }
-
-        /* Remarketing journey */
-
-        .ads-remarketing {
-          max-width: 420px;
-          margin: 0 auto;
-        }
-
-        .ads-journey-step {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 13px 15px;
-          border: 1px solid #2A3B55;
-          border-radius: 7px;
-          background: #101A2A;
-        }
-
-        .ads-journey-icon {
-          width: 38px;
-          height: 38px;
-          flex-shrink: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: #192C47;
-          border-radius: 6px;
-          color: #6095F5;
-        }
-
-        .ads-journey-step > div:nth-child(2) {
-          flex: 1;
-        }
-
-        .ads-journey-step strong {
-          display: block;
-          color: #E2E8F0;
-          font-size: 13px;
-          font-weight: 500;
-        }
-
-        .ads-journey-step small {
-          display: block;
-          margin-top: 5px;
-          color: #94A3B8;
-          font-size: 11px;
-          line-height: 1.5;
-        }
-
-        .ads-journey-number {
-          font-size: 11px;
-          color: #6095F5;
-        }
-
-        .ads-journey-arrow {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 24px;
-          color: #5084E8;
-        }
-
-        /* Campaign content */
-
-        .ads-detail-label {
-          display: flex;
-          justify-content: space-between;
-          gap: 15px;
-          margin-top: 24px;
-          padding-bottom: 15px;
-          border-bottom: 1px solid #222C3A;
-          color: #6095F5;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
-        }
-
-        .ads-detail-title {
-          color: #fff;
-          font-size: clamp(26px, 2.8vw, 36px);
-          line-height: 1.25;
-          letter-spacing: -0.5px;
-          font-weight: 600;
-          margin: 22px 0 0;
-        }
-
-        .ads-detail-text {
-          font-size: 15px;
-          line-height: 1.85;
-          color: #A1AAB9;
-          margin: 16px 0 0;
-        }
-
-        .ads-features {
-          border-top: 1px solid #222C3A;
-          padding-top: 22px;
-          margin-top: 25px;
-        }
-
-        .ads-features h4 {
-          margin: 0 0 20px;
-          font-size: 15px;
-          font-weight: 600;
-          color: white;
-        }
-
-        .ads-feature-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
-        }
-
-        .ads-feature-grid > div {
-          display: flex;
-          align-items: flex-start;
-          gap: 9px;
-          font-size: 13px;
-          color: #CBD5E1;
-          line-height: 1.6;
-        }
-
-        .ads-feature-grid svg {
-          flex-shrink: 0;
-          color: #5084E8;
-          margin-top: 2px;
-        }
-
-        @media (max-width: 1050px) {
-          .ads-main-layout {
-            gap: 30px;
-          }
-
-          .ads-navigation-button {
-            padding: 18px 14px;
-          }
-
-          .ads-preview-body {
-            padding: 15px;
-          }
-        }
-
-        @media (max-width: 800px) {
-          .ads-main-layout {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 32px;
-          }
-
-          .ads-container {
-            padding: 0 24px;
-          }
-
-          .ads-contact {
-            display: none;
-          }
-
-          .ads-services {
-            padding: 65px 0;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .ads-container {
-            padding: 0 18px;
-          }
-
-          .ads-section-heading {
-            margin-bottom: 35px;
-          }
-
-          .ads-section-heading p,
-          .ads-detail-text {
-            font-size: 14px;
-          }
-
-          .ads-preview-header {
-            padding: 15px;
-          }
-
-          .ads-preview-header small {
-            display: none;
-          }
-
-          .ads-preview-body {
-            padding: 10px;
-          }
-
-          .ads-search-preview,
-          .ads-shopping-preview,
-          .ads-publisher {
-            padding: 14px;
-          }
-
-          .ads-products {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-
-          .ads-display-layout {
-            gap: 10px;
-          }
-
-          .ads-display-banner {
-            padding: 10px;
-          }
-
-          .ads-network {
-            height: 290px;
-          }
-
-          .ads-network-node {
-            width: 67px;
-            height: 60px;
-          }
-
-          .ads-network-center {
-            width: 105px;
-            height: 105px;
-          }
-
-          .ads-network-center strong {
-            font-size: 10px;
-          }
-
-          .ads-feature-grid {
-            grid-template-columns: minmax(0, 1fr);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .ads-services *,
-          .ads-services *::before,
-          .ads-services *::after {
-            transition: none !important;
-          }
-
-          .ads-product:hover img {
-            transform: none;
-          }
-        }
-      `}</style>
     </section>
   );
 };

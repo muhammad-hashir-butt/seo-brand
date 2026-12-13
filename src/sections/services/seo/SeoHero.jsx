@@ -1,14 +1,21 @@
+
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, TrendingUp, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Search,
+  Target,
+  Link2,
+  CheckCircle2,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
-const seoStats = [
-  { value: "+285%", label: "Avg. Organic Lift" },
-  { value: "Top 3", label: "Commercial Focus" },
-  { value: "100%", label: "White-Hat SEO" },
+const seoHighlights = [
+  "Technical SEO",
+  "Keyword Research",
+  "Content Optimization",
 ];
 
 const SeoHero = () => {
@@ -16,191 +23,245 @@ const SeoHero = () => {
 
   return (
     <section
+      className="relative overflow-hidden bg-white border-b border-[#EAEAEA]"
       style={{
         paddingTop: "136px",
         paddingBottom: "88px",
-        minHeight: "88vh",
       }}
-      className="relative flex items-center overflow-hidden bg-[#02040A] border-b border-white/10"
     >
-      {/* Subtle Bottom Dark-Blue Glow */}
+      {/* SUBTLE BACKGROUND ACCENT */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-[radial-gradient(ellipse_70%_60%_at_70%_100%,rgba(22,78,196,0.24),rgba(10,32,90,0.08)_55%,transparent_80%)]"
+        className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[#A3F7D2]/15 blur-[120px] pointer-events-none"
       />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* LEFT COLUMN: Clean SEO Editorial Block */}
-          <div className="w-full space-y-6">
-            <motion.p
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          {/* LEFT CONTENT */}
+          <div className="lg:col-span-7 space-y-6">
+
+            <motion.div
               initial={{ opacity: 0, x: -35 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.65, ease: smoothEase }}
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]"
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="flex items-center gap-3"
             >
-              SEARCH ENGINE OPTIMIZATION
-            </motion.p>
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold leading-[1.1] tracking-[-0.03em]">
-              <motion.span
-                initial={{ opacity: 0, x: -70 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: smoothEase }}
-                className="block text-[#F5F7FA]"
-              >
-                Rank Higher.
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, x: 70 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.1, ease: smoothEase }}
-                className="block text-[#5285F5] mt-1.5"
-              >
-                Capture Buyer Demand.
-              </motion.span>
-            </h1>
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+                SEARCH ENGINE OPTIMIZATION
+              </p>
+            </motion.div>
 
-            <motion.p
-              initial={{ opacity: 0, x: -45 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.75, delay: 0.18, ease: smoothEase }}
-              className="text-[15px] sm:text-[16.5px] font-normal text-[#A5ADBC] max-w-xl leading-[1.72]"
-            >
-              We turn Google search into a predictable lead channel—combining
-              clean technical architecture, commercial keyword targeting, and
-              white-hat authority links that outrank entrenched competitors.
-            </motion.p>
-
-            {/* 3 Unboxed SEO Proof Metrics */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
+            {/* MAIN HEADING */}
+            <motion.h1
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.28, ease: smoothEase }}
-              style={{ paddingTop: "12px", paddingBottom: "4px" }}
-              className="grid grid-cols-3 gap-4 border-y border-white/10 py-5 max-w-lg"
+              transition={{ duration: 0.8, ease: smoothEase }}
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+              }}
+              className="text-[42px] sm:text-[52px] lg:text-[62px] font-medium text-[#151515] leading-[1.13] tracking-[-0.035em]"
             >
-              {seoStats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    {stat.value}
-                  </div>
-                  <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
+              Rank Higher.
+
+              <span className="block text-[#287A58] mt-1">
+                Capture Buyer Demand.
+              </span>
+            </motion.h1>
+
+            {/* DESCRIPTION */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.15,
+                ease: smoothEase,
+              }}
+              className="max-w-[590px] text-[16px] sm:text-[18px] text-[#626262] leading-[1.85]"
+            >
+              Help potential customers find your business when they search
+              for the products and services you offer. We combine technical
+              improvements, targeted keyword research, relevant content,
+              and website authority to strengthen your organic search
+              visibility and attract qualified visitors.
+            </motion.p>
+
+            {/* SEO HIGHLIGHTS */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.25,
+                ease: smoothEase,
+              }}
+              className="flex flex-wrap gap-x-6 gap-y-3 py-5 border-y border-[#EAEAEA]"
+            >
+              {seoHighlights.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2"
+                >
+                  <CheckCircle2 className="w-[17px] h-[17px] text-[#287A58]" />
+
+                  <span className="text-sm font-medium text-[#444444]">
+                    {item}
+                  </span>
                 </div>
               ))}
             </motion.div>
 
-            {/* Clean Action Buttons */}
-            <div
-              style={{ paddingTop: "8px" }}
-              className="flex flex-wrap items-center gap-4"
+            {/* BUTTONS */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.35,
+                ease: smoothEase,
+              }}
+              className="flex flex-wrap items-center gap-4 pt-2"
             >
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, x: -35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.65, delay: 0.36, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 group"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm font-bold transition-colors duration-200 group"
               >
-                <span>Request Free SEO Audit</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                Request Free SEO Audit
+
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
               </motion.a>
 
               <motion.button
                 type="button"
-                initial={{ opacity: 0, x: 35 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.65, delay: 0.4, ease: smoothEase }}
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   navigate("/our-work");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
                 }}
-                className="px-6 py-3 rounded-lg border border-white/25 text-white hover:bg-white hover:text-[#04070F] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-[#DCDCDC] bg-white hover:bg-[#F3FCF7] hover:border-[#A3F7D2] text-[#252525] text-sm font-semibold transition-all duration-200 cursor-pointer"
               >
-                View SEO Case Studies
+                View Our Work
+
+                <ArrowRight className="w-4 h-4" />
               </motion.button>
-            </div>
+            </motion.div>
+
           </div>
 
-          {/* RIGHT COLUMN: Distinct Corner-Offset SEO Visual + White Touch Card */}
-          <div className="w-full relative flex items-center justify-center">
-            <div
-              className="relative w-full"
-              style={{ maxWidth: "480px", paddingBottom: "28px" }}
-            >
-              {/* Subtle Royal-Blue Offset Backplate */}
-              <motion.div
-                initial={{ opacity: 0, x: 40, y: -20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.15, ease: smoothEase }}
-                style={{
-                  position: "absolute",
-                  top: "14px",
-                  right: "-14px",
-                  bottom: "14px",
-                  left: "18px",
-                  borderRadius: "18px",
-                  border: "1px solid rgba(59, 130, 246, 0.4)",
-                  backgroundColor: "rgba(11, 23, 54, 0.45)",
-                }}
+          {/* RIGHT IMAGE SHOWCASE */}
+          <motion.div
+            initial={{ opacity: 0, x: 55 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: 0.85,
+              delay: 0.15,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5 w-full"
+          >
+
+            <div className="relative max-w-[500px] mx-auto">
+
+              {/* DECORATIVE MINT BACKGROUND */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-4 -right-4 w-36 h-36 rounded-full bg-[#A3F7D2]/60 blur-[1px]"
               />
 
-              {/* Main Modern Dark Analytics Laptop Image sliding from Right */}
-              <motion.div
-                initial={{ opacity: 0, x: 80 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }}
-                className="relative z-10 rounded-2xl overflow-hidden border border-white/15 bg-[#080E1D] shadow-[0_25px_60px_rgba(0,0,0,0.8)] group"
-              >
+              {/* MAIN IMAGE CARD */}
+              <div className="relative z-10 group isolate overflow-hidden rounded-[22px] h-[390px] sm:h-[460px] lg:h-[490px] bg-[#17231D] shadow-[0_18px_50px_rgba(0,0,0,0.12)] cursor-pointer">
+
+                {/* UPDATED SEO IMAGE */}
                 <img
-                  src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=950"
-                  alt="Modern Dark Mode SEO Analytics Dashboard"
-                  referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "330px", objectFit: "cover" }}
-                  className="transition-transform duration-500 ease-out group-hover:scale-105"
+                  src="https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="SEO performance analysis and digital marketing strategy"
+                  loading="eager"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
 
-                {/* Top-Right Clean Search Tag */}
-                <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#04070F]/85 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
-                  <Search className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Organic Search Engine</span>
-                </div>
-              </motion.div>
+                {/* IMAGE OVERLAY */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101914]/90 via-[#101914]/10 to-[#101914]/10 group-hover:from-[#101914]/95 group-hover:via-[#101914]/30 transition-all duration-500" />
 
-              {/* Floating Crisp White Proof Card overlapping Bottom-Left */}
-              <motion.div
-                initial={{ opacity: 0, x: -45, y: 20 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3, ease: smoothEase }}
-                whileHover={{ y: -4 }}
-                style={{
-                  position: "relative",
-                  zIndex: 20,
-                  marginTop: "-44px",
-                  marginLeft: "-12px",
-                  maxWidth: "300px",
-                  padding: "16px 20px",
-                }}
-                className="rounded-xl bg-white text-[#04070F] shadow-2xl border border-slate-200 flex items-center gap-3.5"
-              >
-                <div className="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5" />
+                {/* TOP CATEGORY */}
+                <div className="absolute top-5 left-5 right-5 z-10 flex items-center justify-between gap-3">
+
+                  <span className="inline-flex items-center px-4 py-2.5 rounded-lg bg-white/95 backdrop-blur-sm text-[#222222] text-[10px] sm:text-xs font-bold tracking-wider">
+                    SEO STRATEGY
+                  </span>
+
+                  <span className="w-12 h-12 rounded-full bg-[#A3F7D2] flex items-center justify-center shrink-0 shadow-lg transition-transform duration-300 group-hover:rotate-12">
+                    <Search className="w-5 h-5 text-[#151515]" />
+                  </span>
+
                 </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                    Page #1 Visibility
+
+                {/* BOTTOM CONTENT REVEAL */}
+                <div
+                  className="
+                    absolute bottom-0 left-0 right-0 z-10
+                    p-5 sm:p-7
+                    bg-gradient-to-t from-[#101914] via-[#101914]/95 to-[#101914]/60
+                    max-h-[150px] md:max-h-[155px]
+                    group-hover:max-h-[290px]
+                    transition-[max-height] duration-500 ease-out
+                    overflow-hidden
+                  "
+                >
+
+                  <p className="text-[#A3F7D2] text-xs sm:text-sm font-bold tracking-[0.16em] mb-2">
+                    01 / ORGANIC SEARCH
                   </p>
-                  <p className="text-sm font-bold text-[#04070F]">
-                    +310% Organic Lead Growth
-                  </p>
+
+                  {/* TITLE ALWAYS VISIBLE */}
+                  <h2
+                    style={{
+                      fontFamily: '"Playfair Display", Georgia, serif',
+                    }}
+                    className="text-[26px] sm:text-[32px] lg:text-[34px] font-medium text-white leading-[1.2]"
+                  >
+                    Visibility That Matters.
+                  </h2>
+
+                  {/* DESCRIPTION REVEALS ON HOVER */}
+                  <div
+                    className="
+                      opacity-100 max-h-24 translate-y-0 mt-3
+                      md:opacity-0 md:max-h-0 md:translate-y-5 md:mt-0
+                      md:group-hover:opacity-100
+                      md:group-hover:max-h-24
+                      md:group-hover:translate-y-0
+                      md:group-hover:mt-3
+                      transition-all duration-500 ease-out
+                    "
+                  >
+                    <p className="text-[13px] sm:text-[15px] text-white/85 leading-[1.7] max-w-[400px]">
+                      Discover how targeted keywords, relevant content,
+                      technical SEO, and website authority help your
+                      business reach the right audience.
+                    </p>
+
+                    <div className="mt-4 h-[2px] w-12 bg-[#A3F7D2] transition-all duration-500 md:group-hover:w-20" />
+                  </div>
+
                 </div>
-              </motion.div>
+
+              </div>
+
+              {/* NO FLOATING CARD */}
+
             </div>
-          </div>
+          </motion.div>
+
         </div>
       </div>
     </section>

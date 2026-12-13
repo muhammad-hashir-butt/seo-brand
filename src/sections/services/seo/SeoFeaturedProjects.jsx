@@ -1,6 +1,16 @@
+
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, TrendingUp, CheckCircle2 } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+import {
+  ArrowUpRight,
+  TrendingUp,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const smoothEase = [0.22, 1, 0.36, 1];
@@ -12,9 +22,10 @@ const featuredProjects = [
     category: "Commercial & Local SEO",
     headline: "+310% Organic Consultation Leads",
     summary:
-      "Restructured commercial tax-planning pages, added JSON-LD FAQ schema, and ranked #1 across Chicago local search.",
+      "Improved commercial tax-planning pages, implemented structured data, and strengthened local search visibility to connect the business with customers searching for professional tax and accounting services.",
     image:
-      "https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Accounting professionals working on financial documents",
     metrics: [
       { label: "Organic Traffic", value: "+310%" },
       { label: "Top-3 Keywords", value: "24 Terms" },
@@ -27,9 +38,10 @@ const featuredProjects = [
     category: "Multi-Location & Technical SEO",
     headline: "#1 Map Pack Across 6 Regional Cities",
     summary:
-      "Fixed Core Web Vitals bottlenecks, launched dedicated city clinic hubs, and accelerated five-star patient review velocity.",
+      "Improved website performance, developed location-specific clinic pages, and strengthened local search optimization to help patients discover relevant healthcare services.",
     image:
-      "https://images.pexels.com/photos/7579831/pexels-photo-7579831.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/7579831/pexels-photo-7579831.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Healthcare professionals in a modern clinical environment",
     metrics: [
       { label: "Patient Bookings", value: "+190%" },
       { label: "Page Speed", value: "98 / 100" },
@@ -42,9 +54,10 @@ const featuredProjects = [
     category: "B2B Content & AI Visibility",
     headline: "+410% Organic Demo Requests",
     summary:
-      "Built buyer-intent software comparison pages and earned high-DR editorial links that put Northstar inside ChatGPT and Google page one.",
+      "Developed buyer-focused software comparison pages, improved technical SEO, and strengthened website authority through relevant editorial links and informative content.",
     image:
-      "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=950",
+      "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    alt: "Technology professionals working on software solutions",
     metrics: [
       { label: "Demo Signups", value: "+410%" },
       { label: "Page-1 Keywords", value: "65+ Terms" },
@@ -56,90 +69,162 @@ const featuredProjects = [
 const SeoFeaturedProjects = () => {
   const [activeIdx, setActiveIdx] = useState(0);
   const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
+
   const activeProject = featuredProjects[activeIdx];
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="seo-featured-projects"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-b border-[#E5E5E5]"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Top Asymmetric Header */}
-        <div
-          style={{ marginBottom: "52px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end"
-        >
+
+      {/* SUBTLE MINT BACKGROUND ACCENT */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 right-0 w-[450px] h-[450px] rounded-full bg-[#A3F7D2]/15 blur-[130px] pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-end mb-12 lg:mb-14">
+
+          {/* LEFT HEADING */}
           <motion.div
-            initial={{ opacity: 0, x: -45 }}
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : -35,
+            }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-7"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-              FEATURED SEO PROJECTS
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-              Explore Recent{" "}
-              <span className="text-[#5285F5]">SEO Projects</span> and Their
-              Search Results
+
+            <div className="flex items-center gap-3 mb-5">
+
+              <span className="w-9 h-[3px] bg-[#A3F7D2]" />
+
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+                FEATURED SEO PROJECTS
+              </p>
+
+            </div>
+
+            <h2
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+              }}
+              className="text-[38px] sm:text-[48px] lg:text-[58px] font-medium leading-[1.12] tracking-[-0.035em] text-[#151515]"
+            >
+              Better Search Visibility.
+
+              <span className="block mt-1 text-[#287A58]">
+                Real Business Opportunities.
+              </span>
             </h2>
+
           </motion.div>
 
+          {/* RIGHT DESCRIPTION */}
           <motion.div
-            initial={{ opacity: 0, x: 45 }}
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 35,
+            }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: smoothEase }}
-            className="space-y-4"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.7,
+              delay: reducedMotion ? 0 : 0.1,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-5"
           >
-            <p className="text-[15px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.72]">
-              See how our SEO campaigns help businesses strengthen visibility,
-              attract qualified buyers, and convert organic traffic into booked
-              pipeline.
+
+            <p className="text-[17px] sm:text-[18px] text-[#555555] leading-[1.85]">
+              Explore how targeted SEO strategies help businesses
+              across different industries improve their search
+              visibility, reach potential customers, and create
+              more opportunities for enquiries and sales.
             </p>
+
             <button
               type="button"
               onClick={() => {
                 navigate("/our-work");
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({
+                  top: 0,
+                  behavior: reducedMotion ? "auto" : "smooth",
+                });
               }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#5285F5] transition-colors cursor-pointer group"
+              className="mt-5 inline-flex items-center gap-2 text-[16px] font-semibold text-[#287A58] hover:text-[#151515] transition-colors duration-200 cursor-pointer group"
             >
-              <span>View All Case Studies</span>
-              <ArrowUpRight className="w-4 h-4 text-blue-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              View All Case Studies
+
+              <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+
             </button>
+
           </motion.div>
+
         </div>
 
-        {/* 2-Column Interactive Project Switcher (50% / 50%) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          {/* LEFT COLUMN: 3 Interactive White-Flip Project Tabs */}
-          <div className="w-full space-y-4">
+        {/* INTERACTIVE PROJECT SHOWCASE */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          {/* LEFT COLUMN: PROJECT SELECTOR */}
+          <div className="lg:col-span-5 w-full space-y-4">
+
             {featuredProjects.map((project, idx) => {
               const isSelected = idx === activeIdx;
 
               return (
-                <motion.div
+                <motion.button
                   key={project.number}
-                  initial={{ opacity: 0, x: -45 }}
+                  type="button"
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    x: reducedMotion ? 0 : -30,
+                  }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.6,
-                    delay: idx * 0.09,
+                    duration: reducedMotion ? 0 : 0.6,
+                    delay: reducedMotion ? 0 : idx * 0.08,
                     ease: smoothEase,
                   }}
-                  whileHover={{ x: 6 }}
+                  whileHover={{
+                    x: reducedMotion ? 0 : 5,
+                  }}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => setActiveIdx(idx)}
-                  style={{ padding: "24px 26px" }}
-                  className={`relative rounded-2xl border cursor-pointer overflow-hidden transition-colors duration-250 ${
-                    isSelected
-                      ? "bg-white text-[#04070F] border-white shadow-[0_20px_50px_rgba(37,99,235,0.2)]"
-                      : "bg-[#070B16] text-white border-white/12 hover:border-blue-500/50"
-                  }`}
+                  onFocus={() => setActiveIdx(idx)}
+                  aria-pressed={isSelected}
+                  className={`
+                    group relative w-full text-left
+                    overflow-hidden rounded-2xl border
+                    p-5 sm:p-7 cursor-pointer
+                    transition-colors duration-300
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#287A58]
+                    ${
+                      isSelected
+                        ? "bg-[#F0FCF6] border-[#A3F7D2] shadow-[0_8px_25px_rgba(40,122,88,0.06)]"
+                        : "bg-white border-[#E5E5E5] hover:border-[#A3F7D2]"
+                    }
+                  `}
                 >
-                  {/* Animated Blue Left Indicator */}
+
+                  {/* ACTIVE MINT INDICATOR */}
                   {isSelected && (
                     <motion.span
                       layoutId="seo-featured-indicator"
@@ -148,135 +233,257 @@ const SeoFeaturedProjects = () => {
                         stiffness: 380,
                         damping: 30,
                       }}
-                      className="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-600"
+                      className="absolute top-0 bottom-0 left-0 w-[4px] bg-[#287A58]"
                     />
                   )}
 
                   <div className="flex items-start justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`text-xs font-bold tracking-widest ${
-                            isSelected ? "text-blue-600" : "text-blue-400"
-                          }`}
-                        >
+
+                    <div className="min-w-0">
+
+                      {/* CATEGORY AND NUMBER */}
+                      <div className="flex flex-wrap items-center gap-2.5 mb-3">
+
+                        <span className="text-sm font-bold tracking-widest text-[#287A58]">
                           {project.number}
                         </span>
-                        <span
-                          className={`text-xs font-medium ${
-                            isSelected ? "text-slate-500" : "text-slate-400"
-                          }`}
-                        >
+
+                        <span className="w-1 h-1 rounded-full bg-[#B5B5B5]" />
+
+                        <span className="text-[12px] sm:text-[13px] font-medium text-[#777777]">
                           {project.category}
                         </span>
+
                       </div>
 
+                      {/* CLIENT NAME */}
                       <h3
-                        className={`text-lg sm:text-xl font-semibold tracking-tight ${
-                          isSelected ? "text-[#04070F]" : "text-white"
-                        }`}
+                        style={{
+                          fontFamily: '"Playfair Display", Georgia, serif',
+                        }}
+                        className="text-[22px] sm:text-[25px] font-medium leading-[1.3] text-[#151515]"
                       >
                         {project.client}
                       </h3>
 
-                      <p
-                        className={`text-sm font-semibold ${
-                          isSelected ? "text-blue-600" : "text-blue-400"
-                        }`}
-                      >
+                      {/* PROJECT RESULT */}
+                      <p className="mt-3 text-[15px] sm:text-[17px] font-semibold text-[#287A58] leading-relaxed">
                         {project.headline}
                       </p>
+
                     </div>
 
-                    <ArrowUpRight
-                      className={`w-5 h-5 shrink-0 mt-1 transition-transform ${
-                        isSelected
-                          ? "text-blue-600 translate-x-0.5 -translate-y-0.5"
-                          : "text-slate-500"
-                      }`}
-                    />
+                    {/* ARROW ICON */}
+                    <span
+                      className={`
+                        w-10 h-10 sm:w-11 sm:h-11
+                        rounded-full shrink-0
+                        flex items-center justify-center
+                        transition-colors duration-300
+                        ${
+                          isSelected
+                            ? "bg-[#A3F7D2] text-[#151515]"
+                            : "bg-[#F5F5F5] text-[#666666]"
+                        }
+                      `}
+                    >
+
+                      <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+
+                    </span>
+
                   </div>
-                </motion.div>
+
+                </motion.button>
               );
             })}
+
           </div>
 
-          {/* RIGHT COLUMN: Live Synchronized Showcase Card */}
+          {/* RIGHT COLUMN: LIVE PROJECT PREVIEW */}
           <motion.div
-            initial={{ opacity: 0, x: 45 }}
+            initial={{
+              opacity: reducedMotion ? 1 : 0,
+              x: reducedMotion ? 0 : 35,
+            }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-            className="w-full"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.75,
+              ease: smoothEase,
+            }}
+            className="lg:col-span-7 w-full min-w-0"
           >
-            <div className="rounded-2xl bg-[#070B16] border border-white/15 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)]">
-              <AnimatePresence mode="wait">
+
+            <div className="relative rounded-[22px] overflow-hidden border border-[#E5E5E5] bg-white shadow-[0_15px_45px_rgba(0,0,0,0.07)]">
+
+              <AnimatePresence mode="wait" initial={false}>
+
                 <motion.div
                   key={activeProject.number}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{
+                    opacity: reducedMotion ? 1 : 0,
+                    y: reducedMotion ? 0 : 12,
+                  }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.28, ease: smoothEase }}
+                  exit={{
+                    opacity: 0,
+                    y: reducedMotion ? 0 : -12,
+                  }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.3,
+                    ease: smoothEase,
+                  }}
                 >
-                  {/* Modern Photo Header */}
-                  <div
-                    style={{ height: "250px" }}
-                    className="relative w-full overflow-hidden bg-[#0A1124]"
-                  >
+
+                  {/* PROJECT IMAGE */}
+                  <div className="relative h-[260px] sm:h-[320px] lg:h-[350px] w-full overflow-hidden bg-[#101814] group">
+
                     <img
                       src={activeProject.image}
-                      alt={activeProject.client}
+                      alt={activeProject.alt}
+                      loading="lazy"
                       referrerPolicy="no-referrer"
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
+                      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
+
+                    {/* IMAGE OVERLAY */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/20 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#101814]/85 via-[#101814]/10 to-transparent"
                     />
 
-                    {/* Floating Top-Left Result Pill */}
-                    <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#04070F]/85 border border-white/15 backdrop-blur-md text-xs font-semibold text-white">
-                      <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{activeProject.headline}</span>
+                    {/* TOP CATEGORY */}
+                    <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-3">
+
+                      <span className="px-4 py-2.5 rounded-lg bg-white/95 backdrop-blur-sm text-[#151515] text-xs sm:text-sm font-semibold">
+                        {activeProject.category}
+                      </span>
+
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full bg-[#A3F7D2] flex items-center justify-center">
+
+                        <TrendingUp className="w-5 h-5 text-[#151515]" />
+
+                      </div>
+
                     </div>
+
+                    {/* BOTTOM IMAGE CONTENT */}
+                    <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
+
+                      <p className="text-xs sm:text-sm font-bold tracking-[0.16em] text-[#A3F7D2] mb-3">
+                        FEATURED PROJECT / {activeProject.number}
+                      </p>
+
+                      <h3
+                        style={{
+                          fontFamily: '"Playfair Display", Georgia, serif',
+                        }}
+                        className="text-[27px] sm:text-[34px] lg:text-[38px] font-medium text-white leading-[1.2]"
+                      >
+                        {activeProject.client}
+                      </h3>
+
+                    </div>
+
                   </div>
 
-                  {/* Details & 3 Verified Metrics */}
-                  <div style={{ padding: "26px" }} className="space-y-5">
-                    <div className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-1" />
-                      <p className="text-sm text-slate-300 leading-relaxed">
+                  {/* PROJECT DETAILS */}
+                  <div className="p-5 sm:p-7 lg:p-8">
+
+                    <div className="flex items-start gap-3">
+
+                      <CheckCircle2 className="w-5 h-5 text-[#287A58] shrink-0 mt-1" />
+
+                      <p className="text-[15px] sm:text-[17px] text-[#555555] leading-[1.85]">
                         {activeProject.summary}
                       </p>
+
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+                    {/* PROJECT METRICS */}
+                    <div className="mt-6 pt-6 border-t border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-3 gap-3">
+
                       {activeProject.metrics.map((metric) => (
+
                         <div
                           key={metric.label}
-                          style={{ padding: "12px" }}
-                          className="rounded-xl bg-[#04070F] border border-white/10 text-center"
+                          className="rounded-xl bg-[#F1FBF6] border border-[#E0F0E7] px-4 py-5 text-center"
                         >
-                          <div className="text-base sm:text-lg font-bold text-white tracking-tight">
+
+                          <div className="text-[24px] sm:text-[26px] lg:text-[29px] font-semibold text-[#287A58] tracking-tight">
                             {metric.value}
                           </div>
-                          <p className="mt-0.5 text-[11px] text-slate-400">
+
+                          <p className="mt-2 text-[13px] sm:text-[14px] font-medium text-[#555555] leading-relaxed">
                             {metric.label}
                           </p>
+
                         </div>
+
                       ))}
+
                     </div>
+
                   </div>
+
                 </motion.div>
+
               </AnimatePresence>
+
             </div>
+
           </motion.div>
+
         </div>
+
+        {/* BOTTOM CTA */}
+        <motion.div
+          initial={{
+            opacity: reducedMotion ? 1 : 0,
+            y: reducedMotion ? 0 : 20,
+          }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.6,
+            ease: smoothEase,
+          }}
+          className="mt-12 lg:mt-14 pt-8 border-t border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        >
+
+          <div>
+
+            <h3
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+              }}
+              className="text-[26px] sm:text-[30px] font-medium text-[#151515]"
+            >
+              Ready to Improve Your Search Performance?
+            </h3>
+
+            <p className="mt-2 text-[16px] sm:text-[17px] text-[#666666] leading-relaxed">
+              Let's build an SEO strategy around your business goals.
+            </p>
+
+          </div>
+
+          <a
+            href="#contact"
+            className="shrink-0 inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-[#A3F7D2] hover:bg-[#82E8BC] text-[#151515] text-sm sm:text-base font-semibold transition-colors duration-300 group"
+          >
+
+            Start Your SEO Campaign
+
+            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+
+          </a>
+
+        </motion.div>
+
       </div>
+
     </section>
   );
 };

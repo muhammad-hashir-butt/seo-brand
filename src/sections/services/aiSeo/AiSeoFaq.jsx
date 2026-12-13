@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
@@ -11,14 +12,14 @@ const aiFaqs = [
     question:
       "How can AI SEO help customers find my business on ChatGPT and Google?",
     answer:
-      "AI search engines pull answers from trusted, well-structured websites and third-party citations. By clarifying your service entities, schema markup, and topical authority, we make your business far more likely to be cited when buyers ask who to hire.",
+      "AI search platforms use information from websites and other sources to generate answers. By improving your website structure, creating authoritative content, and maintaining accurate business information, we help search platforms better understand your services and increase opportunities for your business to appear in relevant searches.",
   },
   {
     id: 2,
     num: "02",
     question: "Can you optimize my existing website for Google AI Overviews?",
     answer:
-      "Yes. In most cases we optimize your existing service pages, add clear question-and-answer structures, fix technical crawlability, and strengthen schema markup without needing a full website rebuild.",
+      "Yes. We can improve your existing service pages, organize question-and-answer content, strengthen technical crawlability, and implement relevant structured data. A complete website rebuild is not always necessary.",
   },
   {
     id: 3,
@@ -26,42 +27,42 @@ const aiFaqs = [
     question:
       "What is the difference between AI SEO and traditional Google SEO?",
     answer:
-      "Traditional SEO focuses on ranking pages for specific keywords in search results, while AI SEO (GEO) optimizes how language models understand, trust, and summarize your brand inside conversational answers. Both reinforce each other.",
+      "Traditional SEO focuses on improving website visibility in search engine results. AI SEO, also known as Generative Engine Optimization (GEO), focuses on making your brand and information easier for AI-powered platforms to understand, reference, and include in generated answers. Both strategies can complement each other.",
   },
   {
     id: 4,
     num: "04",
     question: "How do I know if my business appears in AI-generated answers?",
     answer:
-      "We run structured prompt tracking across Google AI Overviews, ChatGPT Search, Perplexity, and Gemini for your high-intent commercial queries—and report monthly on brand mentions, citations, and referral traffic.",
+      "We can monitor relevant commercial queries across supported AI search platforms, including ChatGPT Search, Google AI Overviews, Perplexity, and Gemini. Reporting can include brand mentions, citations, visibility changes, and available referral traffic data.",
   },
   {
     id: 5,
     num: "05",
     question: "Do I need to create new pages to improve my AI search visibility?",
     answer:
-      "Often upgrading existing core pages is the fastest first step, followed by adding targeted comparison guides, deep FAQs, and niche authority resources where AI engines look for clear answers.",
+      "Not necessarily. Improving existing service pages and important website content can be a good starting point. Depending on your industry and website, additional comparison guides, detailed FAQs, and useful industry resources may also help.",
   },
   {
     id: 6,
     num: "06",
     question: "Can AI SEO help my local service business win nearby customers?",
     answer:
-      "Yes. AI platforms heavily reference verified Google Business Profiles, five-star reviews, local directories, and city-specific service pages when recommending nearby providers.",
+      "Yes. Accurate Google Business Profile information, consistent business details, genuine customer reviews, and useful location-specific pages can strengthen your local search presence and help customers discover your services.",
   },
   {
     id: 7,
     num: "07",
     question: "How much does AI SEO cost for a small or growing business?",
     answer:
-      "Investment depends on your industry competition, current site health, and how many markets you want to dominate. After a pre-call audit, we provide a transparent monthly plan with zero long-term lock-ins.",
+      "The investment depends on your industry's competition, your website's current condition, the number of services you offer, and your target markets. After reviewing your requirements, we can recommend a suitable strategy and provide a transparent proposal.",
   },
   {
     id: 8,
     num: "08",
     question: "How long does it take to see results from AI SEO?",
     answer:
-      "Schema and structured content updates can influence AI Overviews and Perplexity citations within 30 to 60 days, while deeper topical authority and competitive market mentions build steadily over 3 to 6 months.",
+      "Results depend on your website's existing authority, technical condition, competition, and the scope of optimization. Some improvements may be reflected relatively quickly, while building stronger topical authority and consistent search visibility generally requires ongoing work over several months.",
   },
   {
     id: 9,
@@ -69,14 +70,14 @@ const aiFaqs = [
     question:
       "Can AI SEO improve visibility for B2B and technical companies?",
     answer:
-      "Absolutely. B2B and technical buyers frequently use ChatGPT, Claude, and Perplexity to compare vendors and specifications—making clear documentation and authoritative citations a major advantage.",
+      "Absolutely. B2B and technical buyers often research vendors, compare specifications, and explore solutions through search engines and AI-powered platforms. Clear service information, technical documentation, useful resources, and credible industry references can help your business reach these audiences.",
   },
   {
     id: 10,
     num: "10",
     question: "How do I choose the right AI SEO agency for my business?",
     answer:
-      "Look for an agency that combines rock-solid technical SEO with real entity optimization, avoids spammy AI-generated filler content, and tracks real leads and citations rather than empty impressions.",
+      "Look for a team that understands technical SEO, structured data, content strategy, and AI search visibility. Ask how they measure progress, evaluate lead quality, and report results. Avoid agencies that promise guaranteed AI recommendations or rely on low-quality automated content.",
   },
 ];
 
@@ -85,118 +86,197 @@ const AiSeoFaq = () => {
 
   return (
     <section
-      style={{ paddingTop: "92px", paddingBottom: "96px" }}
-      className="relative overflow-hidden bg-[#02040A] border-b border-white/10"
+      id="ai-seo-faq"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-b border-[#E5E5E5]"
+      style={{ fontFamily: '"Inter", sans-serif' }}
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Centered Header matching Screenshot */}
+      {/* SUBTLE MINT BACKGROUND ACCENT */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 right-[-120px] w-[400px] h-[400px] rounded-full bg-[#A3F7D2]/15 blur-[120px] pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: smoothEase }}
-          className="text-center max-w-2xl mx-auto"
+          className="text-center max-w-3xl mx-auto"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5285F5]">
-            AI SEO QUESTIONS
-          </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F7FA]">
-            Frequently Asked <span className="text-[#5285F5]">Questions</span>{" "}
-            <br className="hidden sm:block" />
-            About AI SEO & GEO
+          {/* EYEBROW */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+
+            <span className="w-8 h-[3px] bg-[#A3F7D2]" />
+
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.17em] text-[#287A58]">
+              AI SEO QUESTIONS
+            </p>
+
+            <span className="w-8 h-[3px] bg-[#A3F7D2]" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+          <h2
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+            }}
+            className="text-[36px] sm:text-[46px] lg:text-[54px] font-medium text-[#151515] leading-[1.16] tracking-[-0.025em]"
+          >
+            Frequently Asked Questions
+
+            <span className="block text-[#287A58] mt-1">
+              About AI SEO & GEO
+            </span>
           </h2>
 
-          <p className="mt-4 text-[14.5px] sm:text-[16px] font-normal text-[#A5ADBC] leading-[1.72]">
-            Learn more about AI search visibility, Generative Engine
-            Optimization (GEO), timelines, and what to expect when working with
-            RankApex.
+          {/* DESCRIPTION */}
+          <p className="mt-5 text-[15px] sm:text-[17px] text-[#666666] leading-[1.85] max-w-2xl mx-auto">
+            Have questions about AI search visibility, Generative Engine
+            Optimization, or how these strategies can support your business?
+            Find answers to the most common questions below.
           </p>
+
         </motion.div>
 
-        {/* Box-Free Zig-Zag Alternating Questions */}
-        <div style={{ marginTop: "56px" }} className="space-y-3">
+        {/* FAQ ACCORDION */}
+        <div className="mt-12 sm:mt-16 border-t border-[#E5E5E5]">
+
           {aiFaqs.map((faq, idx) => {
-            const isLeft = idx % 2 === 0;
             const isOpen = openId === faq.id;
 
             return (
               <motion.div
                 key={faq.id}
-                initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.55,
-                  delay: idx * 0.04,
+                  duration: 0.5,
+                  delay: idx * 0.045,
                   ease: smoothEase,
                 }}
-                className={`w-full md:w-5/6 ${
-                  isLeft ? "md:mr-auto" : "md:ml-auto"
-                } border-b ${
-                  isOpen ? "border-blue-500/70" : "border-white/12"
-                } transition-colors duration-200`}
+                className={`border-b transition-colors duration-300 ${
+                  isOpen
+                    ? "border-[#A3F7D2]"
+                    : "border-[#E5E5E5]"
+                }`}
               >
+
+                {/* QUESTION BUTTON */}
                 <button
                   type="button"
-                  onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  style={{ paddingTop: "18px", paddingBottom: "18px" }}
-                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                  onClick={() =>
+                    setOpenId(isOpen ? null : faq.id)
+                  }
+                  aria-expanded={isOpen}
+                  aria-controls={`ai-faq-answer-${faq.id}`}
+                  className="w-full flex items-center gap-4 sm:gap-6 py-6 sm:py-7 text-left cursor-pointer group"
                 >
-                  <div className="flex items-baseline gap-4 min-w-0">
-                    <span
-                      className={`text-xs font-bold tabular-nums shrink-0 transition-colors ${
-                        isOpen ? "text-[#5285F5]" : "text-slate-500"
-                      }`}
-                    >
-                      {faq.num}
-                    </span>
-                    <span
-                      className={`text-sm sm:text-base font-medium leading-snug transition-all duration-200 group-hover:translate-x-1 ${
-                        isOpen
-                          ? "text-white"
-                          : "text-slate-200 group-hover:text-white"
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
-                  </div>
 
-                  <motion.span
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.22, ease: smoothEase }}
-                    className={`shrink-0 transition-colors ${
+                  {/* NUMBER */}
+                  <span
+                    className={`text-sm sm:text-base font-semibold tabular-nums shrink-0 transition-colors duration-200 ${
                       isOpen
-                        ? "text-[#5285F5]"
-                        : "text-slate-400 group-hover:text-white"
+                        ? "text-[#287A58]"
+                        : "text-[#A0A0A0] group-hover:text-[#287A58]"
                     }`}
                   >
-                    <Plus className="w-4 h-4" />
-                  </motion.span>
+                    {faq.num}
+                  </span>
+
+                  {/* QUESTION */}
+                  <span
+                    className={`flex-1 min-w-0 text-[16px] sm:text-[18px] lg:text-[19px] font-semibold leading-[1.5] transition-colors duration-200 ${
+                      isOpen
+                        ? "text-[#287A58]"
+                        : "text-[#222222] group-hover:text-[#287A58]"
+                    }`}
+                  >
+                    {faq.question}
+                  </span>
+
+                  {/* PLUS ICON */}
+                  <span
+                    className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full flex items-center justify-center transition-all duration-300 ${
+                      isOpen
+                        ? "bg-[#A3F7D2] text-[#151515]"
+                        : "bg-[#F5F5F5] text-[#555555] group-hover:bg-[#A3F7D2] group-hover:text-[#151515]"
+                    }`}
+                  >
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.25, ease: smoothEase }}
+                      className="flex items-center justify-center"
+                    >
+                      <Plus className="w-5 h-5" />
+                    </motion.span>
+                  </span>
+
                 </button>
 
+                {/* ANSWER */}
                 <AnimatePresence initial={false}>
+
                   {isOpen && (
                     <motion.div
+                      id={`ai-faq-answer-${faq.id}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: smoothEase }}
+                      transition={{
+                        duration: 0.3,
+                        ease: smoothEase,
+                      }}
                       className="overflow-hidden"
                     >
-                      <div
-                        style={{ paddingBottom: "20px", paddingLeft: "36px" }}
-                        className="text-xs sm:text-sm text-[#A5ADBC] leading-relaxed"
-                      >
-                        {faq.answer}
+
+                      <div className="pb-7 pl-10 sm:pl-[58px] pr-8 sm:pr-12">
+
+                        <p className="text-[14px] sm:text-[16px] text-[#666666] leading-[1.9] max-w-3xl">
+                          {faq.answer}
+                        </p>
+
                       </div>
+
                     </motion.div>
                   )}
+
                 </AnimatePresence>
+
               </motion.div>
             );
           })}
+
         </div>
+
+        {/* BOTTOM SUPPORT TEXT */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, ease: smoothEase }}
+          className="mt-12 text-center"
+        >
+
+          <p className="text-[15px] sm:text-base text-[#666666]">
+            Still have questions about your search strategy?
+          </p>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 mt-3 text-[15px] font-semibold text-[#287A58] hover:text-[#151515] transition-colors duration-200"
+          >
+            Let's Talk About Your Goals
+            <span aria-hidden="true">→</span>
+          </a>
+
+        </motion.div>
+
       </div>
     </section>
   );

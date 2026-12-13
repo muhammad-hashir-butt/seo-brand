@@ -1,203 +1,427 @@
 
 import React, { useState, useId } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Plus } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+import { Plus, Minus } from "lucide-react";
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const headingFont = {
+  fontFamily: '"Playfair Display", Georgia, serif',
+};
 
 const faqs = [
   {
-    question: "How do I know if Google Analytics is tracking my website correctly?",
+    id: 1,
+    num: "01",
+    question: "What is web analytics, and why does my business need it?",
     answer:
-      "We conduct a detailed analytics audit to check your tracking configuration, event accuracy, duplicate tags, and conversion measurements. This helps identify tracking issues and ensures that your business decisions are based on reliable data.",
+      "Web analytics helps you understand where your visitors come from, how they interact with your website, and which actions contribute to your business goals. It allows you to evaluate marketing performance, identify improvement opportunities, and make better decisions using meaningful data.",
   },
   {
-    question: "Can you set up Google Analytics 4 for my business?",
+    id: 2,
+    num: "02",
+    question: "Can you set up or fix my existing Google Analytics 4 tracking?",
     answer:
-      "Yes. We provide Google Analytics 4 setup and configuration, including Google Tag Manager integration, custom events, key events, and conversion tracking tailored to your website and business objectives.",
+      "Yes. We provide complete Google Analytics 4 setup, Google Tag Manager integration, and analytics audits. We identify missing events, duplicate tags, and tracking errors to improve data reliability and configure measurement around your business objectives.",
   },
   {
-    question: "What should my business track besides website visitors?",
+    id: 3,
+    num: "03",
+    question: "Can you track phone calls, enquiries, and online purchases?",
     answer:
-      "Beyond website traffic, we recommend tracking user engagement, form submissions, phone clicks, purchases, customer journeys, traffic sources, and conversion rates. These metrics provide a clearer understanding of your website's actual performance.",
+      "Yes. We configure conversion tracking for phone calls, contact forms, appointment bookings, and eCommerce purchases. This helps you understand which marketing channels contribute to valuable customer actions and recorded revenue.",
   },
   {
-    question: "Can Google Analytics show which marketing campaigns generate leads?",
+    id: 4,
+    num: "04",
+    question: "How does web analytics help improve SEO and paid advertising?",
     answer:
-      "Yes. With proper campaign tagging, event tracking, and attribution reporting, Google Analytics can help identify which marketing channels and campaigns contribute to enquiries, conversions, and customer acquisition.",
+      "Web analytics helps identify which traffic sources, campaigns, and landing pages contribute to conversions. Combined with Google Search Console and advertising data, these insights support better SEO strategies, campaign optimization, and marketing budget allocation.",
   },
   {
-    question: "How can website tracking help improve my Google Ads results?",
+    id: 5,
+    num: "05",
+    question: "Do you provide custom dashboards and ongoing performance reports?",
     answer:
-      "Accurate conversion tracking helps you understand which campaigns, keywords, and landing pages generate valuable customer actions. These insights support better campaign optimization, budget allocation, and advertising decisions.",
+      "Yes. We create customized dashboards using tools such as Looker Studio, bringing your important website and marketing metrics into one place. We also offer ongoing monitoring, monthly reporting, and recommendations based on your website's performance.",
   },
   {
-    question: "Can analytics help me understand why visitors leave without contacting my business?",
+    id: 6,
+    num: "06",
+    question: "How much does web analytics setup cost, and how long does it take?",
     answer:
-      "By analyzing engagement metrics, navigation patterns, conversion funnels, and behavioral data, we can identify potential friction points and recommend improvements to your website's user experience and conversion journey.",
-  },
-  {
-    question: "Do you provide custom Google Analytics dashboards and monthly reports?",
-    answer:
-      "Yes. We create customized dashboards and performance reports using tools such as Looker Studio. Our reports focus on meaningful business metrics and provide clear insights into traffic, engagement, conversions, and marketing performance.",
-  },
-  {
-    question: "Can Google Analytics track sales and customer journeys on my online store?",
-    answer:
-      "Yes. We implement eCommerce tracking to measure product views, add-to-cart actions, checkout activity, purchases, and revenue. This helps you better understand customer behavior and identify opportunities to improve your online store.",
-  },
-  {
-    question: "How much does Google Analytics setup and consulting cost?",
-    answer:
-      "Pricing depends on the complexity of your website, existing analytics configuration, tracking requirements, and reporting needs. We assess your requirements before recommending a solution and providing a customized proposal.",
-  },
-  {
-    question: "How long does Google Analytics setup take, and can you provide ongoing support?",
-    answer:
-      "The timeline depends on the scope and complexity of your implementation. Standard setups may take several business days, while advanced tracking requires additional testing. We can also provide ongoing monitoring, reporting, and analytics maintenance.",
-  },
-  {
-    question: "Can Google Analytics help improve my SEO and organic traffic?",
-    answer:
-      "Google Analytics helps measure organic traffic, landing page performance, user engagement, and conversions. Combined with Google Search Console, these insights can help identify content opportunities and guide your SEO strategy.",
+      "Pricing and timelines depend on your website's complexity, existing tracking configuration, and reporting requirements. Standard implementations may take several business days, while advanced tracking requires additional configuration and testing. We assess your requirements before providing a customized proposal.",
   },
 ];
 
 const WebAnalyticsFaq = () => {
-  const [activeIndex, setActiveIndex] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(1);
+
   const faqId = useId();
   const reduceMotion = useReducedMotion();
 
-  const handleToggle = (index) => {
-    setActiveIndex((prev) => (prev === index ? null : index));
+  const leftCol = faqs.slice(0, 3);
+  const rightCol = faqs.slice(3, 6);
+
+  const handleToggle = (id) => {
+    setActiveIndex((prev) => (prev === id ? null : id));
+  };
+
+  const renderItem = (faq, idx, fromX) => {
+    const isOpen = activeIndex === faq.id;
+
+    const questionId = `${faqId}-question-${faq.id}`;
+    const answerId = `${faqId}-answer-${faq.id}`;
+
+    return (
+      <motion.article
+        key={faq.id}
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, x: fromX }
+        }
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.6,
+          delay: reduceMotion ? 0 : idx * 0.08,
+          ease: smoothEase,
+        }}
+        className={`
+          relative border-b
+          transition-colors duration-300
+          ${
+            isOpen
+              ? "border-[#A3F7D2]"
+              : "border-[#E5E5E5]"
+          }
+        `}
+      >
+
+        {/* FAQ QUESTION */}
+
+        <h3>
+          <button
+            type="button"
+            id={questionId}
+            aria-expanded={isOpen}
+            aria-controls={answerId}
+            onClick={() => handleToggle(faq.id)}
+            className="
+              group w-full
+              flex items-center justify-between
+              gap-4 sm:gap-5
+              py-6 sm:py-7
+              text-left cursor-pointer
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-inset
+              focus-visible:ring-[#287A58]
+            "
+          >
+
+            {/* QUESTION NUMBER & TEXT */}
+
+            <span className="flex items-start gap-4 sm:gap-5 min-w-0">
+
+              <span
+                style={headingFont}
+                className={`
+                  w-7 shrink-0
+                  text-[20px] sm:text-[23px]
+                  font-medium
+                  leading-[1.4]
+                  tabular-nums
+                  transition-colors duration-300
+                  ${
+                    isOpen
+                      ? "text-[#287A58]"
+                      : "text-[#929292] group-hover:text-[#287A58]"
+                  }
+                `}
+              >
+                {faq.num}
+              </span>
+
+              <span
+                className={`
+                  text-[17px]
+                  sm:text-[19px]
+                  lg:text-[20px]
+                  font-medium
+                  leading-[1.5]
+                  transition-colors duration-300
+                  ${
+                    isOpen
+                      ? "text-[#287A58]"
+                      : "text-[#151515] group-hover:text-[#287A58]"
+                  }
+                `}
+              >
+                {faq.question}
+              </span>
+
+            </span>
+
+            {/* PLUS / MINUS ICON */}
+
+            <span
+              aria-hidden="true"
+              className={`
+                relative w-6 h-6 shrink-0
+                flex items-center justify-center
+                transition-colors duration-300
+                ${
+                  isOpen
+                    ? "text-[#287A58]"
+                    : "text-[#555555] group-hover:text-[#287A58]"
+                }
+              `}
+            >
+
+              <AnimatePresence mode="wait" initial={false}>
+
+                <motion.span
+                  key={isOpen ? "minus" : "plus"}
+                  initial={{
+                    opacity: reduceMotion ? 1 : 0,
+                    rotate: reduceMotion ? 0 : -90,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    rotate: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    rotate: reduceMotion ? 0 : 90,
+                  }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.15,
+                    ease: smoothEase,
+                  }}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+
+                  {isOpen ? (
+                    <Minus size={20} strokeWidth={1.8} />
+                  ) : (
+                    <Plus size={20} strokeWidth={1.8} />
+                  )}
+
+                </motion.span>
+
+              </AnimatePresence>
+
+            </span>
+
+          </button>
+        </h3>
+
+        {/* EXPANDABLE FAQ ANSWER */}
+
+        <div
+          id={answerId}
+          aria-labelledby={questionId}
+          aria-hidden={!isOpen}
+        >
+
+          <AnimatePresence initial={false}>
+
+            {isOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.3,
+                  ease: smoothEase,
+                }}
+                className="overflow-hidden"
+              >
+
+                <div className="pl-[44px] sm:pl-[48px] pr-4 sm:pr-8 pb-7">
+
+                  <p
+                    className="
+                      text-[16px] sm:text-[17px]
+                      text-[#666666]
+                      leading-[1.85]
+                    "
+                  >
+                    {faq.answer}
+                  </p>
+
+                </div>
+
+              </motion.div>
+            )}
+
+          </AnimatePresence>
+
+        </div>
+
+        {/* ACTIVE MINT ACCENT LINE */}
+
+        <motion.span
+          aria-hidden="true"
+          initial={false}
+          animate={{
+            scaleX: isOpen ? 1 : 0,
+          }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.4,
+            ease: smoothEase,
+          }}
+          className="
+            absolute bottom-[-1px] left-0
+            w-full h-[2px]
+            bg-[#A3F7D2]
+            origin-left
+            pointer-events-none
+          "
+        />
+
+      </motion.article>
+    );
   };
 
   return (
     <section
       id="web-analytics-faq"
-      className="bg-[#02040A] py-20 sm:py-24 lg:py-28"
+      style={{
+        fontFamily: '"Inter", sans-serif',
+      }}
+      className="
+        relative overflow-hidden
+        bg-white
+        py-20 sm:py-24 lg:py-28
+        border-b border-[#E5E5E5]
+      "
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+        {/* CENTERED SECTION HEADER */}
+
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, y: 25 }
+          }
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
-          className="mx-auto mb-12 max-w-3xl text-center"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.7,
+            ease: smoothEase,
+          }}
+          className="mx-auto max-w-[950px] text-center"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-400 sm:text-xs">
-            Website Analytics Questions
-          </span>
 
-          <h2 className="mt-4 text-[30px] font-semibold leading-[1.15] tracking-tight text-white sm:text-[42px] lg:text-[46px]">
-            Frequently Asked{" "}
-            <span className="text-blue-500">Questions</span>
+          {/* SECTION LABEL */}
 
-            <span className="mt-1 block">
-              About Web Analytics Services
+          <div className="flex items-center justify-center gap-3 mb-5">
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+            <p
+              className="
+                text-xs sm:text-sm
+                font-semibold uppercase
+                tracking-[0.17em]
+                text-[#287A58]
+              "
+            >
+              WEB ANALYTICS QUESTIONS
+            </p>
+
+            <span className="w-9 h-[3px] bg-[#A3F7D2] shrink-0" />
+
+          </div>
+
+          {/* MAIN HEADING */}
+
+          <h2
+            style={headingFont}
+            className="
+              font-medium
+              text-[38px]
+              sm:text-[48px]
+              lg:text-[58px]
+              leading-[1.15]
+              tracking-[-0.035em]
+              text-[#151515]
+            "
+          >
+            Frequently Asked Questions
+
+            <span className="block mt-1 text-[#287A58]">
+              About Web Analytics.
             </span>
+
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[650px] text-sm leading-relaxed text-slate-400 sm:text-[15px] sm:leading-[1.8]">
-            Learn how accurate measurement, useful reporting, and data
-            analysis can help you understand your audience, evaluate
-            marketing results, and improve your website.
+          {/* SECTION DESCRIPTION */}
+
+          <p
+            className="
+              mt-6
+              max-w-[780px] mx-auto
+              text-[17px]
+              sm:text-[18px]
+              lg:text-[19px]
+              text-[#555555]
+              leading-[1.85]
+            "
+          >
+            Understand how website analytics, conversion
+            tracking, and performance reporting can help
+            you measure your marketing efforts and make
+            better decisions for your business.
           </p>
+
         </motion.div>
 
-        {/* FAQ accordion */}
-        <div className="mx-auto max-w-[900px] space-y-2.5">
-          {faqs.map((faq, index) => {
-            const isOpen = activeIndex === index;
-            const questionId = `${faqId}-question-${index}`;
-            const answerId = `${faqId}-answer-${index}`;
+        {/* TWO-COLUMN FAQ LAYOUT */}
 
-            return (
-              <motion.div
-                key={faq.question}
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.4,
-                  delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.2),
-                }}
-                className={`overflow-hidden rounded-md border transition-colors duration-300 ${
-                  isOpen
-                    ? "border-blue-500/40 bg-[#0A101C]"
-                    : "border-white/10 bg-[#080C14] hover:border-white/25 hover:bg-[#0B101A]"
-                }`}
-              >
-                <h3>
-                  <button
-                    type="button"
-                    id={questionId}
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => handleToggle(index)}
-                    className="group flex w-full items-center justify-between gap-5 px-4 py-[18px] text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:px-6 sm:py-5"
-                  >
-                    <span
-                      className={`text-[14px] font-medium leading-relaxed transition-colors duration-200 sm:text-[15px] ${
-                        isOpen
-                          ? "text-blue-400"
-                          : "text-slate-200 group-hover:text-white"
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
+        <div
+          className="
+            mt-12 sm:mt-14 lg:mt-16
+            grid grid-cols-1 lg:grid-cols-2
+            gap-0 lg:gap-14
+            items-start
+          "
+        >
 
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{
-                        duration: reduceMotion ? 0 : 0.25,
-                        ease: "easeInOut",
-                      }}
-                      className={`flex shrink-0 items-center justify-center ${
-                        isOpen
-                          ? "text-blue-400"
-                          : "text-slate-500 group-hover:text-white"
-                      }`}
-                    >
-                      <Plus size={19} strokeWidth={1.7} />
-                    </motion.span>
-                  </button>
-                </h3>
+          {/* LEFT COLUMN */}
 
-                <div
-                  id={answerId}
-                  aria-labelledby={questionId}
-                  aria-hidden={!isOpen}
-                >
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: reduceMotion ? 0 : 0.3,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 pb-5 sm:px-6 sm:pb-6">
-                          <div className="mb-4 h-px bg-white/10" />
+          <div className="w-full min-w-0 border-t border-[#E5E5E5]">
 
-                          <p className="max-w-[780px] text-[13.5px] leading-[1.85] text-slate-400 sm:text-[14px]">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            );
-          })}
+            {leftCol.map((faq, idx) =>
+              renderItem(faq, idx, -30)
+            )}
+
+          </div>
+
+          {/* RIGHT COLUMN */}
+
+          <div className="w-full min-w-0 lg:border-t border-[#E5E5E5]">
+
+            {rightCol.map((faq, idx) =>
+              renderItem(faq, idx, 30)
+            )}
+
+          </div>
+
         </div>
 
       </div>
+
     </section>
   );
 };
