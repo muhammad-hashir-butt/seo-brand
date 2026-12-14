@@ -1,6 +1,11 @@
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { ChevronDown, Phone, Menu, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -15,35 +20,83 @@ const navItems = [
         label: "WordPress Website Support & Maintenance",
         href: "/services/wordpress-support",
       },
-      { label: "Search Engine Optimization", href: "/services/seo" },
-      { label: "AI SEO Services", href: "/services/ai-seo" },
-      { label: "Local SEO", href: "/services/local-seo" },
-      { label: "Technical SEO", href: "/services/technical-seo" },
-      { label: "Web Analytics Services", href: "/services/web-analytics" },
-      { label: "Content Writing", href: "/services/content-writing" },
+      {
+        label: "Search Engine Optimization",
+        href: "/services/seo",
+      },
+      {
+        label: "AI SEO Services",
+        href: "/services/ai-seo",
+      },
+      {
+        label: "Local SEO",
+        href: "/services/local-seo",
+      },
+      {
+        label: "Technical SEO",
+        href: "/services/technical-seo",
+      },
+      {
+        label: "Web Analytics Services",
+        href: "/services/web-analytics",
+      },
+      {
+        label: "Content Writing",
+        href: "/services/content-writing",
+      },
       {
         label: "Google Ads & PPC Management",
         href: "/services/google-ads",
       },
-      { label: "Web Hosting", href: "/services/web-hosting" },
+      {
+        label: "Web Hosting",
+        href: "/services/web-hosting",
+      },
     ],
   },
+
+  // NEW MARKET PAGE LINKS
   {
     name: "Markets",
     href: "#approach",
     dropdown: [
-      { label: "SaaS & Tech Startups", href: "#approach" },
-      { label: "eCommerce & Online Stores", href: "#approach" },
-      { label: "Healthcare & Medical", href: "#approach" },
-      { label: "Law Firms & Legal", href: "#approach" },
-      { label: "Real Estate Agencies", href: "#approach" },
-      { label: "Home Services & Contractors", href: "#approach" },
-      { label: "Finance & Accounting", href: "#approach" },
-      { label: "B2B & Enterprise", href: "#approach" },
+      {
+        label: "SaaS & Tech Startups",
+        href: "/markets/saas-tech",
+      },
+      {
+        label: "eCommerce & Online Stores",
+        href: "/markets/ecommerce",
+      },
+      {
+        label: "Healthcare & Medical",
+        href: "/markets/healthcare",
+      },
+      {
+        label: "Law Firms & Legal",
+        href: "/markets/legal",
+      },
+      {
+        label: "Real Estate Agencies",
+        href: "/markets/real-estate",
+      },
+      {
+        label: "Home Services & Contractors",
+        href: "/markets/home-services",
+      },
+      {
+        label: "Finance & Accounting",
+        href: "/markets/finance",
+      },
+      {
+        label: "B2B & Enterprise",
+        href: "/markets/b2b-enterprise",
+      },
     ],
   },
+
   { name: "About", href: "/about" },
-  { name: "Blog", href: "#faq" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const smoothEase = [0.22, 1, 0.36, 1];
@@ -67,13 +120,18 @@ const Navbar = () => {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () =>
+      setScrolled(window.scrollY > 24);
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
 
-    return () => window.removeEventListener("scroll", onScroll);
+    return () =>
+      window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // NAVIGATION HANDLER
   const handleNavClick = (e, href) => {
     e.preventDefault();
 
@@ -82,7 +140,12 @@ const Navbar = () => {
 
     if (href.startsWith("/")) {
       navigate(href);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
       return;
     }
 
@@ -90,6 +153,7 @@ const Navbar = () => {
       document.querySelector("#contact")?.scrollIntoView({
         behavior: "smooth",
       });
+
       return;
     }
 
@@ -114,7 +178,10 @@ const Navbar = () => {
     <motion.header
       initial={{ y: -72, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: smoothEase }}
+      transition={{
+        duration: 0.5,
+        ease: smoothEase,
+      }}
       style={{
         fontFamily: 'Georgia, "Times New Roman", serif',
       }}
@@ -130,7 +197,8 @@ const Navbar = () => {
             scrolled ? "h-[64px]" : "h-[74px]"
           }`}
         >
-          {/* Brand */}
+
+          {/* WEBSITE BRAND */}
           <motion.a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -143,7 +211,9 @@ const Navbar = () => {
             </span>
 
             <motion.span
-              animate={{ scale: [1, 1.35, 1] }}
+              animate={{
+                scale: [1, 1.35, 1],
+              }}
               transition={{
                 duration: 2.6,
                 repeat: Infinity,
@@ -153,17 +223,28 @@ const Navbar = () => {
             />
           </motion.a>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAVIGATION */}
           <div className="hidden lg:flex items-center h-full">
+
             {navItems.map((item) => {
               const isRouteActive =
-                (item.href === "/" && location.pathname === "/") ||
+                (item.href === "/" &&
+                  location.pathname === "/") ||
+
                 (item.href === "/our-work" &&
                   location.pathname === "/our-work") ||
+
                 (item.href === "/about" &&
                   location.pathname === "/about") ||
+
+                (item.href === "/blog" &&
+                  location.pathname === "/blog") ||
+
                 (item.name === "Services" &&
-                  location.pathname.startsWith("/services"));
+                  location.pathname.startsWith("/services")) ||
+
+                (item.name === "Markets" &&
+                  location.pathname.startsWith("/markets"));
 
               const isActive =
                 hoveredItem === item.name ||
@@ -176,22 +257,31 @@ const Navbar = () => {
                   className="relative h-full flex items-center"
                   onMouseEnter={() => {
                     setHoveredItem(item.name);
-                    if (item.dropdown) setActiveDropdown(item.name);
+
+                    if (item.dropdown) {
+                      setActiveDropdown(item.name);
+                    }
                   }}
                   onMouseLeave={() => {
                     setHoveredItem(null);
                     setActiveDropdown(null);
                   }}
                 >
+
+                  {/* NAVIGATION LINK */}
                   <a
                     href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
+                    onClick={(e) =>
+                      handleNavClick(e, item.href)
+                    }
                     className={`relative h-full flex items-center gap-1.5 px-5 text-[16px] font-normal transition-colors duration-200 ${
                       isActive
                         ? "text-[#151515]"
                         : "text-[#454545] hover:text-[#151515]"
                     }`}
                   >
+
+                    {/* ACTIVE UNDERLINE */}
                     {isActive && (
                       <motion.span
                         layoutId="navbar-active-underline"
@@ -211,57 +301,88 @@ const Navbar = () => {
                     {item.dropdown && (
                       <ChevronDown
                         className={`relative z-10 w-3.5 h-3.5 transition-transform duration-200 ${
-                          activeDropdown === item.name ? "rotate-180" : ""
+                          activeDropdown === item.name
+                            ? "rotate-180"
+                            : ""
                         }`}
                       />
                     )}
                   </a>
 
-                  {/* Desktop Dropdown */}
+                  {/* DESKTOP DROPDOWN */}
                   <AnimatePresence>
-                    {item.dropdown && activeDropdown === item.name && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -8, scaleY: 0.92 }}
-                        animate={{ opacity: 1, y: 0, scaleY: 1 }}
-                        exit={{ opacity: 0, y: -6, scaleY: 0.94 }}
-                        transition={{
-                          duration: 0.2,
-                          ease: smoothEase,
-                        }}
-                        style={{ transformOrigin: "top" }}
-                        className="absolute left-0 top-full w-72 z-50"
-                      >
-                        <div className="bg-white border border-t-0 border-black/10 shadow-[0_20px_45px_rgba(0,0,0,0.10)] divide-y divide-black/5 overflow-hidden rounded-b-xl">
-                          {item.dropdown.map((subItem, idx) => (
-                            <motion.a
-                              key={subItem.label}
-                              href={subItem.href}
-                              onClick={(e) =>
-                                handleNavClick(e, subItem.href)
-                              }
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{
-                                duration: 0.2,
-                                delay: idx * 0.025,
-                                ease: smoothEase,
-                              }}
-                              className="block px-4 py-3 text-[15px] font-normal text-[#151515] hover:bg-[#A3F7D2]/30 hover:text-black hover:pl-5 transition-all duration-150"
-                            >
-                              {subItem.label}
-                            </motion.a>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
+                    {item.dropdown &&
+                      activeDropdown === item.name && (
+                        <motion.div
+                          initial={{
+                            opacity: 0,
+                            y: -8,
+                            scaleY: 0.92,
+                          }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            scaleY: 1,
+                          }}
+                          exit={{
+                            opacity: 0,
+                            y: -6,
+                            scaleY: 0.94,
+                          }}
+                          transition={{
+                            duration: 0.2,
+                            ease: smoothEase,
+                          }}
+                          style={{
+                            transformOrigin: "top",
+                          }}
+                          className="absolute left-0 top-full w-72 z-50"
+                        >
+                          <div className="bg-white border border-t-0 border-black/10 shadow-[0_20px_45px_rgba(0,0,0,0.10)] divide-y divide-black/5 overflow-hidden rounded-b-xl">
+
+                            {item.dropdown.map(
+                              (subItem, idx) => (
+                                <motion.a
+                                  key={subItem.label}
+                                  href={subItem.href}
+                                  onClick={(e) =>
+                                    handleNavClick(
+                                      e,
+                                      subItem.href
+                                    )
+                                  }
+                                  initial={{
+                                    opacity: 0,
+                                    x: -10,
+                                  }}
+                                  animate={{
+                                    opacity: 1,
+                                    x: 0,
+                                  }}
+                                  transition={{
+                                    duration: 0.2,
+                                    delay: idx * 0.025,
+                                    ease: smoothEase,
+                                  }}
+                                  className="block px-4 py-3 text-[15px] font-normal text-[#151515] hover:bg-[#A3F7D2]/30 hover:text-black hover:pl-5 transition-all duration-150"
+                                >
+                                  {subItem.label}
+                                </motion.a>
+                              )
+                            )}
+
+                          </div>
+                        </motion.div>
+                      )}
                   </AnimatePresence>
                 </div>
               );
             })}
           </div>
 
-          {/* Desktop Contact Area */}
+          {/* DESKTOP CONTACT AREA */}
           <div className="hidden lg:flex items-center gap-6 shrink-0">
+
             <motion.a
               href="tel:+17737898636"
               whileHover="hover"
@@ -270,8 +391,12 @@ const Navbar = () => {
               <motion.span
                 variants={{
                   hover: {
-                    rotate: [0, -14, 14, -10, 10, 0],
-                    transition: { duration: 0.45 },
+                    rotate: [
+                      0, -14, 14, -10, 10, 0,
+                    ],
+                    transition: {
+                      duration: 0.45,
+                    },
                   },
                 }}
                 className="inline-flex"
@@ -282,19 +407,22 @@ const Navbar = () => {
               <span>773-789-8636</span>
             </motion.a>
 
-            {/* Mint Green Contact Button */}
+            {/* CONTACT BUTTON */}
             <motion.a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
+              href="/contact"
+              onClick={(e) =>
+                handleNavClick(e, "/contact")
+              }
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
               className="px-5 py-2.5 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold text-[14px] uppercase transition-colors duration-200"
             >
               Contact
             </motion.a>
+
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* MOBILE MENU TOGGLE */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -307,23 +435,40 @@ const Navbar = () => {
               <Menu className="w-5 h-5" />
             )}
           </button>
+
         </div>
 
-        {/* Mobile Navigation */}
+        {/* MOBILE NAVIGATION */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: smoothEase }}
+              initial={{
+                height: 0,
+                opacity: 0,
+              }}
+              animate={{
+                height: "auto",
+                opacity: 1,
+              }}
+              exit={{
+                height: 0,
+                opacity: 0,
+              }}
+              transition={{
+                duration: 0.25,
+                ease: smoothEase,
+              }}
               className="lg:hidden overflow-hidden border-t border-black/10 bg-white"
             >
               <div className="py-4 space-y-1.5">
+
                 {navItems.map((item) => (
                   <div key={item.name}>
+
                     {item.dropdown ? (
                       <div>
+
+                        {/* MOBILE SUBMENU BUTTON */}
                         <button
                           type="button"
                           onClick={() =>
@@ -346,30 +491,45 @@ const Navbar = () => {
                           />
                         </button>
 
+                        {/* MOBILE DROPDOWN */}
                         <AnimatePresence>
                           {mobileSubmenu === item.name && (
                             <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
+                              initial={{
+                                height: 0,
+                                opacity: 0,
+                              }}
+                              animate={{
+                                height: "auto",
+                                opacity: 1,
+                              }}
+                              exit={{
+                                height: 0,
+                                opacity: 0,
+                              }}
                               transition={{
                                 duration: 0.25,
                                 ease: smoothEase,
                               }}
                               className="overflow-hidden pl-4 mt-1 space-y-1 border-l border-black/10 ml-3"
                             >
+
                               {item.dropdown.map((sub) => (
                                 <a
                                   key={sub.label}
                                   href={sub.href}
                                   onClick={(e) =>
-                                    handleNavClick(e, sub.href)
+                                    handleNavClick(
+                                      e,
+                                      sub.href
+                                    )
                                   }
                                   className="block px-3 py-2 text-[15px] text-[#151515] hover:text-black hover:bg-[#A3F7D2]/30 rounded-md transition-colors"
                                 >
                                   {sub.label}
                                 </a>
                               ))}
+
                             </motion.div>
                           )}
                         </AnimatePresence>
@@ -385,29 +545,33 @@ const Navbar = () => {
                         {item.name}
                       </a>
                     )}
+
                   </div>
                 ))}
 
-                {/* Mobile Contact Area */}
+                {/* MOBILE CONTACT AREA */}
                 <div className="pt-3 mt-2 border-t border-black/10 flex flex-col gap-3">
+
                   <a
                     href="tel:+17737898636"
                     className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-[#151515]"
                   >
                     <Phone className="w-4 h-4" />
+
                     773-789-8636
                   </a>
 
-                  {/* Mobile Mint Green Contact Button */}
+                  {/* MOBILE CONTACT BUTTON */}
                   <a
-                    href="#contact"
+                    href="/contact"
                     onClick={(e) =>
-                      handleNavClick(e, "#contact")
+                      handleNavClick(e, "/contact")
                     }
                     className="w-full text-center py-2.5 rounded-xl bg-[#A3F7D2] text-[#151515] hover:bg-[#82E8BC] font-mono font-semibold text-sm uppercase transition-colors duration-200"
                   >
                     Contact
                   </a>
+
                 </div>
               </div>
             </motion.div>
@@ -415,11 +579,15 @@ const Navbar = () => {
         </AnimatePresence>
       </nav>
 
-      {/* Scroll Progress Bar */}
+      {/* SCROLL PROGRESS BAR */}
       <motion.div
-        style={{ scaleX, transformOrigin: "left" }}
+        style={{
+          scaleX,
+          transformOrigin: "left",
+        }}
         className="h-[2px] w-full bg-[#151515]"
       />
+
     </motion.header>
   );
 };
