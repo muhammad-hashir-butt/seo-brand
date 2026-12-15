@@ -17,6 +17,8 @@ import OurWork from "./pages/OurWork";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
 
 // EXISTING SERVICE PAGES
 import WordPressSupport from "./pages/services/WordPressSupport";
@@ -28,6 +30,10 @@ import WebAnalytics from "./pages/services/WebAnalytics";
 import ContentWriting from "./pages/services/ContentWriting";
 import GoogleAds from "./pages/services/GoogleAds";
 import WebHosting from "./pages/services/WebHosting";
+
+// NEW SERVICE PAGES
+import GenerativeEngineOptimization from "./pages/services/GenerativeEngineOptimization";
+import AnswerEngineOptimization from "./pages/services/AnswerEngineOptimization";
 
 // MARKET PAGES
 import SaasTech from "./pages/markets/SaasTech";
@@ -318,6 +324,17 @@ function App() {
             {/* CONTACT PAGE */}
             <Route path="/contact" element={<Contact />} />
 
+            {/* LEGAL PAGES */}
+            <Route
+              path="/privacy-policy"
+              element={<PrivacyPolicy />}
+            />
+
+            <Route
+              path="/terms-and-conditions"
+              element={<TermsAndConditions />}
+            />
+
             {/* EXISTING SERVICE ROUTES */}
 
             <Route
@@ -333,6 +350,18 @@ function App() {
             <Route
               path="/services/ai-seo"
               element={<AiSeoServices />}
+            />
+
+            {/* NEW GEO SERVICE ROUTE */}
+            <Route
+              path="/services/generative-engine-optimization"
+              element={<GenerativeEngineOptimization />}
+            />
+
+            {/* NEW AEO SERVICE ROUTE */}
+            <Route
+              path="/services/answer-engine-optimization"
+              element={<AnswerEngineOptimization />}
             />
 
             <Route

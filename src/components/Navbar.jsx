@@ -14,7 +14,7 @@ const navItems = [
   { name: "Our Work", href: "/our-work" },
   {
     name: "Services",
-    href: "#services",
+    href: "#",
     dropdown: [
       {
         label: "WordPress Website Support & Maintenance",
@@ -27,6 +27,14 @@ const navItems = [
       {
         label: "AI SEO Services",
         href: "/services/ai-seo",
+      },
+      {
+        label: "Generative Engine Optimization (GEO)",
+        href: "/services/generative-engine-optimization",
+      },
+      {
+        label: "Answer Engine Optimization (AEO)",
+        href: "/services/answer-engine-optimization",
       },
       {
         label: "Local SEO",
@@ -58,7 +66,7 @@ const navItems = [
   // NEW MARKET PAGE LINKS
   {
     name: "Markets",
-    href: "#approach",
+    href: "#",
     dropdown: [
       {
         label: "SaaS & Tech Startups",
